@@ -19,12 +19,18 @@ function PlayMarkIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-const BADGE_CLASS =
-  "flex items-center gap-2 rounded-xl bg-brand-navy px-4 py-2.5 text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-black";
+const BADGE_VARIANTS = {
+  solid:
+    "flex items-center gap-2 rounded-xl bg-brand-navy px-4 py-2.5 text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-black",
+  outline:
+    "flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10",
+};
 
-export function AppStoreBadge() {
+type BadgeProps = { variant?: keyof typeof BADGE_VARIANTS };
+
+export function AppStoreBadge({ variant = "solid" }: BadgeProps) {
   return (
-    <span className={BADGE_CLASS}>
+    <span className={BADGE_VARIANTS[variant]}>
       <AppleMarkIcon className="h-6 w-6" />
       <span className="text-left leading-tight">
         <span className="block text-[10px] text-white/70">Download on the</span>
@@ -34,9 +40,9 @@ export function AppStoreBadge() {
   );
 }
 
-export function GooglePlayBadge() {
+export function GooglePlayBadge({ variant = "solid" }: BadgeProps) {
   return (
-    <span className={BADGE_CLASS}>
+    <span className={BADGE_VARIANTS[variant]}>
       <PlayMarkIcon className="h-6 w-6" />
       <span className="text-left leading-tight">
         <span className="block text-[10px] text-white/70">Get it on</span>

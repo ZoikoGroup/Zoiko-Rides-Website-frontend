@@ -10,7 +10,7 @@ export function OrbitBannerSection() {
           <div className="flex flex-col items-start gap-5 rounded-2xl border border-brand-blue/15 bg-brand-blue/5 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-brand-navy/5">
-                <Image src="/images/orbit-thumb.jpg" alt="" fill className="object-cover" />
+                <Image src="/images/home/orbit-thumb.png" alt="" fill className="object-cover" />
               </div>
               <div>
                 <div className="flex items-center gap-2">

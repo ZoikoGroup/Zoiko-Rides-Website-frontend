@@ -7,6 +7,8 @@
   /* Zoiko Rides brand */
   --color-brand-blue: #2457ff;
   --color-brand-navy: #0c1424;
+  --color-brand-purple: #7c6cf6;
+  --color-brand-orange: #f5a623;
   --color-surface-muted: #f4f1ec;
 }
 
@@ -16,6 +18,8 @@
 
   --color-brand-blue: var(--color-brand-blue);
   --color-brand-navy: var(--color-brand-navy);
+  --color-brand-purple: var(--color-brand-purple);
+  --color-brand-orange: var(--color-brand-orange);
   --color-surface-muted: var(--color-surface-muted);
 
   --font-heading: var(--font-heading);

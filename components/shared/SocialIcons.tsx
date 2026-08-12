@@ -43,3 +43,11 @@ export function YoutubeIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function TikTokIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M16.6 2h-3v13.5a3.3 3.3 0 1 1-2.3-3.1v-3.1a6.3 6.3 0 1 0 5.3 6.2V8.9a7.9 7.9 0 0 0 4.4 1.3V7.2a4.9 4.9 0 0 1-4.4-5.2Z" />
+    </svg>
+  );
+}
