@@ -66,13 +66,13 @@ export function HeroSection() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.15}>
-              <div className="overflow-hidden rounded-2xl bg-white text-brand-navy shadow-2xl shadow-black/30">
-                <div className="flex gap-1 bg-[#f5f4f1] px-1.5 pt-1.5">
+              <div className="overflow-hidden rounded-2xl bg-[#F5F4F1] text-brand-navy shadow-2xl shadow-black/30">
+                <div className="flex gap-1 bg-[#fff] px-1.5 pt-1.5">
                   <button
                     type="button"
                     onClick={() => setTab("now")}
                     className={`flex-1 rounded-t-xl py-2.5 text-sm font-semibold transition-colors ${
-                      tab === "now" ? "bg-white text-brand-navy" : "text-brand-navy/40"
+                      tab === "now" ? "bg-[#F5F4F1] text-brand-navy" : "text-brand-navy/40"
                     }`}
                   >
                     Ride now
@@ -81,7 +81,7 @@ export function HeroSection() {
                     type="button"
                     onClick={() => setTab("schedule")}
                     className={`flex-1 rounded-t-xl py-2.5 text-sm font-semibold transition-colors ${
-                      tab === "schedule" ? "bg-white text-brand-navy" : "text-brand-navy/40"
+                      tab === "schedule" ? "bg-[#F5F4F1] text-brand-navy" : "text-brand-navy/40"
                     }`}
                   >
                     Schedule
