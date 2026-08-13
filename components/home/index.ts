@@ -1,4 +1,5 @@
 export { HeroSection } from "./HeroSection";
+export { HowItWorksBanner } from "./HowItWorksBanner";
 export { RideOptionsSection } from "./RideOptionsSection";
 export { SafetySection } from "./SafetySection";
 export { HowItWorksSection } from "./HowItWorksSection";

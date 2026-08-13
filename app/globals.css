@@ -2,13 +2,13 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0c1424;
+  --foreground: #180f2e;
 
   /* Zoiko Rides brand */
   --color-brand-blue: #2457ff;
-  --color-brand-navy: #0c1424;
-  --color-brand-purple: #7c6cf6;
-  --color-brand-orange: #f5a623;
+  --color-brand-navy: #180f2e;
+  --color-brand-purple: #7c4fd6;
+  --color-brand-orange: #f4581e;
   --color-surface-muted: #f4f1ec;
 }
 

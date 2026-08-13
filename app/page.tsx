@@ -1,5 +1,6 @@
 import {
   HeroSection,
+  HowItWorksBanner,
   RideOptionsSection,
   SafetySection,
   HowItWorksSection,
@@ -17,6 +18,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <HowItWorksBanner />
       <RideOptionsSection />
       <SafetySection />
       <HowItWorksSection />
