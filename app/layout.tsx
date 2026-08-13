@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Zoiko Rides",
+  title: "Ride-Hailing, Scheduled & Airport Rides | Zoiko Rides",
   description: "Your ride, right when you need it.",
 };
 
