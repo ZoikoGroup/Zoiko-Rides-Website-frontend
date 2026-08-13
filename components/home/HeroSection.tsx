@@ -36,7 +36,7 @@ export function HeroSection() {
         <div className="absolute inset-0 overflow-hidden">
           <video
             className="h-full w-full object-cover"
-            src="/images/home/Creating_website_hero_banner_video_202608121114.mp4"
+            src="/images/home/hero.mp4"
             poster="/images/home/hero-bg.webp"
             autoPlay
             loop
