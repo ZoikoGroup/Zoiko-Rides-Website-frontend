@@ -40,7 +40,7 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/70 via-transparent to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 lg:px-8 lg:pb-20 lg:pt-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 lg:px-8 lg:pb-10 lg:pt-20">
         <ScrollReveal>
           <p className="font-heading text-sm font-semibold uppercase tracking-widest text-[#FFB100]">
             Zoiko Rides
@@ -146,11 +146,11 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-
+{/* 
           <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-white/60">
             <Lock className="h-3.5 w-3.5" />
             You can review all options and prices before you choose.
-          </p>
+          </p> */}
         </ScrollReveal>
       </div>
     </section>
