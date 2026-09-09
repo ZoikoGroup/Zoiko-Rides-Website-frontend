@@ -1,0 +1,10 @@
+export { default as ChooseYourPlatform } from "./ChooseYourPlatform";
+export { default as Compatibility } from "./Compatibility";
+export { default as ContinueOnPhone } from "./ContinueOnPhone";
+export { default as DownloadApp } from "./DownloadApp";
+export { default as DownloadFAQ } from "./DownloadFAQ";
+export { default as NeedAHand } from "./NeedAHand";
+export { default as OnAComputer } from "./OnAComputer";
+export { default as PrivacySecurity } from "./PrivacySecurity";
+export { default as WebToApp } from "./WebToApp";
+export { default as WhyContinueInApp } from "./WhyContinueInApp";
