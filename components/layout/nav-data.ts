@@ -132,7 +132,7 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Start driving",
               description: "Sign up and go online whenever it works for you.",
-              href: "/drive",
+              href: "/start-driving",
               Icon: Car,
             },
             {
@@ -144,7 +144,7 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Vehicles",
               description: "See which vehicles qualify for each ride type.",
-              href: "/drive/vehicles",
+              href: "/zoiko_rides-vechicles",
               Icon: FileText,
             },
           ],
@@ -155,13 +155,13 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Earnings & payments",
               description: "See how fares, tips and payouts work.",
-              href: "/drive/earnings",
+              href: "/earnings-and-payments",
               Icon: CreditCard,
             },
             {
               label: "Fleets & transport partners",
               description: "Manage multiple vehicles or drivers at once.",
-              href: "/drive/fleets",
+              href: "/fleets-and-transport-partners",
               Icon: Truck,
             },
           ],
