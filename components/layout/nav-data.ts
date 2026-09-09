@@ -66,7 +66,7 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Get a ride",
               description: "Request a ride to your destination in minutes.",
-              href: "/ride",
+              href: "/get-a-ride",
               Icon: MapPin,
             },
             {
@@ -78,13 +78,13 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Ride options",
               description: "Compare vehicle types available for your trip.",
-              href: "/ride/options",
+              href: "/ride-options",
               Icon: LayoutGrid,
             },
             {
               label: "Airport rides",
               description: "Get matched with drivers who know the terminal.",
-              href: "/ride/airport",
+              href: "/airport-rides",
               Icon: Plane,
             },
           ],
@@ -101,7 +101,7 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Download the app",
               description: "Continue your trip on iOS or Android.",
-              href: "/app",
+              href: "/download-app",
               Icon: Download,
             },
           ],
@@ -114,7 +114,7 @@ export const NAV_ITEMS: NavItem[] = [
           "Enter a destination on the site or in the app and see what's available near you.",
         image: "/images/nav-ride-highlight.png",
         cta: "Get a Ride",
-        href: "/ride",
+        href: "/get-a-ride",
       },
     },
   },
@@ -132,13 +132,13 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Start driving",
               description: "Sign up and go online whenever it works for you.",
-              href: "/drive",
+              href: "start-driving",
               Icon: Car,
             },
             {
               label: "Driver requirements",
               description: "Check what's needed to drive with Zoiko.",
-              href: "/drive/requirements",
+              href: "/driver-requirements",
               Icon: IdCard,
             },
             {
