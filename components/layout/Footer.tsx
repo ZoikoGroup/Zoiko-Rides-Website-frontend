@@ -51,7 +51,7 @@ const COLUMNS: FooterColumn[] = [
       { label: "Start driving", href: "/drive" },
       { label: "How driving works", href: "/drive/how-it-works" },
       { label: "Application", href: "/drive/apply" },
-      { label: "Requirements", href: "/drive/requirements" },
+      { label: "Requirements", href: "/driver-requirements" },
     ],
   },
   {
@@ -59,7 +59,7 @@ const COLUMNS: FooterColumn[] = [
     links: [
       { label: "Driver app", href: "/drive/app" },
       { label: "Safety", href: "/safety/driver-safety" },
-      { label: "Earnings & payments", href: "/drive/earnings" },
+      { label: "Earnings & payments", href: "/earnings-and-payments" },
       { label: "Account", href: "/drive/account" },
       { label: "Support", href: "/drive/support" },
     ],
@@ -67,8 +67,8 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "Fleets & partners",
     links: [
-      { label: "Fleet operators", href: "/drive/fleets" },
-      { label: "Transport partners", href: "/drive/fleets/partners" },
+      { label: "Fleet operators", href: "/fleets-and-transport-partners" },
+      { label: "Transport partners", href: "/fleets-and-transport-partners" },
       { label: "Requirements", href: "/drive/fleets/requirements" },
       { label: "Enquiries", href: "/drive/fleets/enquiries" },
       { label: "Support", href: "/drive/fleets/support" },
