@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "./nav-data";
@@ -14,6 +15,13 @@ const NAV_TEXT =
 export function Header() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Close dropdowns and mobile menus whenever the user navigates to a new page
+  useEffect(() => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  }, [pathname]);
 
   const activeItem = NAV_ITEMS.find((item) => item.label === openMenu && item.megaMenu);
 
@@ -28,7 +36,7 @@ export function Header() {
 
       <header className="sticky top-0 z-50 border-b border-brand-navy/10 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center">
+          <Link href="/" onClick={() => setOpenMenu(null)} className="flex items-center">
             <Image
               src="/logo.png"
               alt="Zoiko Rides"
@@ -47,6 +55,7 @@ export function Header() {
               <Link
                 key={item.label}
                 href={item.href}
+                onClick={() => setOpenMenu(null)}
                 onMouseEnter={() => item.megaMenu && setOpenMenu(item.label)}
                 className={`group relative flex items-center gap-1 rounded-full px-4 py-2 ${NAV_TEXT}`}
               >
@@ -71,21 +80,33 @@ export function Header() {
                   transition={{ duration: 0.18, ease: "easeOut" }}
                   className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4"
                 >
-                  <MegaMenu menu={activeItem.megaMenu} />
+                  <MegaMenu
+                    menu={activeItem.megaMenu}
+                    onClose={() => setOpenMenu(null)}
+                  />
                 </motion.div>
               )}
             </AnimatePresence>
           </nav>
 
           <div className="hidden items-center gap-5 lg:flex">
-            <Link href="/help" className={`${NAV_TEXT} text-[#12131c]/70`}>
+            <Link
+              href="/help"
+              onClick={() => setOpenMenu(null)}
+              className={`${NAV_TEXT} text-[#12131c]/70`}
+            >
               Help
             </Link>
-            <Link href="/sign-in" className={`${NAV_TEXT} text-[#12131c]/70`}>
+            <Link
+              href="/sign-in"
+              onClick={() => setOpenMenu(null)}
+              className={`${NAV_TEXT} text-[#12131c]/70`}
+            >
               Sign in
             </Link>
             <Link
               href="/ride"
+              onClick={() => setOpenMenu(null)}
               className="rounded-full bg-brand-blue px-5 py-2.5 font-sans text-[15px] font-semibold leading-none text-white shadow-sm shadow-brand-blue/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-blue/40 active:translate-y-0"
             >
               Get a ride

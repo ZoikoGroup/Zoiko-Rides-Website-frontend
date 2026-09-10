@@ -3,7 +3,13 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { MegaMenu as MegaMenuData } from "./nav-data";
 
-export function MegaMenu({ menu }: { menu: MegaMenuData }) {
+export function MegaMenu({
+  menu,
+  onClose,
+}: {
+  menu: MegaMenuData;
+  onClose?: () => void;
+}) {
   const HeaderIcon = menu.Icon;
 
   return (
@@ -31,6 +37,7 @@ export function MegaMenu({ menu }: { menu: MegaMenuData }) {
                     <Link
                       key={link.label}
                       href={link.href}
+                      onClick={onClose}
                       className="group -mx-2 flex items-start gap-3 rounded-xl p-2 transition-colors hover:bg-brand-blue/5"
                     >
                       <link.Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-navy/40" />
@@ -56,6 +63,7 @@ export function MegaMenu({ menu }: { menu: MegaMenuData }) {
               <span aria-hidden>·</span>
               <Link
                 href={menu.footer.linkHref}
+                onClick={onClose}
                 className="font-semibold text-brand-blue transition-colors hover:text-brand-navy"
               >
                 {menu.footer.linkLabel}
@@ -77,6 +85,7 @@ export function MegaMenu({ menu }: { menu: MegaMenuData }) {
 
           <Link
             href={menu.highlight.href}
+            onClick={onClose}
             className="mt-4 block rounded-full bg-brand-blue py-2.5 text-center text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-blue/30"
           >
             {menu.highlight.cta}

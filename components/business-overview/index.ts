@@ -1,0 +1,12 @@
+export { BusinessHeroSection } from "./BusinessHeroSection";
+export { NotSureWhereToStartSection } from "./NotSureWhereToStartSection";
+export { CapabilitiesSection } from "./CapabilitiesSection";
+export { BookTeamAndGuestSection } from "./BookTeamAndGuestSection";
+export { ScheduledTravelSection } from "./ScheduledTravelSection";
+export { TravelControlsSection } from "./TravelControlsSection";
+export { CostAllocationSection } from "./CostAllocationSection";
+export { PrivacyBoundariesSection } from "./PrivacyBoundariesSection";
+export { AccountSetupSection } from "./AccountSetupSection";
+export { WhereToGoNextSection } from "./WhereToGoNextSection";
+export { BusinessFaqSection } from "./BusinessFaqSection";
+export { BusinessFinalCtaSection } from "./BusinessFinalCtaSection";

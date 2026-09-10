@@ -132,7 +132,7 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Start driving",
               description: "Sign up and go online whenever it works for you.",
-              href: "start-driving",
+              href: "/start-driving",
               Icon: Car,
             },
             {
@@ -180,7 +180,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: "Business",
-    href: "/business",
+    href: "/business-overview",
     megaMenu: {
       Icon: Briefcase,
       title: "Business",
@@ -192,7 +192,7 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Business overview",
               description: "See what Zoiko for Business includes.",
-              href: "/business",
+              href: "/business-overview",
               Icon: Briefcase,
             },
             {
@@ -215,7 +215,7 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Pricing",
               description: "Review plans and what's included.",
-              href: "/business/pricing",
+              href: "/business-pricing",
               Icon: Tag,
             },
             {
@@ -244,7 +244,7 @@ export const NAV_ITEMS: NavItem[] = [
         description: "Set travel policies and give your team an easy way to book rides.",
         image: "/images/nav-business-highlight-3.png",
         cta: "Create Business Account",
-        href: "/business",
+        href: "/create-business-account",
       },
     },
   },

@@ -77,7 +77,7 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "Business",
     links: [
-      { label: "Business overview", href: "/business" },
+      { label: "Business overview", href: "/business-overview" },
       { label: "Employee travel", href: "/business/employee-travel" },
       { label: "Guest travel", href: "/business/guest-travel" },
       { label: "Airport travel", href: "/business/airport-travel" },

@@ -1,0 +1,10 @@
+export { CreateBusinessHeroSection } from "./CreateBusinessHeroSection";
+export { HowSetupWorksSection } from "./HowSetupWorksSection";
+export { StepIdentitySection } from "./StepIdentitySection";
+export { StepOrganizationSection } from "./StepOrganizationSection";
+export { StepAuthoritySection } from "./StepAuthoritySection";
+export { StepReviewSection } from "./StepReviewSection";
+export { StepOutcomeSection } from "./StepOutcomeSection";
+export { SetupRecoverySection } from "./SetupRecoverySection";
+export { StepWhatsNextSection } from "./StepWhatsNextSection";
+export { SetupStandardsBar } from "./SetupStandardsBar";

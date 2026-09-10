@@ -1,0 +1,10 @@
+export { BusinessPricingHeroSection } from "./BusinessPricingHeroSection";
+export { WhoThisIsForSection } from "./WhoThisIsForSection";
+export { HowPricingWorksSection } from "./HowPricingWorksSection";
+export { WhatsIncludedSection } from "./WhatsIncludedSection";
+export { RideUsageSection } from "./RideUsageSection";
+export { PricingBillingSection } from "./PricingBillingSection";
+export { ContractSlaSection } from "./ContractSlaSection";
+export { PricingTwoWaysSection } from "./PricingTwoWaysSection";
+export { PricingFaqSection } from "./PricingFaqSection";
+export { PricingFinalCtaSection } from "./PricingFinalCtaSection";
