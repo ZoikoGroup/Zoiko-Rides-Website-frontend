@@ -1,0 +1,182 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const stages = [
+  {
+    number: "✓",
+    title: "Scheduling requested",
+    description:
+      "Your trip, time and ride option are recorded against a confirmed quote.",
+    note: "Next: capacity for your pickup window is evaluated.",
+    completed: true,
+  },
+  {
+    number: "✓",
+    title: "Booking confirmed",
+    description:
+      "Your scheduled ride reference is issued. This does not yet guarantee a car is held.",
+    tag: "Can be changed or cancelled",
+    completed: true,
+  },
+  {
+    number: "3",
+    title: "Capacity being evaluated",
+    description:
+      "We check whether supply is expected to be available for your pickup window.",
+  },
+  {
+    number: "4",
+    title: "Capacity protected",
+    description:
+      "Supply is provisionally held for your pickup window as the time approaches.",
+  },
+  {
+    number: "5",
+    title: "Driver preassigned",
+    description:
+      "A likely driver is identified. Identity isn't shown until it's confirmed.",
+  },
+  {
+    number: "6",
+    title: "Driver confirmed → en route",
+    description:
+      "Driver and vehicle details appear only once this stage is reached, and are cleared if reassignment occurs.",
+    note: "View and manage this ride any time from Upcoming rides.",
+  },
+];
+
+export default function Meaning() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="w-full border-b border-slate-800 bg-[#100d21]"
+    >
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-20 xl:px-24">
+        {/* Header */}
+        <div
+          className={`w-full max-w-[700px] text-center transition-all duration-700 ease-out ${
+            visible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+          }`}
+        >
+          <p className="text-xs font-semibold uppercase tracking-tight text-indigo-400">
+            WHAT &quot;SCHEDULED&quot; MEANS
+          </p>
+
+          <h2 className="mt-3 text-3xl font-bold leading-10 text-white sm:text-4xl">
+            Booked, and what happens after
+          </h2>
+
+          <p className="mt-3 text-base font-normal leading-6 text-neutral-300">
+            Booking confirmation is one step. Capacity, supply and your driver
+            are confirmed separately as your pickup time gets closer — we show
+            each stage plainly.
+          </p>
+        </div>
+
+        {/* Timeline */}
+        <div className="mt-14 w-full max-w-[720px]">
+          {stages.map((stage, index) => (
+            <div
+              key={stage.title}
+              className={`relative flex gap-5 transition-all duration-700 ease-out ${
+                visible
+                  ? "translate-x-0 opacity-100"
+                  : "translate-x-8 opacity-0"
+              }`}
+              style={{
+                transitionDelay: visible
+                  ? `${index * 120}ms`
+                  : "0ms",
+              }}
+            >
+              {/* Connector */}
+              {index < stages.length - 1 && (
+                <div className="absolute left-[17px] top-[38px] h-[calc(100%-20px)] w-0.5 bg-slate-800" />
+              )}
+
+              {/* Number */}
+              <div
+                className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl outline outline-2 outline-offset-[-2px] transition-all duration-300 hover:scale-110 ${
+                  stage.completed
+                    ? "bg-blue-600 outline-blue-600"
+                    : "bg-gray-900 outline-slate-800"
+                }`}
+              >
+                <span
+                  className={`text-xs font-bold leading-5 ${
+                    stage.completed ? "text-white" : "text-zinc-400"
+                  }`}
+                >
+                  {stage.number}
+                </span>
+              </div>
+
+              {/* Content */}
+              <div className="min-w-0 flex-1 pb-9">
+                <h3 className="text-base font-bold leading-5 text-white">
+                  {stage.title}
+                </h3>
+
+                <p className="mt-1 text-sm font-normal leading-5 text-neutral-300">
+                  {stage.description}
+                </p>
+
+                {stage.tag && (
+                  <span className="mt-2 inline-flex rounded-full bg-gray-800 px-2.5 py-1 text-xs font-semibold leading-4 text-neutral-300 transition-all duration-300 hover:bg-gray-700">
+                    {stage.tag}
+                  </span>
+                )}
+
+                {stage.note && (
+                  <p className="mt-1 text-xs font-normal leading-5 text-zinc-400">
+                    {stage.note}
+                  </p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div
+          className={`mt-2 transition-all duration-700 delay-700 ease-out ${
+            visible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-6 opacity-0"
+          }`}
+        >
+          <button
+            type="button"
+            className="rounded-full border border-white/50 px-6 py-3.5 text-base font-bold leading-6 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 hover:shadow-lg active:translate-y-0"
+          >
+            View upcoming ride
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}

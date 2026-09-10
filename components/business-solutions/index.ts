@@ -1,0 +1,10 @@
+export { default as Solutions } from "./Solutions";
+export { default as Setup } from "./Setup";
+export { default as SolutionMap } from "./SolutionMap";
+export { default as EmployeeTravel } from "./EmployeeTravel";
+export { default as GuestTravel } from "./GuestTravel";
+export { default as GovernCosts } from "./GovernCosts";
+export { default as JourneySupport } from "./JourneySupport";
+export { default as NeedsCompare } from "./NeedsCompare";
+export { default as FAQ } from "./FAQ";
+export { default as StartingPoint } from "./StartingPoint";
