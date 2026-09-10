@@ -1,0 +1,14 @@
+export { HeroSection as FleetHeroSection } from "./HeroSection";
+export { WhoThisPartnershipIsForSection } from "./WhoThisPartnershipIsForSection";
+export { HowPartnershipWorksSection } from "./HowPartnershipWorksSection";
+export { ChooseConnectionModelSection } from "./ChooseConnectionModelSection";
+export { WhatOnboardingCoversSection } from "./WhatOnboardingCoversSection";
+export { PrepareDriversAndVehiclesSection } from "./PrepareDriversAndVehiclesSection";
+export { ManageAvailabilitySection } from "./ManageAvailabilitySection";
+export { QualityAndServiceAssuranceSection } from "./QualityAndServiceAssuranceSection";
+export { EarningsSettlementReconciliationSection } from "./EarningsSettlementReconciliationSection";
+export { SeeDailyOperationsSection } from "./SeeDailyOperationsSection";
+export { MarketAvailabilitySection } from "./MarketAvailabilitySection";
+export { SafetyAccessibilitySupportSection } from "./SafetyAccessibilitySupportSection";
+export { FleetFaqSection } from "./FleetFaqSection";
+export { FleetFinalCtaSection } from "./FleetFinalCtaSection";

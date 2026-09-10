@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function AboutUsPage() {
   return (
-    <>
+    <div className="font-sans [&_h1]:font-heading [&_h2]:font-heading [&_h3]:font-heading [&_h4]:font-heading [&_h5]:font-heading [&_h6]:font-heading">
       <AboutHeroSection />
       <ScopeSection />
       <OriginSection />
@@ -38,6 +38,6 @@ export default function AboutUsPage() {
       <CorporateInfoSection />
       <AboutFaqSection />
       <AboutFinalCtaSection />
-    </>
+    </div>
   );
 }

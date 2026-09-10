@@ -1,0 +1,10 @@
+export { SafetyHeroSection } from "./SafetyHeroSection";
+export { BeforeAfterTripSection } from "./BeforeAfterTripSection";
+export { TrustBuiltInSection } from "./TrustBuiltInSection";
+export { GetHelpSection } from "./GetHelpSection";
+export { HowWeVerifyDriversSection } from "./HowWeVerifyDriversSection";
+export { DriverSafetyMattersSection } from "./DriverSafetyMattersSection";
+export { BusinessSafetySection } from "./BusinessSafetySection";
+export { IfSomethingGoesWrongSection } from "./IfSomethingGoesWrongSection";
+export { PrivacyLocationDataSection } from "./PrivacyLocationDataSection";
+export { SafetyFaqSection } from "./SafetyFaqSection";
