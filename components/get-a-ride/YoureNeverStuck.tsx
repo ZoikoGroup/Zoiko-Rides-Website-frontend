@@ -56,9 +56,9 @@ const cards = [
 
 export default function YoureNeverStuck() {
   return (
-    <section className="w-full bg-white py-14 sm:py-16 lg:py-20">
+    <section className="w-full bg-white py-14 font-['Space_Grotesk'] sm:py-16 lg:py-20">
       <div className="mx-auto flex w-full max-w-[1760px] flex-col items-start gap-3.5 px-5 sm:px-8 md:px-12 lg:px-16 xl:px-36">
-        
+
         {/* Label */}
         <motion.div
           variants={itemVariants}
@@ -67,7 +67,7 @@ export default function YoureNeverStuck() {
           viewport={{ once: true, amount: 0.3 }}
           className="w-full"
         >
-          <p className="font-['Space_Grotesk'] text-xs font-semibold leading-5 tracking-tight text-zinc-500">
+          <p className="text-xs font-semibold leading-5 tracking-tight text-zinc-500">
             IF SOMETHING&apos;S NOT AVAILABLE
           </p>
         </motion.div>
@@ -80,7 +80,7 @@ export default function YoureNeverStuck() {
           viewport={{ once: true, amount: 0.3 }}
           className="w-full max-w-[560px]"
         >
-          <h2 className="font-['Space_Grotesk'] text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
+          <h2 className="text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
             You&apos;re never stuck
           </h2>
         </motion.div>
@@ -115,17 +115,17 @@ export default function YoureNeverStuck() {
 
               {/* Content */}
               <div className="flex min-w-0 flex-1 flex-col items-start">
-                <h3 className="font-['Space_Grotesk'] text-base font-bold leading-6 text-zinc-900">
+                <h3 className="text-base font-bold leading-6 text-zinc-900">
                   {card.title}
                 </h3>
 
-                <p className="mt-0.5 max-w-[420px] font-['Space_Grotesk'] text-xs font-normal leading-5 text-zinc-600">
+                <p className="mt-0.5 max-w-[420px] text-xs font-normal leading-5 text-zinc-600">
                   {card.description}
                 </p>
 
                 <a
                   href="#"
-                  className="mt-2 font-['Space_Grotesk'] text-xs font-semibold leading-5 text-blue-600 transition-colors hover:text-blue-800"
+                  className="mt-2 text-xs font-semibold leading-5 text-blue-600 transition-colors hover:text-blue-800"
                 >
                   {card.link}
                 </a>

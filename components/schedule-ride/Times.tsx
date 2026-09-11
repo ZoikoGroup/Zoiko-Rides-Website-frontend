@@ -27,11 +27,11 @@ export default function Times() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white border-b border-stone-200"
+      className="w-full border-b border-stone-200 bg-white font-['Space_Grotesk']"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 py-16 sm:px-8 lg:px-16 xl:px-36">
         <div
-          className={`grid items-center gap-10 lg:grid-cols-[413px_minmax(0,1fr)] lg:gap-20 xl:gap-24 transition-all duration-1000 ease-out ${
+          className={`grid items-center gap-10 transition-all duration-1000 ease-out lg:grid-cols-[413px_minmax(0,1fr)] lg:gap-20 xl:gap-24 ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-10 opacity-0"

@@ -89,7 +89,7 @@ export default function RideFAQ() {
   };
 
   return (
-    <section className="w-full bg-white py-14 sm:py-16 lg:py-20">
+    <section className="w-full bg-white py-14 font-['Space_Grotesk'] sm:py-16 lg:py-20">
       <div className="mx-auto flex w-full max-w-[1760px] flex-col items-center gap-3.5 px-5 sm:px-8 md:px-12 lg:px-16 xl:px-36">
 
         {/* Label */}
@@ -100,7 +100,7 @@ export default function RideFAQ() {
           viewport={{ once: true, amount: 0.3 }}
           className="w-full text-center"
         >
-          <p className="font-['Space_Grotesk'] text-xs font-semibold leading-5 tracking-tight text-zinc-500">
+          <p className="text-xs font-semibold leading-5 tracking-tight text-zinc-500">
             QUESTIONS
           </p>
         </motion.div>
@@ -113,7 +113,7 @@ export default function RideFAQ() {
           viewport={{ once: true, amount: 0.3 }}
           className="w-full text-center"
         >
-          <h2 className="font-['Space_Grotesk'] text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
+          <h2 className="text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
             Getting a ride, answered
           </h2>
         </motion.div>
@@ -141,7 +141,7 @@ export default function RideFAQ() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-6 py-5 text-left"
                 >
-                  <span className="font-['Inter'] text-sm font-bold leading-7 text-zinc-900 sm:text-base">
+                  <span className="text-sm font-bold leading-7 text-zinc-900 sm:text-base">
                     {faq.question}
                   </span>
 
@@ -166,7 +166,7 @@ export default function RideFAQ() {
                   }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-3xl pb-5 pr-8 font-['Inter'] text-sm leading-6 text-zinc-600">
+                  <p className="max-w-3xl pb-5 pr-8 text-sm font-normal leading-6 text-zinc-600">
                     {faq.answer}
                   </p>
                 </motion.div>

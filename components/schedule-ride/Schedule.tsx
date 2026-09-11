@@ -31,27 +31,42 @@ export default function Schedule() {
   return (
     <section
       ref={sectionRef}
-      className={`relative overflow-hidden bg-[#101827] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`relative overflow-hidden px-5 py-16 font-['Space_Grotesk'] transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-10 opacity-0"
       }`}
     >
-      <div className="mx-auto w-full max-w-[1280px]">
+      {/* BACKGROUND IMAGE */}
+      <div className="absolute inset-0 -z-0">
+        <img
+          src="/images/schedule-ride/hero.png"
+          alt=""
+          className="h-full w-full object-cover"
+        />
+      </div>
+
+      {/* CONTENT */}
+      <div className="relative z-10 mx-auto w-full max-w-[1280px]">
         <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_590px] lg:gap-12">
-          
+
           {/* LEFT CONTENT */}
           <div className="flex flex-col items-start">
+
+            {/* LABEL */}
             <p className="text-xs font-semibold uppercase tracking-tight text-indigo-400">
               RIDE · SCHEDULE A RIDE
             </p>
 
+            {/* HEADING */}
             <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
               Schedule a ride.
             </h1>
 
+            {/* YELLOW LINE */}
             <div className="my-5 h-1 w-[84px] bg-yellow-500 transition-all duration-500 hover:w-24" />
 
+            {/* DESCRIPTION */}
             <p className="max-w-[500px] text-base leading-6 text-neutral-300 sm:text-lg">
               Plan a pickup for later today or a future date. Enter your trip
               and we&apos;ll show you eligible ride options and pickup times
@@ -60,6 +75,8 @@ export default function Schedule() {
 
             {/* ACTIONS */}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+
+              {/* PRIMARY */}
               <button
                 type="button"
                 className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg"
@@ -67,6 +84,7 @@ export default function Schedule() {
                 Check scheduled ride options
               </button>
 
+              {/* SECONDARY */}
               <button
                 type="button"
                 className="rounded-full border border-white/50 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#101827]"
@@ -92,6 +110,7 @@ export default function Schedule() {
                     strokeWidth="1"
                     className="text-gray-400"
                   />
+
                   <path
                     d="M8 7v4"
                     stroke="currentColor"
@@ -99,6 +118,7 @@ export default function Schedule() {
                     strokeLinecap="round"
                     className="text-gray-400"
                   />
+
                   <circle
                     cx="8"
                     cy="5"
@@ -132,7 +152,7 @@ export default function Schedule() {
 function ScheduleCard() {
   return (
     <div className="w-full rounded-[20px] bg-white p-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_35px_70px_-20px_rgba(0,0,0,0.5)] sm:p-7">
-      
+
       {/* HEADER */}
       <div>
         <h2 className="text-base font-bold leading-6 text-neutral-900">
@@ -159,7 +179,12 @@ function ScheduleCard() {
           type="button"
           className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-800"
         >
-          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 13 13"
+            fill="none"
+          >
             <circle
               cx="6.5"
               cy="6.5"
@@ -167,6 +192,7 @@ function ScheduleCard() {
               stroke="currentColor"
               strokeWidth="1"
             />
+
             <circle
               cx="6.5"
               cy="6.5"
@@ -194,7 +220,8 @@ function ScheduleCard() {
 
       {/* DATE + TIME */}
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        
+
+        {/* DATE */}
         <div>
           <label className="mb-1.5 block text-xs font-semibold leading-5 text-gray-600">
             Pickup date
@@ -207,6 +234,7 @@ function ScheduleCard() {
           />
         </div>
 
+        {/* TIME */}
         <div>
           <label className="mb-1.5 block text-xs font-semibold leading-5 text-gray-600">
             Pickup time
@@ -223,6 +251,7 @@ function ScheduleCard() {
 
       {/* NOTICE */}
       <div className="mt-4 flex items-start gap-2 rounded-[10px] bg-yellow-50 px-3 py-2.5">
+
         <svg
           width="14"
           height="16"
@@ -238,6 +267,7 @@ function ScheduleCard() {
             strokeWidth="1"
             className="text-yellow-700"
           />
+
           <path
             d="M7 7v3"
             stroke="currentColor"
@@ -245,6 +275,7 @@ function ScheduleCard() {
             strokeLinecap="round"
             className="text-yellow-700"
           />
+
           <circle
             cx="7"
             cy="5"
@@ -269,7 +300,9 @@ function ScheduleCard() {
 
       {/* FOOTER */}
       <div className="mt-4 text-center text-xs leading-5">
-        <span className="text-gray-600">Need a ride right now? </span>
+        <span className="text-gray-600">
+          Need a ride right now?{" "}
+        </span>
 
         <button
           type="button"
@@ -307,7 +340,9 @@ function InputField({
 
       <span
         className={`flex-1 truncate text-sm ${
-          disabled ? "text-neutral-900" : "text-neutral-500"
+          disabled
+            ? "text-neutral-900"
+            : "text-neutral-500"
         }`}
       >
         {placeholder}
@@ -341,6 +376,7 @@ function FieldIcon({
           stroke="currentColor"
           strokeWidth="1.2"
         />
+
         <circle
           cx="8"
           cy="7"
@@ -360,6 +396,7 @@ function FieldIcon({
           stroke="currentColor"
           strokeWidth="1.2"
         />
+
         <circle
           cx="8"
           cy="7"
@@ -383,6 +420,7 @@ function FieldIcon({
           stroke="currentColor"
           strokeWidth="1.2"
         />
+
         <path
           d="M5 2v3M11 2v3M2 6h12"
           stroke="currentColor"
@@ -402,6 +440,7 @@ function FieldIcon({
         stroke="currentColor"
         strokeWidth="1.2"
       />
+
       <path
         d="M8 4.5V8l2.2 1.5"
         stroke="currentColor"

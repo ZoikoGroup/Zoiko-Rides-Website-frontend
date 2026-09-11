@@ -33,7 +33,7 @@ export default function RideOptions() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-slate-50 py-16 sm:py-20 lg:py-24"
+      className="w-full overflow-hidden bg-slate-50 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16 xl:px-24">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-20">

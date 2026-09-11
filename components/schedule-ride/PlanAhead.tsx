@@ -66,7 +66,7 @@ export default function PlanAhead() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-zinc-900"
+      className="w-full bg-zinc-900 font-['Space_Grotesk']"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 py-16 sm:px-8 sm:py-20 lg:px-16 xl:px-36">
         {/* Header */}

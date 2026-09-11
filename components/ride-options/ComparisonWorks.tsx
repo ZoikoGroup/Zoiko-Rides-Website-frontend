@@ -34,15 +34,6 @@ export default function ComparisonWorks() {
       ref={sectionRef}
       className="w-full overflow-hidden bg-white"
     >
-      {/* TOP GRADIENT BAR */}
-      <div
-        className={`h-16 w-full bg-gradient-to-r from-indigo-950 to-orange-500 transition-all duration-1000 ease-out motion-reduce:transition-none ${
-          isVisible
-            ? "translate-x-0 opacity-100"
-            : "-translate-x-full opacity-0"
-        }`}
-      />
-
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:px-16 xl:px-24">
         {/* SECTION HEADER */}
         <div

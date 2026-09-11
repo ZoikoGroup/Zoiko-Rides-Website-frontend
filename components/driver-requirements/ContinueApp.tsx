@@ -38,6 +38,7 @@ export default function ContinueApp() {
         w-full
         overflow-hidden
         bg-[#F5F7FA]
+        font-['Space_Grotesk']
         px-4
         py-16
         sm:px-6
@@ -59,11 +60,11 @@ export default function ContinueApp() {
           rounded-full
           bg-[#245DFF]/5
           blur-3xl
+          opacity-0
           transition-all
           duration-1000
           group-[.is-visible]:scale-125
           group-[.is-visible]:opacity-100
-          opacity-0
         "
       />
 

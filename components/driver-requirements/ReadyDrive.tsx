@@ -37,7 +37,7 @@ export default function ReadyDrive() {
         relative
         w-full
         overflow-hidden
-        bg-[#102A43]
+        font-['Space_Grotesk']
         px-4
         pt-16
         pb-20
@@ -49,48 +49,14 @@ export default function ReadyDrive() {
         lg:pb-32
       "
     >
-      {/* Background glow */}
-      <div
-        className="
-          pointer-events-none
-          absolute
-          left-1/2
-          top-1/2
-          h-[420px]
-          w-[420px]
-          -translate-x-1/2
-          -translate-y-1/2
-          rounded-full
-          bg-[#245DFF]/10
-          blur-3xl
-          opacity-0
-          scale-75
-          transition-all
-          duration-1000
-          ease-out
-          group-[.is-visible]:scale-110
-          group-[.is-visible]:opacity-100
-        "
-      />
-
-      {/* Decorative glow */}
-      <div
-        className="
-          pointer-events-none
-          absolute
-          -right-32
-          -top-32
-          h-72
-          w-72
-          rounded-full
-          bg-[#245DFF]/10
-          blur-3xl
-          opacity-0
-          transition-opacity
-          duration-1000
-          group-[.is-visible]:opacity-100
-        "
-      />
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/driver-requirements/bg.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
 
       <div
         className="

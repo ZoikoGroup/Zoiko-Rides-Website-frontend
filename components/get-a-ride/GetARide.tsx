@@ -31,15 +31,15 @@ export default function GetARide() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#101827]"
+      className="relative overflow-hidden font-['Space_Grotesk']"
     >
       {/* Background */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[#101827]" />
-
-        <div className="absolute inset-0 bg-gradient-to-br from-zinc-900/30 via-zinc-900/5 via-[38%] to-zinc-900/90" />
-
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(30,64,175,0.12),transparent_45%)]" />
+        <img
+          src="/images/get-a-ride/get-a-ride.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
       </div>
 
       {/* Main Content */}

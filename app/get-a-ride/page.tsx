@@ -6,6 +6,7 @@ import {
   HowItWorks,
   PickupPrivacy,
   Pricing,
+  ReadyToGo,
   RideFAQ,
   RideOptionsPreview,
   Safety,
@@ -26,6 +27,7 @@ export default function Page() {
       <AfterRequest />
       <YoureNeverStuck />
       <RideFAQ />
+      <ReadyToGo />
     </main>
   );
 }

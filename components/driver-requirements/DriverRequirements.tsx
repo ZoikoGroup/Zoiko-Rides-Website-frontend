@@ -29,20 +29,22 @@ export default function DriverRequirements() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden">
-      {/* Background */}
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden font-['Space_Grotesk']"
+    >
+      {/* Background Image */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[#101827]" />
-
-        <div className="absolute inset-0 bg-gradient-to-br from-zinc-900/30 via-zinc-900/5 via-[38%] to-zinc-900/90" />
-
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(30,64,175,0.12),transparent_45%)]" />
+        <img
+          src="/images/driver-requirements/hero.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
       </div>
 
       {/* Content */}
       <div className="relative mx-auto flex min-h-[650px] w-full max-w-[1280px] items-center px-5 py-14 sm:px-8 md:px-10 lg:px-12 xl:px-0">
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_510px] lg:gap-14">
-
           {/* LEFT CONTENT */}
           <div
             className={`flex flex-col items-start transition-all duration-1000 ease-out ${
@@ -66,7 +68,7 @@ export default function DriverRequirements() {
             {/* Yellow line */}
             <div className="my-5 h-1 w-[84px] bg-yellow-500" />
 
-            <p className="max-w-[520px] text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">
+            <p className="max-w-[520px] text-sm font-normal leading-6 text-slate-300 sm:text-base sm:leading-7">
               Requirements vary by market and operating model. Choose
               <br className="hidden sm:block" />
               where you want to drive to understand the categories of
@@ -124,9 +126,6 @@ export default function DriverRequirements() {
           </div>
         </div>
       </div>
-
-      {/* Bottom Gradient */}
-      <div className="relative h-14 bg-gradient-to-r from-indigo-950 via-purple-900 to-orange-500 sm:h-16" />
     </section>
   );
 }
@@ -164,21 +163,19 @@ function MarketCheckCard() {
 
   return (
     <div className="group w-full rounded-[20px] bg-white p-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_35px_70px_-20px_rgba(0,0,0,0.55)] sm:p-7">
-
       {/* Heading */}
       <div>
         <h3 className="text-xl font-semibold leading-8 text-zinc-900">
           Check Your Market
         </h3>
 
-        <p className="mt-0.5 text-sm leading-5 text-zinc-500">
+        <p className="mt-0.5 text-sm font-normal leading-5 text-zinc-500">
           Find out what you&apos;ll need to drive in your area
         </p>
       </div>
 
       {/* Form */}
       <div className="mt-6 flex flex-col gap-3.5">
-
         {/* SEARCH */}
         <div className="flex flex-col gap-2">
           <label
@@ -189,8 +186,6 @@ function MarketCheckCard() {
           </label>
 
           <div className="group/input flex min-h-[46px] items-center rounded-[10px] border border-stone-200 px-4 transition-all duration-300 hover:border-blue-400 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/10">
-
-            {/* Search SVG */}
             <svg
               width="14"
               height="14"
@@ -224,7 +219,6 @@ function MarketCheckCard() {
               className="w-full bg-transparent text-sm leading-6 text-zinc-900 outline-none placeholder:text-gray-400"
             />
 
-            {/* Clear */}
             {location && (
               <button
                 type="button"
@@ -249,13 +243,10 @@ function MarketCheckCard() {
             )}
           </div>
 
-          {/* Typing feedback */}
           {location && (
-            <p className="px-1 text-xs text-blue-600">
+            <p className="px-1 text-xs font-normal text-blue-600">
               Searching for{" "}
-              <span className="font-semibold">
-                {location}
-              </span>
+              <span className="font-semibold">{location}</span>
             </p>
           )}
         </div>
@@ -275,35 +266,18 @@ function MarketCheckCard() {
               value={country}
               onChange={handleCountryChange}
               className={`min-h-[46px] w-full appearance-none rounded-[10px] border border-stone-200 bg-white px-4 pr-10 text-sm outline-none transition-all duration-300 hover:border-blue-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 ${
-                country
-                  ? "text-zinc-900"
-                  : "text-gray-400"
+                country ? "text-zinc-900" : "text-gray-400"
               }`}
             >
               <option value="">Select country</option>
 
-              <option value="India">
-                India
-              </option>
-
-              <option value="United States">
-                United States
-              </option>
-
-              <option value="United Kingdom">
-                United Kingdom
-              </option>
-
-              <option value="Australia">
-                Australia
-              </option>
-
-              <option value="Canada">
-                Canada
-              </option>
+              <option value="India">India</option>
+              <option value="United States">United States</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Australia">Australia</option>
+              <option value="Canada">Canada</option>
             </select>
 
-            {/* Dropdown SVG */}
             <svg
               width="14"
               height="14"
@@ -338,107 +312,56 @@ function MarketCheckCard() {
               onChange={(e) => setCity(e.target.value)}
               disabled={!country}
               className={`min-h-[46px] w-full appearance-none rounded-[10px] border border-stone-200 bg-white px-4 pr-10 text-sm outline-none transition-all duration-300 hover:border-blue-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-300 ${
-                city
-                  ? "text-zinc-900"
-                  : "text-gray-400"
+                city ? "text-zinc-900" : "text-gray-400"
               }`}
             >
               <option value="">
-                {country
-                  ? "Select city"
-                  : "Select country first"}
+                {country ? "Select city" : "Select country first"}
               </option>
 
               {country === "India" && (
                 <>
-                  <option value="Hyderabad">
-                    Hyderabad
-                  </option>
-
-                  <option value="Bengaluru">
-                    Bengaluru
-                  </option>
-
-                  <option value="Mumbai">
-                    Mumbai
-                  </option>
-
-                  <option value="Delhi">
-                    Delhi
-                  </option>
-
-                  <option value="Chennai">
-                    Chennai
-                  </option>
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Chennai">Chennai</option>
                 </>
               )}
 
               {country === "United States" && (
                 <>
-                  <option value="New York">
-                    New York
-                  </option>
-
-                  <option value="Los Angeles">
-                    Los Angeles
-                  </option>
-
-                  <option value="Chicago">
-                    Chicago
-                  </option>
+                  <option value="New York">New York</option>
+                  <option value="Los Angeles">Los Angeles</option>
+                  <option value="Chicago">Chicago</option>
                 </>
               )}
 
               {country === "United Kingdom" && (
                 <>
-                  <option value="London">
-                    London
-                  </option>
-
-                  <option value="Manchester">
-                    Manchester
-                  </option>
-
-                  <option value="Birmingham">
-                    Birmingham
-                  </option>
+                  <option value="London">London</option>
+                  <option value="Manchester">Manchester</option>
+                  <option value="Birmingham">Birmingham</option>
                 </>
               )}
 
               {country === "Australia" && (
                 <>
-                  <option value="Sydney">
-                    Sydney
-                  </option>
-
-                  <option value="Melbourne">
-                    Melbourne
-                  </option>
-
-                  <option value="Brisbane">
-                    Brisbane
-                  </option>
+                  <option value="Sydney">Sydney</option>
+                  <option value="Melbourne">Melbourne</option>
+                  <option value="Brisbane">Brisbane</option>
                 </>
               )}
 
               {country === "Canada" && (
                 <>
-                  <option value="Toronto">
-                    Toronto
-                  </option>
-
-                  <option value="Vancouver">
-                    Vancouver
-                  </option>
-
-                  <option value="Montreal">
-                    Montreal
-                  </option>
+                  <option value="Toronto">Toronto</option>
+                  <option value="Vancouver">Vancouver</option>
+                  <option value="Montreal">Montreal</option>
                 </>
               )}
             </select>
 
-            {/* Dropdown SVG */}
             <svg
               width="14"
               height="14"
@@ -476,9 +399,7 @@ function MarketCheckCard() {
             : "cursor-not-allowed bg-blue-600/40 text-white/80"
         }`}
       >
-        <span>
-          Check Requirements for Your Market
-        </span>
+        <span>Check Requirements for Your Market</span>
 
         <svg
           width="16"
@@ -486,9 +407,7 @@ function MarketCheckCard() {
           viewBox="0 0 16 16"
           fill="none"
           className={`transition-transform duration-300 ${
-            canCheck
-              ? "group-hover/button:translate-x-1"
-              : ""
+            canCheck ? "group-hover/button:translate-x-1" : ""
           }`}
         >
           <path

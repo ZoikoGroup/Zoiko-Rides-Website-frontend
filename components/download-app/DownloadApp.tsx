@@ -32,9 +32,18 @@ export default function DownloadApp() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-gray-950 pt-16"
+      className="relative w-full overflow-hidden pt-16 font-['Space_Grotesk']"
     >
-      <div className="mx-auto w-full max-w-[1760px] px-6 pb-16 sm:px-10 md:px-16 lg:px-24 xl:px-36">
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/download-app/hero.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
+
+      <div className="relative mx-auto w-full max-w-[1760px] px-6 pb-16 sm:px-10 md:px-16 lg:px-24 xl:px-36">
         {/* =========================================================
             TWO COLUMN LAYOUT
         ========================================================== */}
@@ -54,7 +63,7 @@ export default function DownloadApp() {
                 }
               `}
             >
-              <span className="font-['Space_Grotesk'] text-xs font-semibold leading-5 tracking-tight text-yellow-500">
+              <span className="text-xs font-semibold leading-5 tracking-tight text-yellow-500">
                 RIDE / LEARN
               </span>
             </div>
@@ -74,7 +83,7 @@ export default function DownloadApp() {
                 transitionDelay: isVisible ? "100ms" : "0ms",
               }}
             >
-              <h2 className="font-['Space_Grotesk'] text-4xl font-bold leading-[1.1] text-white sm:text-5xl sm:leading-[52.5px]">
+              <h2 className="text-4xl font-bold leading-[1.1] text-white sm:text-5xl sm:leading-[52.5px]">
                 Download the app
               </h2>
             </div>
@@ -106,7 +115,7 @@ export default function DownloadApp() {
                 transitionDelay: isVisible ? "300ms" : "0ms",
               }}
             >
-              <p className="font-['Space_Grotesk'] text-base font-normal leading-6 text-slate-300">
+              <p className="text-base font-normal leading-6 text-slate-300">
                 Continue your trip on iOS or Android. We show only
                 <br className="hidden sm:block" />
                 the app destinations currently approved for your
@@ -174,7 +183,7 @@ export default function DownloadApp() {
                   />
                 </span>
 
-                <span className="whitespace-nowrap font-['Space_Grotesk'] text-base font-semibold text-white">
+                <span className="whitespace-nowrap text-base font-semibold text-white">
                   Choose your platform
                 </span>
               </button>
@@ -196,7 +205,7 @@ export default function DownloadApp() {
                   active:scale-95
                 "
               >
-                <span className="whitespace-nowrap font-['Space_Grotesk'] text-base font-semibold text-white">
+                <span className="whitespace-nowrap text-base font-semibold text-white">
                   Get a ride
                 </span>
               </button>
@@ -243,7 +252,7 @@ export default function DownloadApp() {
                 </div>
 
                 {/* MESSAGE */}
-                <p className="max-w-[480px] font-['Space_Grotesk'] text-sm font-normal leading-5 text-gray-400 sm:text-base sm:leading-6">
+                <p className="max-w-[480px] text-sm font-normal leading-5 text-gray-400 sm:text-base sm:leading-6">
                   Store and platform availability can vary by region and
                   device. We never claim availability we haven&apos;t
                   verified.
@@ -384,11 +393,11 @@ export default function DownloadApp() {
 
                   {/* CARD TEXT */}
                   <div className="flex min-w-0 flex-col">
-                    <div className="font-['Space_Grotesk'] text-sm font-semibold leading-5 text-white">
+                    <div className="text-sm font-semibold leading-5 text-white">
                       Continue on your phone
                     </div>
 
-                    <div className="font-['Space_Grotesk'] text-xs font-normal leading-4 text-gray-400">
+                    <div className="text-xs font-normal leading-4 text-gray-400">
                       Available platform actions shown below
                     </div>
                   </div>
@@ -399,24 +408,14 @@ export default function DownloadApp() {
         </div>
       </div>
 
-      {/* =========================================================
-          BOTTOM GRADIENT
-      ========================================================== */}
-      <div
-        className={`
-          h-16 w-full
-          bg-gradient-to-r from-indigo-950 to-orange-500
-          transition-all duration-1000 ease-out
-          ${
-            isVisible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-8 opacity-0"
-          }
-        `}
-        style={{
-          transitionDelay: isVisible ? "1100ms" : "0ms",
-        }}
-      />
+      {/* Bottom Background Image */}
+      <div className="relative h-16 w-full overflow-hidden">
+        <img
+          src="/images/download-app/hero.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
     </section>
   );
 }

@@ -47,7 +47,7 @@ export default function ManageRide() {
   return (
     <section
       ref={sectionRef}
-      className="w-full border-b border-stone-200 bg-stone-100"
+      className="w-full border-b border-stone-200 bg-stone-100 font-['Space_Grotesk']"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-20 xl:px-36">
         {/* Header */}
