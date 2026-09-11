@@ -139,10 +139,18 @@ export default function SafetyTrust() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-[#080C12] py-20 sm:py-24"
+      className="relative w-full overflow-hidden py-20 font-['Space_Grotesk'] sm:py-24"
     >
-      <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-16 xl:px-36">
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/how-it-works/bg.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
 
+      <div className="relative mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-16 xl:px-36">
         {/* ================= HEADER ================= */}
         <div
           className={`transition-all duration-700 ease-out ${
@@ -162,7 +170,6 @@ export default function SafetyTrust() {
 
         {/* ================= TWO CARDS ================= */}
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
-
           {cards.map((card, index) => {
             const emergency = card.type === "emergency";
 
@@ -188,7 +195,6 @@ export default function SafetyTrust() {
                 )}
 
                 <div className="relative flex h-full flex-col">
-
                   {/* ================= TITLE ================= */}
                   <div className="flex items-center gap-3">
                     <div
@@ -207,7 +213,7 @@ export default function SafetyTrust() {
                   </div>
 
                   {/* ================= DESCRIPTION ================= */}
-                  <p className="mt-4 max-w-[700px] text-sm leading-5 text-neutral-300">
+                  <p className="mt-4 max-w-[700px] text-sm font-normal leading-5 text-neutral-300">
                     {card.description}
                   </p>
 
@@ -216,7 +222,7 @@ export default function SafetyTrust() {
                     {card.points.map((point) => (
                       <li
                         key={point}
-                        className="flex items-start gap-2.5 text-sm leading-5 text-slate-300"
+                        className="flex items-start gap-2.5 text-sm font-normal leading-5 text-slate-300"
                       >
                         <span className="mt-0.5 shrink-0">
                           <CheckIcon type={card.type} />
@@ -230,6 +236,7 @@ export default function SafetyTrust() {
                   {/* ================= BUTTON ================= */}
                   <div className="mt-6">
                     <button
+                      type="button"
                       className={`rounded-full px-6 py-3.5 text-base transition-all duration-300 active:translate-y-0 ${
                         emergency
                           ? "bg-yellow-500 font-bold text-orange-950 hover:-translate-y-1 hover:bg-yellow-400 hover:shadow-lg hover:shadow-yellow-500/20"
@@ -239,12 +246,10 @@ export default function SafetyTrust() {
                       {card.button}
                     </button>
                   </div>
-
                 </div>
               </article>
             );
           })}
-
         </div>
       </div>
     </section>

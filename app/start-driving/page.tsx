@@ -5,6 +5,7 @@ import {
   FAQ,
   Fleet,
   Need,
+  ReadyToStartDriving,
   Requirements,
   Schedule,
   Start,
@@ -25,6 +26,7 @@ export default function Page() {
       <Fleet />
       <DriverX />
       <FAQ />
+      <ReadyToStartDriving />
     </main>
   );
 }

@@ -32,7 +32,7 @@ export default function PriceAndQuote() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full overflow-hidden bg-white py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-5 sm:px-8 md:grid-cols-2 md:gap-12 lg:gap-16 lg:px-16 xl:px-24">
         {/* LEFT COLUMN */}

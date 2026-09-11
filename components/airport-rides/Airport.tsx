@@ -31,32 +31,26 @@ export default function Airport() {
   return (
     <section
       ref={sectionRef}
-      className={`relative overflow-hidden transition-all duration-1000 ease-out ${
+      className={`relative overflow-hidden font-['Space_Grotesk'] transition-all duration-1000 ease-out ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-10 opacity-0"
       }`}
     >
-      {/* Background */}
+      {/* Background Image */}
       <div className="absolute inset-0">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url('/airport-rides/airport-bg.jpg')",
-          }}
+        <img
+          src="/images/airport-rides/hero.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
         />
-
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-[#101827]/90" />
       </div>
 
       {/* Content */}
       <div className="relative mx-auto flex min-h-[520px] w-full max-w-[1280px] items-center px-5 py-12 sm:px-8 md:px-10 lg:px-12 xl:px-0">
         <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_590px] lg:gap-12">
-
           {/* LEFT CONTENT */}
           <div className="flex flex-col items-start">
-
             <p className="mb-4 text-xs font-semibold leading-5 tracking-tight text-yellow-500">
               AIRPORT RIDES
             </p>
@@ -72,7 +66,7 @@ export default function Airport() {
             {/* Yellow line */}
             <div className="my-5 h-1 w-[84px] bg-yellow-500" />
 
-            <p className="max-w-[500px] text-sm leading-6 text-slate-300 sm:text-base">
+            <p className="max-w-[500px] text-sm font-normal leading-6 text-slate-300 sm:text-base">
               Tell us your airport and direction — we&apos;ll confirm
               <br className="hidden sm:block" />
               what&apos;s actually supported before you plan any
@@ -82,7 +76,6 @@ export default function Airport() {
 
             {/* Features */}
             <div className="mt-6 flex flex-wrap gap-x-10 gap-y-5 sm:gap-x-12 lg:gap-x-14">
-
               <Feature
                 title="To / From"
                 description={
@@ -115,18 +108,13 @@ export default function Airport() {
                   </>
                 }
               />
-
             </div>
           </div>
 
           {/* RIGHT BOOKING CARD */}
           <BookingCard />
-
         </div>
       </div>
-
-      {/* Bottom gradient */}
-      <div className="relative h-14 bg-gradient-to-r from-indigo-950 via-purple-900 to-orange-500 sm:h-16" />
     </section>
   );
 }
@@ -148,7 +136,7 @@ function Feature({
         {title}
       </h3>
 
-      <p className="mt-0.5 text-xs leading-5 text-gray-400">
+      <p className="mt-0.5 text-xs font-normal leading-5 text-gray-300">
         {description}
       </p>
     </div>
@@ -162,7 +150,6 @@ function Feature({
 function BookingCard() {
   return (
     <div className="w-full rounded-[20px] bg-white p-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_35px_70px_-20px_rgba(0,0,0,0.55)] sm:p-7">
-
       {/* Tabs */}
       <div className="mb-4 inline-flex rounded-full bg-gray-200 p-1">
         <button
@@ -182,7 +169,6 @@ function BookingCard() {
 
       {/* Pickup / Airport */}
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-
         <Field
           icon="location"
           label="PICKUP"
@@ -202,12 +188,10 @@ function BookingCard() {
             </>
           }
         />
-
       </div>
 
       {/* Date / Time */}
       <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-
         <Field
           icon="calendar"
           label="DATE"
@@ -219,12 +203,10 @@ function BookingCard() {
           label="TIME"
           text="Now"
         />
-
       </div>
 
       {/* Buttons */}
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-
         <button
           type="button"
           className="group flex items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:text-base"
@@ -254,12 +236,10 @@ function BookingCard() {
         >
           Schedule a ride
         </button>
-
       </div>
 
       {/* Information */}
       <div className="mt-4 flex items-start gap-2 border-t border-stone-200 pt-4">
-
         <svg
           width="13"
           height="14"
@@ -290,11 +270,10 @@ function BookingCard() {
           />
         </svg>
 
-        <p className="text-xs leading-5 text-zinc-500">
+        <p className="text-xs font-normal leading-5 text-zinc-500">
           Terminal, pickup guidance and flight-detail fields only appear once
           we&apos;ve confirmed they apply to your trip.
         </p>
-
       </div>
     </div>
   );

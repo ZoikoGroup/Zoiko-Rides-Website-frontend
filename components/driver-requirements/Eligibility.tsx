@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const steps = [
   {
@@ -27,92 +27,226 @@ const steps = [
 
 export default function Eligibility() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
 
     if (!section) return;
 
-    const elements = section.querySelectorAll(".eligibility-reveal");
-
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-          }
-        });
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(section);
+        }
       },
       {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px",
+        threshold: 0.12,
+        rootMargin: "0px 0px -60px 0px",
       }
     );
 
-    elements.forEach((element) => {
-      observer.observe(element);
-    });
+    observer.observe(section);
 
-    return () => {
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white px-5 py-16 sm:px-8 sm:py-[72px] lg:px-10 xl:px-16"
+      className="
+        w-full
+        bg-white
+        font-['Space_Grotesk']
+        px-5
+        py-16
+        sm:px-8
+        sm:py-20
+        lg:px-16
+        xl:px-36
+      "
     >
-      <div className="mx-auto flex w-full max-w-[1160px] flex-col">
-        {/* Heading */}
-        <div className="eligibility-reveal translate-y-6 text-center opacity-0 transition-all duration-700 ease-out">
-          <h2 className="font-inter text-[30px] font-bold leading-[38px] tracking-[-0.02em] text-[#102A43] sm:text-[34px] sm:leading-[40px]">
+      <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-10">
+        {/* HEADING */}
+        <div
+          className={`
+            translate-y-6
+            transition-all
+            duration-700
+            ease-out
+            ${
+              isVisible
+                ? "translate-y-0 opacity-100"
+                : "opacity-0"
+            }
+          `}
+        >
+          <h2
+            className="
+              text-center
+              text-4xl
+              font-bold
+              leading-10
+              tracking-[-0.02em]
+              text-[#102A43]
+            "
+          >
             How eligibility works
           </h2>
         </div>
 
-        {/* Timeline */}
-        <div className="mt-8 sm:mt-9">
-          <div className="relative">
-            {/* Middle connecting line */}
-            <div className="pointer-events-none absolute left-[8.5%] right-[8.5%] top-[28px] hidden h-[2px] bg-[#245DFF] lg:block" />
+        {/* STEPS */}
+        <div className="flex w-full flex-col gap-4">
+          <div
+            className="
+              relative
+              flex
+              w-full
+              flex-col
+              items-center
+              gap-8
+              pb-8
+              sm:flex-row
+              sm:items-start
+              sm:gap-3
+            "
+          >
+            {/* CONNECTING LINE */}
+            <div
+              className={`
+                pointer-events-none
+                absolute
+                left-[10%]
+                right-[10%]
+                top-[28px]
+                hidden
+                h-0.5
+                origin-left
+                bg-[#245DFF]
+                transition-transform
+                duration-1000
+                ease-out
+                sm:block
+                ${
+                  isVisible
+                    ? "scale-x-100"
+                    : "scale-x-0"
+                }
+              `}
+            />
 
-            {/* Steps */}
-            <div className="relative grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0">
-              {steps.map((step, index) => (
+            {steps.map((step, index) => (
+              <div
+                key={step.number}
+                className={`
+                  group
+                  relative
+                  z-10
+                  flex
+                  w-full
+                  flex-col
+                  items-center
+                  gap-4
+                  transition-all
+                  duration-700
+                  ease-out
+                  sm:w-1/5
+                  ${
+                    isVisible
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-6 opacity-0"
+                  }
+                `}
+                style={{
+                  transitionDelay: `${100 + index * 100}ms`,
+                }}
+              >
+                {/* NUMBER CIRCLE */}
                 <div
-                  key={step.number}
-                  className="eligibility-reveal group flex translate-y-6 flex-col items-center opacity-0 transition-all duration-700 ease-out"
-                  style={{
-                    transitionDelay: `${150 + index * 100}ms`,
-                  }}
+                  className="
+                    relative
+                    flex
+                    h-14
+                    w-14
+                    shrink-0
+                    items-center
+                    justify-center
+                    rounded-3xl
+                    bg-[#245DFF]
+                    outline
+                    outline-4
+                    outline-offset-[-4px]
+                    outline-white
+                    shadow-[0_0_0_2px_rgba(36,93,255,1)]
+                    transition-all
+                    duration-300
+                    ease-out
+                    group-hover:-translate-y-1
+                    group-hover:scale-105
+                    group-hover:shadow-[0_8px_20px_rgba(36,93,255,0.25)]
+                  "
                 >
-                  {/* Circle */}
-                  <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-white bg-[#245DFF] shadow-[0_0_0_2px_#245DFF] transition-transform duration-300 group-hover:scale-105">
-                    <span className="font-inter text-lg font-bold leading-7 text-white">
-                      {step.number}
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <div className="mt-4 flex min-h-[20px] w-full items-center justify-center px-2">
-                    <span className="font-inter text-center text-sm font-semibold leading-5 text-[#102A43] transition-colors duration-300 group-hover:text-[#245DFF]">
-                      {step.title}
-                    </span>
-                  </div>
+                  <span
+                    className="
+                      relative
+                      z-10
+                      text-center
+                      text-lg
+                      font-bold
+                      leading-7
+                      text-white
+                    "
+                  >
+                    {step.number}
+                  </span>
                 </div>
-              ))}
-            </div>
+
+                {/* STEP TITLE */}
+                <div className="flex w-full flex-col items-center">
+                  <span
+                    className="
+                      text-center
+                      text-sm
+                      font-semibold
+                      leading-5
+                      text-[#102A43]
+                      transition-all
+                      duration-300
+                      group-hover:-translate-y-0.5
+                      group-hover:text-[#245DFF]
+                    "
+                  >
+                    {step.title}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
 
-          {/* Information Box */}
+          {/* INFORMATION BOX */}
           <div
-            className="eligibility-reveal mt-8 translate-y-6 rounded-xl border border-[#B8DFFF] bg-[#F4F9FF] px-5 py-4 text-center opacity-0 transition-all duration-700 ease-out sm:mt-9 sm:px-6 sm:py-[15px]"
+            className={`
+              translate-y-6
+              rounded-xl
+              border
+              border-[#BFE3FF]
+              bg-[#F1F9FF]
+              p-5
+              transition-all
+              duration-700
+              ease-out
+              ${
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "opacity-0"
+              }
+            `}
             style={{
               transitionDelay: "650ms",
             }}
           >
-            <p className="font-inter text-xs font-normal leading-5 text-[#245DFF] sm:text-[13px]">
+            <p className="text-center text-sm font-normal leading-5 text-[#245DFF]">
               Meeting the published requirements is part of the application
               process. Driver readiness is confirmed only after approved
               onboarding checks are completed.
@@ -120,37 +254,6 @@ export default function Eligibility() {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .font-inter {
-          font-family:
-            Inter,
-            ui-sans-serif,
-            system-ui,
-            -apple-system,
-            BlinkMacSystemFont,
-            "Segoe UI",
-            sans-serif;
-        }
-
-        .eligibility-reveal.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .eligibility-reveal,
-          .eligibility-reveal.is-visible {
-            opacity: 1;
-            transform: none;
-            transition: none !important;
-          }
-
-          .group:hover {
-            transform: none !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

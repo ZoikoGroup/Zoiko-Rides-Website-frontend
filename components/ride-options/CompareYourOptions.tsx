@@ -14,7 +14,7 @@ const rideOptions = [
     quote: "Current quote · expires in 4:32",
     status: "● Live",
     statusClass: "bg-emerald-50 text-emerald-600",
-    image: "/images/ride-options/standard.png",
+    image: "/images/ride-options/standard1.png",
     selected: true,
   },
   {
@@ -75,7 +75,7 @@ export default function CompareYourOptions() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-slate-50 py-16 sm:py-20 lg:py-24"
+      className="w-full bg-slate-50 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16 xl:px-24">
         {/* HEADER */}

@@ -32,7 +32,7 @@ export default function OnAComputer() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white py-20"
+      className="w-full overflow-hidden bg-white py-20 font-['Space_Grotesk']"
     >
       <div className="mx-auto flex w-full max-w-[1760px] flex-col items-start gap-3.5 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-36">
         {/* =========================================================
@@ -49,7 +49,7 @@ export default function OnAComputer() {
             }
           `}
         >
-          <span className="font-['Space_Grotesk'] text-xs font-semibold leading-5 tracking-tight text-zinc-500">
+          <span className="text-xs font-semibold leading-5 tracking-tight text-zinc-500">
             ON A COMPUTER?
           </span>
         </div>
@@ -72,7 +72,7 @@ export default function OnAComputer() {
             transitionDelay: isVisible ? "100ms" : "0ms",
           }}
         >
-          <h2 className="font-['Space_Grotesk'] text-3xl font-bold leading-10 text-zinc-900 sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-10 text-zinc-900 sm:text-4xl">
             Get the app on your phone
           </h2>
         </div>
@@ -95,7 +95,7 @@ export default function OnAComputer() {
             transitionDelay: isVisible ? "200ms" : "0ms",
           }}
         >
-          <p className="font-['Space_Grotesk'] text-base font-normal leading-6 text-zinc-600">
+          <p className="text-base font-normal leading-6 text-zinc-600">
             Scan to continue on your phone, or use the platform links above —
             <br className="hidden sm:block" />
             whichever&apos;s easier.
@@ -103,16 +103,15 @@ export default function OnAComputer() {
         </div>
 
         {/* =========================================================
-            DARK QR SECTION
+            QR SECTION
         ========================================================== */}
         <div
           className={`
-            mt-0
-            flex w-full
+            relative mt-0 flex w-full
             flex-col items-center
             gap-10
+            overflow-hidden
             rounded-[20px]
-            bg-zinc-950
             px-6 py-10
             sm:px-8 sm:py-12
             lg:flex-row
@@ -132,11 +131,21 @@ export default function OnAComputer() {
             transitionDelay: isVisible ? "350ms" : "0ms",
           }}
         >
+          {/* QR SECTION BACKGROUND IMAGE */}
+          <div className="absolute inset-0 -z-0">
+            <img
+              src="/images/download-app/bg.png"
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+
           {/* =======================================================
               LEFT CONTENT
           ======================================================== */}
           <div
             className={`
+              relative z-10
               flex w-full flex-1
               flex-col items-start gap-2
               transition-all duration-900 ease-out
@@ -152,14 +161,14 @@ export default function OnAComputer() {
           >
             {/* TITLE */}
             <div className="flex w-full flex-col items-start">
-              <h3 className="font-['Space_Grotesk'] text-xl font-bold leading-7 text-white">
+              <h3 className="text-xl font-bold leading-7 text-white">
                 Scan with your phone
               </h3>
             </div>
 
             {/* DESCRIPTION */}
             <div className="w-full max-w-96">
-              <p className="font-['Space_Grotesk'] text-sm font-normal leading-5 text-neutral-300">
+              <p className="text-sm font-normal leading-5 text-neutral-300">
                 The code opens this same page on your phone, where the
                 <br className="hidden md:block" />
                 right platform action is waiting. It&apos;s a convenience, not
@@ -182,7 +191,6 @@ export default function OnAComputer() {
                   outline outline-1
                   outline-offset-[-1px]
                   outline-white/50
-                  font-['Space_Grotesk']
                   text-base
                   font-semibold
                   leading-6
@@ -207,7 +215,6 @@ export default function OnAComputer() {
                   outline outline-1
                   outline-offset-[-1px]
                   outline-white/50
-                  font-['Space_Grotesk']
                   text-base
                   font-semibold
                   leading-6
@@ -230,7 +237,7 @@ export default function OnAComputer() {
           ======================================================== */}
           <div
             className={`
-              group
+              group relative z-10
               flex w-full max-w-44
               shrink-0
               flex-col items-center
@@ -277,7 +284,7 @@ export default function OnAComputer() {
 
             {/* QR TEXT */}
             <div className="flex flex-col items-center px-[4.84px]">
-              <p className="text-center font-['Space_Grotesk'] text-xs font-normal leading-4 text-zinc-500">
+              <p className="text-center text-xs font-normal leading-4 text-zinc-500">
                 Scan with your phone&apos;s
                 <br />
                 camera

@@ -64,8 +64,19 @@ const safetyFeatures = [
 
 export default function Safety() {
   return (
-    <section className="w-full bg-gray-950 py-14 sm:py-16 lg:py-20">
-      <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 md:px-12 lg:px-16 xl:px-36">
+    <section className="relative w-full overflow-hidden py-14 font-['Space_Grotesk'] sm:py-16 lg:py-20">
+
+      {/* BACKGROUND IMAGE */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/get-a-ride/safety.png"
+          alt=""
+          className="h-full w-full object-cover"
+        />
+      </div>
+
+      {/* CONTENT */}
+      <div className="relative mx-auto w-full max-w-[1760px] px-5 sm:px-8 md:px-12 lg:px-16 xl:px-36">
 
         {/* HEADER */}
         <motion.div
@@ -77,11 +88,11 @@ export default function Safety() {
             amount: 0.2,
           }}
         >
-          <p className="font-['Space_Grotesk'] text-xs font-semibold leading-5 tracking-tight text-gray-400">
+          <p className="text-xs font-semibold leading-5 tracking-tight text-gray-400">
             SAFETY
           </p>
 
-          <h2 className="mt-3 max-w-[560px] font-['Space_Grotesk'] text-3xl font-bold leading-10 text-white sm:text-4xl">
+          <h2 className="mt-3 max-w-[560px] text-3xl font-bold leading-10 text-white sm:text-4xl">
             Built into every trip
           </h2>
         </motion.div>
@@ -102,7 +113,7 @@ export default function Safety() {
                   once: true,
                   amount: 0.15,
                 }}
-                className="group rounded-2xl bg-gray-900 p-5 outline outline-1 outline-gray-800 transition-all duration-300 hover:-translate-y-1 hover:bg-gray-800 hover:shadow-xl"
+                className="group rounded-2xl bg-gray-900/90 p-5 outline outline-1 outline-gray-800 transition-all duration-300 hover:-translate-y-1 hover:bg-gray-800 hover:shadow-xl"
               >
                 {/* ICON */}
                 <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-blue-400/20 transition-transform duration-300 group-hover:scale-110">
@@ -114,12 +125,12 @@ export default function Safety() {
                 </div>
 
                 {/* TITLE */}
-                <h3 className="pt-2 font-['Space_Grotesk'] text-sm font-bold leading-5 text-white">
+                <h3 className="pt-2 text-sm font-bold leading-5 text-white">
                   {feature.title}
                 </h3>
 
                 {/* DESCRIPTION */}
-                <p className="mt-1 font-['Inter'] text-xs font-normal leading-5 text-gray-400">
+                <p className="mt-1 text-xs font-normal leading-5 text-gray-400">
                   {feature.description}
                 </p>
               </motion.div>
@@ -136,15 +147,15 @@ export default function Safety() {
             once: true,
             amount: 0.15,
           }}
-          className="mt-5 flex flex-col gap-5 rounded-[20px] border border-yellow-500/30 bg-gradient-to-r from-orange-950 to-zinc-900 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+          className="mt-5 flex flex-col gap-5 rounded-[20px] border border-yellow-500/30 bg-gradient-to-r from-orange-950/95 to-zinc-900/95 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
         >
           {/* TEXT */}
           <div className="flex flex-col gap-1">
-            <h3 className="font-['Space_Grotesk'] text-base font-bold leading-6 text-white">
+            <h3 className="text-base font-bold leading-6 text-white">
               Emergency during a trip?
             </h3>
 
-            <p className="font-['Space_Grotesk'] text-xs font-normal leading-5 text-orange-300">
+            <p className="text-xs font-normal leading-5 text-orange-300">
               A dedicated SOS path lives on every active trip — separate from
               general Help.
             </p>
@@ -153,7 +164,7 @@ export default function Safety() {
           {/* BUTTON */}
           <button
             type="button"
-            className="w-fit shrink-0 rounded-full bg-yellow-500 px-6 py-3.5 font-['Space_Grotesk'] text-sm font-bold text-orange-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-yellow-400 hover:shadow-lg sm:text-base"
+            className="w-fit shrink-0 rounded-full bg-yellow-500 px-6 py-3.5 text-sm font-bold text-orange-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-yellow-400 hover:shadow-lg sm:text-base"
           >
             Emergency help
           </button>

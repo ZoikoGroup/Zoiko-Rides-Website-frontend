@@ -57,7 +57,7 @@ export default function Confirm() {
   return (
     <section
       ref={sectionRef}
-      className="w-full border-b border-stone-200 bg-white"
+      className="w-full border-b border-stone-200 bg-white font-['Space_Grotesk']"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-20 xl:px-24">
         {/* Header */}

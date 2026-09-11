@@ -6,6 +6,7 @@ import {
   Pricing,
   Questions,
   Readiness,
+  ReadyToPlanAirportRide,
   RideOptions,
   Safety,
   Status,
@@ -28,6 +29,7 @@ export default function Page() {
       <Safety />
       <GetApp />
       <Questions />
+      <ReadyToPlanAirportRide />
     </main>
   );
 }

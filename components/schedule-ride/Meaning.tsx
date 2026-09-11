@@ -71,9 +71,20 @@ export default function Meaning() {
   return (
     <section
       ref={sectionRef}
-      className="w-full border-b border-slate-800 bg-[#100d21]"
+      className="relative w-full overflow-hidden border-b border-slate-800 font-['Space_Grotesk']"
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-20 xl:px-24">
+      {/* BACKGROUND IMAGE */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/schedule-ride/bg.png"
+          alt=""
+          className="h-full w-full object-cover"
+        />
+      </div>
+
+      {/* CONTENT */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-20 xl:px-24">
+
         {/* Header */}
         <div
           className={`w-full max-w-[700px] text-center transition-all duration-700 ease-out ${
@@ -128,7 +139,9 @@ export default function Meaning() {
               >
                 <span
                   className={`text-xs font-bold leading-5 ${
-                    stage.completed ? "text-white" : "text-zinc-400"
+                    stage.completed
+                      ? "text-white"
+                      : "text-zinc-400"
                   }`}
                 >
                   {stage.number}

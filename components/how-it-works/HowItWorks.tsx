@@ -27,12 +27,15 @@ export default function HowItWorks() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-[#070B12] py-16 sm:py-20 lg:py-24"
+      className="relative w-full overflow-hidden py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
-      {/* Subtle background glow */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[8%] top-[15%] h-72 w-72 rounded-full bg-blue-600/5 blur-3xl" />
-        <div className="absolute right-[8%] bottom-[10%] h-72 w-72 rounded-full bg-yellow-500/5 blur-3xl" />
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/how-it-works/hero.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
       </div>
 
       <div
@@ -65,12 +68,14 @@ export default function HowItWorks() {
           {/* Buttons */}
           <div className="mt-8 flex flex-wrap gap-3.5">
             <button
+              type="button"
               className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0"
             >
               Get a ride
             </button>
 
             <button
+              type="button"
               className="rounded-full border border-white/50 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/10 hover:shadow-lg hover:shadow-white/5 active:translate-y-0"
             >
               Schedule a ride
@@ -78,8 +83,12 @@ export default function HowItWorks() {
           </div>
 
           {/* Link */}
-          <button className="group mt-7 inline-flex items-center rounded-full py-3 text-base font-semibold text-blue-500 transition-all duration-300 hover:text-blue-400">
+          <button
+            type="button"
+            className="group mt-7 inline-flex items-center rounded-full py-3 text-base font-semibold text-blue-500 transition-all duration-300 hover:text-blue-400"
+          >
             Compare ride options
+
             <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1.5">
               →
             </span>

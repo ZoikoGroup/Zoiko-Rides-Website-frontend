@@ -33,7 +33,7 @@ export default function Accessibility() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-stone-100"
+      className="w-full bg-stone-100 font-['Space_Grotesk']"
     >
       <div className="mx-auto flex w-full max-w-[1440px] justify-center px-6 py-16 sm:px-8 sm:py-20 lg:px-16 xl:px-24">
         <div

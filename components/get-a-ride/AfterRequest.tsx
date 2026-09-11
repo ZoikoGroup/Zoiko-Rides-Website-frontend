@@ -66,7 +66,7 @@ const steps = [
 
 export default function AfterRequest() {
   return (
-    <section className="w-full bg-stone-100 py-14 sm:py-16 lg:py-20">
+    <section className="w-full bg-stone-100 py-14 font-['Space_Grotesk'] sm:py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 md:px-12 lg:px-16 xl:px-36">
 
         {/* HEADER */}
@@ -79,15 +79,18 @@ export default function AfterRequest() {
             amount: 0.2,
           }}
         >
-          <p className="font-['Space_Grotesk'] text-xs font-semibold leading-5 tracking-tight text-zinc-500">
+          {/* Label */}
+          <p className="text-xs font-semibold leading-5 tracking-tight text-zinc-500">
             AFTER YOU REQUEST
           </p>
 
-          <h2 className="mt-3 max-w-[560px] font-['Space_Grotesk'] text-3xl font-bold leading-10 text-zinc-900 sm:text-4xl">
+          {/* Heading */}
+          <h2 className="mt-3 max-w-[560px] text-3xl font-bold leading-10 text-zinc-900 sm:text-4xl">
             What happens next
           </h2>
 
-          <p className="mt-3 max-w-[620px] font-['Inter'] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
+          {/* Description */}
+          <p className="mt-3 max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
             Here&apos;s the shape of what follows — driver and vehicle details
             only appear once a real assignment is made.
           </p>
@@ -115,18 +118,18 @@ export default function AfterRequest() {
 
               {/* STATUS */}
               <div
-                className={`inline-flex rounded-full px-3.5 py-1.5 font-['Space_Grotesk'] text-xs font-bold leading-4 tracking-tight ${step.statusClass}`}
+                className={`inline-flex rounded-full px-3.5 py-1.5 text-xs font-bold leading-4 tracking-tight ${step.statusClass}`}
               >
                 {step.status}
               </div>
 
               {/* TITLE */}
-              <h3 className="pt-2 font-['Space_Grotesk'] text-sm font-bold leading-5 text-zinc-900">
+              <h3 className="pt-2 text-sm font-bold leading-5 text-zinc-900">
                 {step.title}
               </h3>
 
               {/* DESCRIPTION */}
-              <p className="pt-1.5 font-['Space_Grotesk'] text-xs font-normal leading-5 text-zinc-600">
+              <p className="pt-1.5 text-xs font-normal leading-5 text-zinc-600">
                 {step.description}
               </p>
             </motion.div>

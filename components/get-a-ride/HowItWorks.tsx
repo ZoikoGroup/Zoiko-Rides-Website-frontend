@@ -49,8 +49,9 @@ const cardVariants: Variants = {
 
 export default function HowItWorks() {
   return (
-    <section className="w-full bg-white px-5 py-14 sm:px-8 sm:py-16 md:px-12 lg:px-20 xl:px-36 xl:py-20">
+    <section className="w-full bg-white px-5 py-14 font-['Space_Grotesk'] sm:px-8 sm:py-16 md:px-12 lg:px-20 xl:px-36 xl:py-20">
       <div className="mx-auto flex w-full max-w-[1760px] flex-col">
+
         {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}

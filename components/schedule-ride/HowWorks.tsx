@@ -98,7 +98,7 @@ export default function HowWorks() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white border-b border-stone-200"
+      className="w-full border-b border-stone-200 bg-white font-['Space_Grotesk']"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 py-16 sm:px-8 lg:px-16 xl:px-36">
         {/* Header */}

@@ -5,18 +5,18 @@ import { useEffect, useRef } from "react";
 const vehicles = [
   {
     title: "Car",
-    description:
-      "Sedan, hatchback, or SUV from recent model years",
+    description: "Sedan, hatchback, or SUV from recent model years",
+    image: "/images/driver-requirements/car.png",
   },
   {
     title: "Bike",
-    description:
-      "Motorcycle or scooter with proper registration",
+    description: "Motorcycle or scooter with proper registration",
+    image: "/images/driver-requirements/bike.png",
   },
   {
     title: "Auto Rickshaw",
-    description:
-      "Auto-rickshaw with valid permit and insurance",
+    description: "Auto-rickshaw with valid permit and insurance",
+    image: "/images/driver-requirements/auto.png",
   },
 ];
 
@@ -34,7 +34,8 @@ export default function VehicleReq() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
+            entry.target.classList.remove("translate-y-10", "opacity-0");
+            entry.target.classList.add("translate-y-0", "opacity-100");
           }
         });
       },
@@ -44,34 +45,35 @@ export default function VehicleReq() {
       }
     );
 
-    elements.forEach((element) => observer.observe(element));
+    elements.forEach((element) => {
+      observer.observe(element);
+    });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-16 xl:px-36"
+      className="w-full bg-white font-['Space_Grotesk'] px-5 py-16 sm:px-8 sm:py-20 lg:px-16 xl:px-36"
     >
       <div className="mx-auto flex w-full max-w-[1152px] flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-14">
         {/* LEFT CONTENT */}
         <div className="vehicle-reveal w-full translate-y-8 opacity-0 transition-all duration-700 ease-out lg:flex-1">
           <div className="flex w-full flex-col items-start">
-            {/* Heading */}
-            <h2 className="font-inter text-3xl font-bold leading-tight tracking-[-0.02em] text-[#102A43] sm:text-4xl sm:leading-10">
+            <h2 className="text-3xl font-bold leading-tight tracking-[-0.02em] text-[#102A43] sm:text-4xl sm:leading-10">
               Vehicle Requirements
             </h2>
 
-            {/* Main Description */}
-            <p className="mt-4 font-inter text-sm font-normal leading-6 text-[#102A43] sm:text-base">
+            <p className="mt-4 text-sm font-normal leading-6 text-[#102A43] sm:text-base">
               Different vehicle types have different eligibility criteria. You
               can drive any of the vehicle types available in your market—as
               long as they meet our safety and operational standards.
             </p>
 
-            {/* Secondary Description */}
-            <p className="mt-4 font-inter text-sm font-normal leading-7 text-[#627D98] sm:text-base">
+            <p className="mt-4 text-sm font-normal leading-7 text-[#627D98] sm:text-base">
               All vehicles must have valid registration, insurance, and pass
               our verification checks before you can start accepting trips.
             </p>
@@ -83,29 +85,36 @@ export default function VehicleReq() {
           {vehicles.map((vehicle, index) => (
             <div
               key={vehicle.title}
-              className="vehicle-reveal group relative min-h-[128px] translate-y-10 overflow-hidden rounded-2xl bg-black/60 px-6 py-7 opacity-0 transition-all duration-700 ease-out hover:-translate-y-1 hover:bg-black/[0.68] hover:shadow-[0_14px_30px_rgba(0,0,0,0.14)] sm:px-8 sm:py-8"
+              className="vehicle-reveal group relative min-h-[128px] translate-y-10 overflow-hidden rounded-2xl bg-[#102A43] opacity-0 transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,0,0,0.14)]"
               style={{
                 transitionDelay: `${150 + index * 120}ms`,
               }}
             >
-              {/* Subtle hover glow */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/[0.03] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              {/* Background Image */}
+              <img
+                src={vehicle.image}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
 
-              <div className="relative flex min-h-[64px] w-full items-center justify-between gap-6">
-                {/* Vehicle Information */}
+              {/* Image Overlay */}
+              <div className="absolute inset-0 bg-black/40 transition-all duration-500 group-hover:bg-black/50" />
+
+              {/* Vehicle Information */}
+              <div className="relative flex min-h-[128px] w-full items-center justify-between gap-6 px-6 py-7 sm:px-8 sm:py-8">
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <h3 className="font-inter text-lg font-semibold leading-7 text-white">
+                  <h3 className="text-lg font-semibold leading-7 text-white">
                     {vehicle.title}
                   </h3>
 
-                  <p className="font-inter text-xs font-normal leading-5 text-white/85 sm:text-sm">
+                  <p className="text-xs font-normal leading-5 text-white/85 sm:text-sm">
                     {vehicle.description}
                   </p>
                 </div>
 
                 {/* Arrow */}
                 <div className="flex shrink-0 items-center justify-center">
-                  <span className="font-inter text-2xl font-normal leading-9 text-white transition-transform duration-300 group-hover:translate-x-2">
+                  <span className="text-2xl font-normal leading-9 text-white transition-transform duration-300 group-hover:translate-x-2">
                     →
                   </span>
                 </div>
@@ -114,33 +123,6 @@ export default function VehicleReq() {
           ))}
         </div>
       </div>
-
-      <style jsx>{`
-        .font-inter {
-          font-family:
-            Inter,
-            ui-sans-serif,
-            system-ui,
-            -apple-system,
-            BlinkMacSystemFont,
-            "Segoe UI",
-            sans-serif;
-        }
-
-        .vehicle-reveal.revealed {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .vehicle-reveal,
-          .vehicle-reveal.revealed {
-            opacity: 1;
-            transform: none;
-            transition: none !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

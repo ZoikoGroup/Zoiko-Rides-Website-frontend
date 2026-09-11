@@ -59,8 +59,9 @@ const containerVariants: Variants = {
 
 export default function Availability() {
   return (
-    <section className="w-full bg-stone-100 px-5 py-12 sm:px-8 md:px-12 lg:px-20 xl:px-36 xl:py-16">
+    <section className="w-full bg-stone-100 px-5 py-12 font-['Space_Grotesk'] sm:px-8 md:px-12 lg:px-20 xl:px-36 xl:py-16">
       <div className="mx-auto flex w-full max-w-[1760px] flex-col gap-4">
+
         {/* Main Availability Card */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -77,6 +78,7 @@ export default function Availability() {
         >
           {/* Left Content */}
           <div className="flex min-w-0 items-start gap-4">
+
             {/* Tick Icon */}
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-100">
               <svg
@@ -98,6 +100,7 @@ export default function Availability() {
 
             {/* Text Content */}
             <div className="min-w-0">
+
               {/* Heading + Status */}
               <div className="flex flex-wrap items-center gap-3">
                 <h3 className="text-lg font-bold leading-6 text-zinc-900">
@@ -125,6 +128,7 @@ export default function Availability() {
 
           {/* Buttons */}
           <div className="flex w-full flex-col gap-2.5 sm:flex-row lg:w-auto">
+
             {/* Edit Trip */}
             <button
               type="button"

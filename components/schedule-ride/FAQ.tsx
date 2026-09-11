@@ -60,7 +60,7 @@ export default function FAQ() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-16 sm:py-20"
+      className="w-full bg-white py-16 font-['Space_Grotesk'] sm:py-20"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-36">
         {/* Heading */}
@@ -126,7 +126,7 @@ export default function FAQ() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[640px] pb-5 text-sm leading-5 text-gray-600">
+                    <p className="max-w-[640px] pb-5 text-sm font-normal leading-5 text-gray-600">
                       {faq.answer}
                     </p>
                   </div>
@@ -138,35 +138,47 @@ export default function FAQ() {
 
         {/* CTA */}
         <div
-          className={`mt-12 flex w-full flex-col items-center gap-3.5 rounded-3xl bg-zinc-900 px-5 py-12 text-center transition-all duration-700 delay-200 ease-out sm:mt-16 sm:px-12 sm:pt-16 sm:pb-12 ${
+          className={`relative mt-12 flex w-full flex-col items-center gap-3.5 overflow-hidden rounded-3xl px-5 py-12 text-center transition-all duration-700 delay-200 ease-out sm:mt-16 sm:px-12 sm:pt-16 sm:pb-12 ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-8 opacity-0"
           }`}
         >
-          <h3 className="text-2xl font-bold leading-8 text-white sm:text-4xl">
-            Your ride, right when you need it.
-          </h3>
+          {/* CTA Background Image */}
+          <div className="absolute inset-0">
+            <img
+              src="/images/schedule-ride/bg1.png"
+              alt=""
+              className="h-full w-full object-cover"
+            />
+          </div>
 
-          <p className="w-full max-w-[480px] text-base leading-6 text-gray-300">
-            Enter your trip to see scheduling options, or request a ride for
-            right now.
-          </p>
+          {/* CTA Content */}
+          <div className="relative z-10 flex w-full flex-col items-center gap-3.5">
+            <h3 className="text-2xl font-bold leading-8 text-white sm:text-4xl">
+              Your ride, right when you need it.
+            </h3>
 
-          <div className="flex w-full flex-col items-center justify-center gap-3 pt-3 sm:w-auto sm:flex-row sm:flex-wrap">
-            <button
-              type="button"
-              className="min-h-11 w-full rounded-full bg-blue-600 px-6 py-3 text-base font-semibold leading-6 text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg active:translate-y-0 sm:w-auto"
-            >
-              Schedule a ride
-            </button>
+            <p className="w-full max-w-[480px] text-base font-normal leading-6 text-gray-300">
+              Enter your trip to see scheduling options, or request a ride for
+              right now.
+            </p>
 
-            <button
-              type="button"
-              className="min-h-11 w-full rounded-full border border-white/50 px-6 py-3 text-base font-semibold leading-6 text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:border-white active:translate-y-0 sm:w-auto"
-            >
-              Get a ride
-            </button>
+            <div className="flex w-full flex-col items-center justify-center gap-3 pt-3 sm:w-auto sm:flex-row sm:flex-wrap">
+              <button
+                type="button"
+                className="min-h-11 w-full rounded-full bg-blue-600 px-6 py-3 text-base font-semibold leading-6 text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg active:translate-y-0 sm:w-auto"
+              >
+                Schedule a ride
+              </button>
+
+              <button
+                type="button"
+                className="min-h-11 w-full rounded-full border border-white/50 px-6 py-3 text-base font-semibold leading-6 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0 sm:w-auto"
+              >
+                Get a ride
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -73,8 +73,9 @@ const cardReveal: Variants = {
 
 export default function RideOptionsPreview() {
   return (
-    <section className="w-full bg-stone-100 py-14 sm:py-16 lg:py-20">
+    <section className="w-full bg-stone-100 py-14 font-['Space_Grotesk'] sm:py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 md:px-12 lg:px-16 xl:px-36">
+
         {/* Header */}
         <motion.div
           variants={reveal}
@@ -86,15 +87,15 @@ export default function RideOptionsPreview() {
           }}
           className="mb-8 lg:mb-10"
         >
-          <p className="mb-3 font-['Space_Grotesk'] text-xs font-semibold leading-5 tracking-tight text-zinc-500">
+          <p className="mb-3 text-xs font-semibold leading-5 tracking-tight text-zinc-500">
             RIDE OPTIONS
           </p>
 
-          <h2 className="max-w-[520px] font-['Space_Grotesk'] text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
+          <h2 className="max-w-[520px] text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
             A preview of what&apos;s typically available
           </h2>
 
-          <p className="mt-4 max-w-[751px] font-['Inter'] text-sm font-normal leading-6 text-zinc-600 sm:text-base sm:leading-7">
+          <p className="mt-4 max-w-[751px] text-sm font-normal leading-6 text-zinc-600 sm:text-base sm:leading-7">
             Actual eligible options, capacity and current price are confirmed
             for your specific trip.
           </p>
@@ -128,25 +129,26 @@ export default function RideOptionsPreview() {
 
               {/* Card Content */}
               <div className="flex flex-col items-start gap-[5px] p-4">
+
                 {/* Status */}
                 <span
-                  className={`rounded-full px-3.5 py-1.5 font-['Space_Grotesk'] text-xs font-bold leading-4 tracking-tight ${ride.statusStyle}`}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold leading-4 tracking-tight ${ride.statusStyle}`}
                 >
                   {ride.status}
                 </span>
 
                 {/* Title */}
-                <h3 className="pt-[5px] font-['Space_Grotesk'] text-base font-bold leading-6 text-zinc-900">
+                <h3 className="pt-[5px] text-base font-bold leading-6 text-zinc-900">
                   {ride.name}
                 </h3>
 
                 {/* Description */}
-                <p className="font-['Space_Grotesk'] text-xs font-normal leading-5 text-zinc-600">
+                <p className="text-xs font-normal leading-5 text-zinc-600">
                   {ride.description}
                 </p>
 
                 {/* Capacity */}
-                <p className="pt-[3px] font-['Space_Grotesk'] text-xs font-bold leading-4 tracking-tight text-zinc-500">
+                <p className="pt-[3px] text-xs font-bold leading-4 tracking-tight text-zinc-500">
                   {ride.seats}
                 </p>
               </div>
@@ -167,7 +169,7 @@ export default function RideOptionsPreview() {
         >
           <button
             type="button"
-            className="rounded-full px-6 py-3.5 font-['Space_Grotesk'] text-base font-semibold text-zinc-900 outline outline-1 outline-zinc-900 transition-all duration-300 hover:bg-zinc-900 hover:text-white hover:shadow-md"
+            className="rounded-full px-6 py-3.5 text-base font-semibold text-zinc-900 outline outline-1 outline-zinc-900 transition-all duration-300 hover:bg-zinc-900 hover:text-white hover:shadow-md"
           >
             See all ride options
           </button>
