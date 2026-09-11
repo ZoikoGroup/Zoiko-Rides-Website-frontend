@@ -1,0 +1,13 @@
+export { FleetHeroSection } from "./FleetHeroSection";
+export { IsThisForYouSection } from "./IsThisForYouSection";
+export { PeopleAndVehiclesSection } from "./PeopleAndVehiclesSection";
+export { ConnectionPathSection } from "./ConnectionPathSection";
+export { FleetOnboardingSection } from "./FleetOnboardingSection";
+export { QualitySlaGovernanceSection } from "./QualitySlaGovernanceSection";
+export { FleetServiceAssuranceSection } from "./FleetServiceAssuranceSection";
+export { EarningsSettlementTruthSection } from "./EarningsSettlementTruthSection";
+export { ShiftsCapacityJobsSection } from "./ShiftsCapacityJobsSection";
+export { FleetRequirementsPreviewSection } from "./FleetRequirementsPreviewSection";
+export { FleetWhatHappensNextSection } from "./FleetWhatHappensNextSection";
+export { FleetAlreadyOperatingSection } from "./FleetAlreadyOperatingSection";
+export { FleetFinalCtaSection } from "./FleetFinalCtaSection";

@@ -48,7 +48,7 @@ export function VerificationFlowSection() {
                   <div key={item.step} className="relative flex items-start gap-5 py-4">
                     {/* Vertical connecting line */}
                     {!isLast && (
-                      <div className="absolute left-6 top-14 h-[calc(100%-1.5rem)] w-0.5 bg-brand-blue/30" />
+                      <div className="absolute left-6 top-4 h-[1.5cm] w-0.5 bg-brand-blue/30" />
                     )}
 
                     {/* Step Number Circle */}

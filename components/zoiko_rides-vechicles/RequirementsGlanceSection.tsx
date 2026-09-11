@@ -1,37 +1,43 @@
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-
+import Image from "next/image";
 const REQUIREMENTS = [
   {
+    icon:"/images/zoiko-rides-vehicels/svg.svg",
     title: "Registration",
     description: "Current vehicle registration matching vehicle details",
     tag: "Required",
     tagVariant: "required",
   },
   {
+    icon:"/images/zoiko-rides-vehicels/svg (1).svg",
     title: "Insurance",
     description: "Active commercial or rideshare insurance coverage",
     tag: "Required",
     tagVariant: "required",
   },
   {
+    icon:"/images/zoiko-rides-vehicels/svg (2).svg",
     title: "Inspection",
     description: "Safety inspection or roadworthiness check",
     tag: "Market Specific",
     tagVariant: "market",
   },
   {
+    icon:"/images/zoiko-rides-vehicels/svg (3).svg",
     title: "Vehicle Condition",
     description: "Clean, safe, and roadworthy condition standards",
     tag: "Required",
     tagVariant: "required",
   },
   {
+    icon:"/images/zoiko-rides-vehicels/svg (4).svg",
     title: "Capacity & Capability",
     description: "Vehicle seat count and available features",
     tag: "Required",
     tagVariant: "required",
   },
   {
+    icon:"/images/zoiko-rides-vehicels/svg (5).svg",
     title: "Ride Product Rules",
     description: "Vehicle eligibility for specific ride types",
     tag: "Conditional",
@@ -65,6 +71,7 @@ export function RequirementsGlanceSection() {
                 className="flex flex-col items-center justify-between rounded-3xl border border-gray-100 bg-gray-50/70 p-7 text-center transition-all duration-200 hover:-translate-y-1 hover:border-brand-blue/30 hover:bg-white hover:shadow-lg hover:shadow-brand-blue/5"
               >
                 <div>
+                  <img className="mb-4 mx-auto" src={item.icon} alt="image"/>
                   <h3 className="text-lg font-semibold text-brand-navy">{item.title}</h3>
                   <p className="mt-2 text-xs leading-5 text-brand-navy/60">{item.description}</p>
                 </div>

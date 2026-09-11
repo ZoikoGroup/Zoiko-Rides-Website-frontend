@@ -72,7 +72,7 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Schedule a ride",
               description: "Set a pickup time in advance for later.",
-              href: "/ride/schedule",
+              href: "/schedule-ride",
               Icon: Clock,
             },
             {
@@ -198,13 +198,13 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Solutions",
               description: "Find the right setup for your team's travel.",
-              href: "/business/solutions",
+              href: "/business-solutions",
               Icon: Lightbulb,
             },
             {
               label: "How it works",
               description: "From booking to invoicing, step by step.",
-              href: "/business/how-it-works",
+              href: "/how-it-works",
               Icon: Compass,
             },
           ],
@@ -221,13 +221,13 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "Resources",
               description: "Guides and documentation for admins.",
-              href: "/business/resources",
+              href: "/business-resources",
               Icon: FileText,
             },
             {
               label: "Support",
               description: "Get help from our business support team.",
-              href: "/business/support",
+              href: "/business-support",
               Icon: Headphones,
             },
           ],
