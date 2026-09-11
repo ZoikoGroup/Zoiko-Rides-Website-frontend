@@ -3,18 +3,22 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const SAFETY_FEATURES = [
   {
+    icon:"/images/zoiko-rides-vehicels/svg (6).svg",
     title: "Vehicle Safety Standards",
     description: "Every vehicle meets minimum safety and condition standards",
   },
   {
+    icon:"/images/zoiko-rides-vehicels/svg (7).svg",
     title: "Identity & Vehicle Verification",
     description: "Comprehensive verification ensures vehicle authenticity",
   },
   {
+    icon:"/images/zoiko-rides-vehicels/svg (8).svg",
     title: "Emergency Support",
     description: "24/7 support for roadside assistance and emergencies",
   },
   {
+    icon:"/images/zoiko-rides-vehicels/svg (9).svg",
     title: "Community Trust",
     description: "Riders and drivers share confidence in vehicle safety",
   },
@@ -46,9 +50,11 @@ export function VehicleSafetySection() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {SAFETY_FEATURES.map((item) => (
                 <div
+
                   key={item.title}
-                  className="rounded-2xl border border-brand-blue/30 bg-brand-blue/15 p-5 backdrop-blur-sm transition-colors hover:border-brand-blue/50 hover:bg-brand-blue/20"
+                  className="rounded-2xl border border-brand-blue/30 bg-gray-900 p-5 backdrop-blur-sm transition-colors hover:border-brand-blue/50 hover:bg-brand-blue/20"
                 >
+                  <img src={item.icon} className="mb-3"/>
                   <h3 className="text-base font-semibold text-white">{item.title}</h3>
                   <p className="mt-2 text-xs leading-5 text-white/75">{item.description}</p>
                 </div>

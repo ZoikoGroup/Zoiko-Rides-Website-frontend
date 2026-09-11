@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Clock } from "lucide-react";
+import { Clock, Info } from "lucide-react";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export function BusinessHeroSection() {
@@ -52,7 +52,7 @@ export function BusinessHeroSection() {
 
               {/* Bottom Border & Info Disclaimer */}
               <div className="mt-8 pt-5 border-t border-slate-700/60 flex items-start gap-3 text-sm text-[#94A3B8] font-sans leading-6">
-                <Clock className="w-4 h-4 text-[#94A3B8] shrink-0 mt-1" />
+                <Info className="w-4 h-4 text-[#94A3B8] shrink-0 mt-1" />
                 <p>
                   Zoiko for Business gives organizations a simple way to manage team travel. Arrange
                   rides, apply travel controls, and manage pricing, finance, and safety from one platform.

@@ -25,8 +25,8 @@ const COLUMNS: FooterColumn[] = [
       { label: "Get a ride", href: "/ride" },
       { label: "How it works", href: "/ride/how-it-works" },
       { label: "Download app", href: "/app" },
-      { label: "Fare & quote guide", href: "/ride/fare-guide" },
-      { label: "Rider support", href: "/help/rider-support" },
+      { label: "Fare & quote guide", href: "/ride-fare-quote-guide" },
+      { label: "Rider support", href: "/rider-support" },
     ],
   },
   {
@@ -67,10 +67,10 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "Fleets & partners",
     links: [
-      { label: "Fleet operators", href: "/fleets-and-transport-partners" },
-      { label: "Transport partners", href: "/fleets-and-transport-partners" },
+      { label: "Fleet operators", href: "/fleet-operators" },
+      { label: "Transport partners", href: "/transport-partners" },
       { label: "Requirements", href: "/drive/fleets/requirements" },
-      { label: "Enquiries", href: "/drive/fleets/enquiries" },
+      { label: "Enquiries", href: "/fleet-enquiries" },
       { label: "Support", href: "/drive/fleets/support" },
     ],
   },

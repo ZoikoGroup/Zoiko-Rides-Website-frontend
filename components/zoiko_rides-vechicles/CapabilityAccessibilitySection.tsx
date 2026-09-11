@@ -47,7 +47,7 @@ export function CapabilityAccessibilitySection() {
               {CAPABILITIES.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-brand-blue/30 bg-brand-blue/15 p-5 backdrop-blur-sm transition-colors hover:border-brand-blue/50 hover:bg-brand-blue/20"
+                  className="rounded-2xl border border-brand-blue/30 bg-gray-900 p-5 backdrop-blur-sm transition-colors hover:border-brand-blue/50 hover:bg-brand-blue/20"
                 >
                   <h3 className="text-base font-semibold text-white">{item.title}</h3>
                   <p className="mt-2 text-xs leading-5 text-white/75">{item.description}</p>
