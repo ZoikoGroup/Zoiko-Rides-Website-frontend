@@ -81,7 +81,7 @@ export default function NeedsCompare() {
             COMPARE YOUR NEEDS
           </p>
 
-          <h2 className="text-3xl font-bold leading-10 text-blue-900 sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-10 text-black sm:text-4xl">
             If your priority is...
           </h2>
         </div>
@@ -235,7 +235,7 @@ export default function NeedsCompare() {
                 : "translate-y-8 opacity-0"
             }`}
           >
-            <h3 className="text-2xl font-bold leading-7 text-blue-900">
+            <h3 className="text-2xl font-bold leading-7 text-black">
               New to Zoiko for Business?
             </h3>
 
@@ -259,7 +259,7 @@ export default function NeedsCompare() {
                 : "translate-y-8 opacity-0"
             }`}
           >
-            <h3 className="text-2xl font-bold leading-7 text-blue-900">
+            <h3 className="text-2xl font-bold leading-7 text-black">
               Already have business access?
             </h3>
 

@@ -31,70 +31,80 @@ export default function StillNeedHelp() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-[#0B1730] py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14"
     >
-      {/* Background Image */}
-      <img
-        src="/images/rider-support/bg.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-      />
+      {/* IMAGE CARD */}
+      <div className="relative mx-auto h-[300px] w-full max-w-[1080px] overflow-hidden rounded-[16px] sm:h-[314px]">
 
-      {/* Optional dark overlay for readability */}
-      <div className="pointer-events-none absolute inset-0 bg-[#0B1730]/20" />
+        {/* Background Image */}
+        <img
+          src="/images/rider-support/bg.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
+        />
 
-      {/* Content */}
-      <div
-        className={`relative z-10 mx-auto flex w-full max-w-[1760px] flex-col items-center px-5 text-center transition-all duration-700 ease-out sm:px-8 lg:px-16 xl:px-36 ${
-          visible
-            ? "translate-y-0 opacity-100"
-            : "translate-y-8 opacity-0"
-        }`}
-      >
-        {/* Heading */}
-        <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl">
-          Still need a hand?
-        </h2>
-
-        {/* Buttons */}
+        {/* Very Light Dark Overlay */}
         <div
-          className={`flex w-full max-w-[640px] flex-col items-stretch justify-center gap-3.5 pt-4 transition-all duration-700 ease-out sm:flex-row sm:items-center ${
-            visible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-5 opacity-0"
-          }`}
-          style={{
-            transitionDelay: "150ms",
-          }}
-        >
-          {/* Support */}
-          <button
-            type="button"
-            className="rounded-full bg-[#2563EB] px-6 py-3.5 text-base font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#1D4ED8] hover:shadow-[0_12px_30px_-12px_rgba(37,99,235,0.9)]"
-          >
-            Support
-          </button>
+          className="pointer-events-none absolute inset-0 z-10 bg-[#0B1220]/20"
+          aria-hidden="true"
+        />
 
-          {/* Business sign in */}
+        {/* Content */}
+        <div className="relative z-20 flex h-full flex-col items-center justify-center px-5 text-center">
+
+          {/* Heading */}
+          <div
+            className={`transition-all duration-700 ease-out ${
+              visible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0"
+            }`}
+          >
+            <h2 className="font-['Space_Grotesk'] text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[32px]">
+              Still need a hand?
+            </h2>
+          </div>
+
+          {/* Buttons */}
+          <div
+            className={`mt-4 flex flex-col items-center justify-center gap-2.5 transition-all duration-700 ease-out sm:flex-row ${
+              visible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-5 opacity-0"
+            }`}
+            style={{
+              transitionDelay: "150ms",
+            }}
+          >
+            {/* Support */}
+            <button
+              type="button"
+              className="rounded-full bg-[#2563EB] px-6 py-3 font-['Inter'] text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-lg"
+            >
+              Support
+            </button>
+
+            {/* Business sign in */}
+            <button
+              type="button"
+              className="rounded-full border border-white/50 px-6 py-3 font-['Inter'] text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10"
+            >
+              Business sign in
+            </button>
+          </div>
+
+          {/* Account Link */}
           <button
             type="button"
-            className="rounded-full border border-white/50 px-6 py-3.5 text-base font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/10 hover:shadow-[0_12px_30px_-12px_rgba(255,255,255,0.35)]"
+            className="mt-4 font-['Inter'] text-xs font-normal leading-5 text-[#CBD5E1] transition-colors duration-300 hover:text-white sm:text-sm"
           >
-            Business sign in
+            New to Zoiko for Business?{" "}
+            <span className="font-medium underline underline-offset-2">
+              Create Business Account
+            </span>
           </button>
         </div>
-
-        {/* Account Link */}
-        <button
-          type="button"
-          className="pt-5 text-sm font-normal leading-5 text-[#CBD5E1] transition-colors duration-300 hover:text-white"
-        >
-          New to Zoiko for Business?{" "}
-          <span className="font-medium underline underline-offset-2">
-            Create Business Account
-          </span>
-        </button>
       </div>
     </section>
   );

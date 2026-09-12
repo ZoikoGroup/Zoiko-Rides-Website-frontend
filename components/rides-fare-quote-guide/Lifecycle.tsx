@@ -106,32 +106,41 @@ export default function Lifecycle() {
     >
       <div className="mx-auto w-full max-w-[1280px]">
         <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_470px] lg:gap-14">
+
           {/* LEFT CONTENT */}
           <div className="flex min-w-0 flex-col items-start gap-6">
             <div className="flex w-full flex-col items-start gap-6">
+
+              {/* EYEBROW */}
               <p className="text-xs font-semibold leading-5 tracking-tight text-blue-600">
                 QUOTE LIFECYCLE
               </p>
 
               <div className="flex w-full flex-col items-start gap-3">
-                <h2 className="text-3xl font-bold leading-10 tracking-tight text-gray-900 sm:text-4xl">
+
+                {/* HEADING */}
+                <h2 className="text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-4xl">
                   From proposal to booking
                 </h2>
 
-                <p className="max-w-[540px] text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+                {/* DESCRIPTION */}
+                <p className="max-w-[540px] text-base leading-6 text-slate-600">
                   A quote moves through a small number of states. This is the
                   <br className="hidden sm:block" />
                   general shape — your live quote shows its own real-time
                   status.
                 </p>
+
               </div>
             </div>
 
             {/* LIFECYCLE CARD */}
             <div className="w-full pt-3.5">
               <div className="w-full rounded-2xl bg-gray-100 px-5 py-8 sm:px-7 sm:py-9">
+
                 {/* DESKTOP TIMELINE */}
                 <div className="relative hidden items-start justify-between md:flex">
+
                   {/* LINE */}
                   <div className="absolute left-[9%] right-[9%] top-[18px] h-0.5 bg-gray-300" />
 
@@ -168,17 +177,20 @@ export default function Lifecycle() {
                       </div>
 
                       <div className="pt-1">
-                        <h3 className="text-sm font-bold leading-5 text-gray-900">
+                        {/* MOBILE TITLE */}
+                        <h3 className="text-base font-bold leading-6 text-gray-900">
                           {step.title}
                         </h3>
 
-                        <p className="mt-1 text-xs leading-5 text-slate-600">
+                        {/* MOBILE DESCRIPTION */}
+                        <p className="mt-1 text-sm leading-5 text-slate-600">
                           {step.description}
                         </p>
                       </div>
                     </div>
                   ))}
                 </div>
+
               </div>
             </div>
           </div>
@@ -191,6 +203,7 @@ export default function Lifecycle() {
               className="h-auto w-full rounded-2xl object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </div>
+
         </div>
       </div>
     </section>
@@ -217,6 +230,7 @@ function LifecycleStep({
         transitionDelay: `${index * 60}ms`,
       }}
     >
+      {/* NUMBER */}
       <div
         className={`flex size-9 items-center justify-center rounded-full bg-white text-xs font-bold outline outline-2 outline-offset-[-2px] transition-all duration-300 group-hover:scale-110 ${
           active
@@ -227,11 +241,13 @@ function LifecycleStep({
         {number}
       </div>
 
-      <h3 className="pt-1.5 text-sm font-bold leading-5 text-gray-900">
+      {/* TITLE */}
+      <h3 className="pt-1.5 text-base font-bold leading-6 text-gray-900">
         {title}
       </h3>
 
-      <p className="max-w-36 text-xs font-normal leading-5 text-slate-600">
+      {/* DESCRIPTION */}
+      <p className="max-w-36 text-sm leading-5 text-slate-600">
         {description}
       </p>
     </div>

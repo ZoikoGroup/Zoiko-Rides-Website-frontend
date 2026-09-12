@@ -31,13 +31,28 @@ export default function Pricing() {
   return (
     <section
       ref={sectionRef}
-      className={`overflow-hidden bg-[#101827] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`relative overflow-hidden bg-[#101827] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-10 opacity-0"
       }`}
     >
-      <div className="mx-auto w-full max-w-[1280px]">
+      {/* BACKGROUND IMAGE */}
+      <img
+        src="/images/rides-fare-quote-guide/hero.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
+      />
+
+      {/* BACKGROUND TINT */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-[#101827]/15"
+        aria-hidden="true"
+      />
+
+      {/* CONTENT */}
+      <div className="relative z-10 mx-auto w-full max-w-[1280px]">
         <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
 
           {/* LEFT CONTENT */}
@@ -53,7 +68,6 @@ export default function Pricing() {
               quote before you book.
             </h2>
 
-            {/* INDIGO LINE */}
             <div className="my-5 h-1 w-24 bg-indigo-400 transition-all duration-500 hover:w-28" />
 
             <p className="max-w-[540px] text-base leading-7 text-slate-300">
@@ -62,7 +76,6 @@ export default function Pricing() {
               from any adjustment that can happen after your trip ends.
             </p>
 
-            {/* ACTIONS */}
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
 
               <button
@@ -80,7 +93,6 @@ export default function Pricing() {
               </button>
 
             </div>
-
           </div>
 
           {/* RIGHT QUOTE CARD */}
@@ -167,7 +179,6 @@ function QuoteCard() {
           is generated live for your trip.
         </p>
       </div>
-
     </div>
   );
 }

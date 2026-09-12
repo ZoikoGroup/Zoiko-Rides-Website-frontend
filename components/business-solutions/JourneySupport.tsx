@@ -140,9 +140,23 @@ export default function JourneySupport() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#100d21] py-14 sm:py-16 lg:py-20"
+      className="relative w-full overflow-hidden bg-transparent font-['Space_Grotesk']"
     >
-      <div className="mx-auto flex w-full max-w-[1760px] flex-col gap-3.5 px-5 sm:px-8 lg:px-12 xl:px-20 2xl:px-36">
+      {/* =====================================================
+          BACKGROUND IMAGE
+      ===================================================== */}
+      <img
+        src="/images/business-solutions/bg.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 z-0 h-full w-full object-cover opacity-100"
+      />
+
+      {/* =====================================================
+          CONTENT
+      ===================================================== */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1760px] flex-col gap-3.5 px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20 xl:px-20 2xl:px-36">
+
         {/* Header */}
         <div
           className={`flex flex-col items-start gap-3.5 transition-all duration-700 ease-out ${
@@ -168,7 +182,7 @@ export default function JourneySupport() {
               style={{
                 transitionDelay: `${150 + index * 120}ms`,
               }}
-              className={`group rounded-2xl border border-blue-900 bg-blue-950/90 px-5 py-5 backdrop-blur-sm transition-all duration-700 ease-out hover:-translate-y-1 hover:border-blue-700 hover:bg-blue-950 ${
+              className={`group rounded-2xl border border-blue-400/25 bg-blue-950/60 px-5 py-5 backdrop-blur-sm transition-all duration-700 ease-out hover:-translate-y-1 hover:border-blue-400/50 hover:bg-blue-950/70 ${
                 visible
                   ? "translate-y-0 opacity-100"
                   : "translate-y-8 opacity-0"
@@ -187,7 +201,7 @@ export default function JourneySupport() {
               </h3>
 
               {/* Description */}
-              <p className="mt-1.5 text-xs leading-5 text-blue-300">
+              <p className="mt-1.5 text-xs leading-5 text-blue-200/90">
                 {card.description}
               </p>
 
@@ -195,7 +209,7 @@ export default function JourneySupport() {
               {card.link && (
                 <button
                   type="button"
-                  className="mt-2 text-sm font-bold leading-5 text-blue-500 transition-all duration-200 hover:translate-x-1 hover:text-blue-400"
+                  className="mt-2 text-sm font-bold leading-5 text-blue-400 transition-all duration-200 hover:translate-x-1 hover:text-blue-300"
                 >
                   {card.link}
                 </button>
@@ -214,7 +228,7 @@ export default function JourneySupport() {
         >
           <button
             type="button"
-            className="rounded-full bg-orange-500/15 px-6 py-3.5 text-base font-bold text-orange-400 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-500/25 hover:shadow-lg"
+            className="rounded-full bg-orange-500/15 px-6 py-3.5 text-base font-bold text-orange-300 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-500/25 hover:shadow-lg"
           >
             Business Support
           </button>

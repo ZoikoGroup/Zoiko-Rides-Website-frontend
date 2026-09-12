@@ -71,19 +71,22 @@ export default function Meaning() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden border-b border-slate-800 font-['Space_Grotesk']"
+      className="relative w-full overflow-hidden bg-transparent font-['Space_Grotesk']"
     >
-      {/* BACKGROUND IMAGE */}
-      <div className="absolute inset-0">
-        <img
-          src="/images/schedule-ride/bg.png"
-          alt=""
-          className="h-full w-full object-cover"
-        />
-      </div>
+      {/* =====================================================
+          BACKGROUND IMAGE
+      ===================================================== */}
+      <img
+        src="/images/schedule-ride/bg.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 z-0 h-full w-full object-cover opacity-100"
+      />
 
-      {/* CONTENT */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-20 xl:px-24">
+      {/* =====================================================
+          CONTENT
+      ===================================================== */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-24 xl:px-24">
 
         {/* Header */}
         <div
@@ -93,7 +96,7 @@ export default function Meaning() {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <p className="text-xs font-semibold uppercase tracking-tight text-indigo-400">
+          <p className="text-xs font-semibold uppercase tracking-tight text-indigo-300">
             WHAT &quot;SCHEDULED&quot; MEANS
           </p>
 
@@ -101,7 +104,7 @@ export default function Meaning() {
             Booked, and what happens after
           </h2>
 
-          <p className="mt-3 text-base font-normal leading-6 text-neutral-300">
+          <p className="mt-3 text-base font-normal leading-6 text-white/80">
             Booking confirmation is one step. Capacity, supply and your driver
             are confirmed separately as your pickup time gets closer — we show
             each stage plainly.
@@ -126,7 +129,7 @@ export default function Meaning() {
             >
               {/* Connector */}
               {index < stages.length - 1 && (
-                <div className="absolute left-[17px] top-[38px] h-[calc(100%-20px)] w-0.5 bg-slate-800" />
+                <div className="absolute left-[17px] top-[38px] h-[calc(100%-20px)] w-0.5 bg-white/20" />
               )}
 
               {/* Number */}
@@ -134,14 +137,14 @@ export default function Meaning() {
                 className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl outline outline-2 outline-offset-[-2px] transition-all duration-300 hover:scale-110 ${
                   stage.completed
                     ? "bg-blue-600 outline-blue-600"
-                    : "bg-gray-900 outline-slate-800"
+                    : "bg-black/30 outline-white/25 backdrop-blur-sm"
                 }`}
               >
                 <span
                   className={`text-xs font-bold leading-5 ${
                     stage.completed
                       ? "text-white"
-                      : "text-zinc-400"
+                      : "text-white/70"
                   }`}
                 >
                   {stage.number}
@@ -154,18 +157,18 @@ export default function Meaning() {
                   {stage.title}
                 </h3>
 
-                <p className="mt-1 text-sm font-normal leading-5 text-neutral-300">
+                <p className="mt-1 text-sm font-normal leading-5 text-white/75">
                   {stage.description}
                 </p>
 
                 {stage.tag && (
-                  <span className="mt-2 inline-flex rounded-full bg-gray-800 px-2.5 py-1 text-xs font-semibold leading-4 text-neutral-300 transition-all duration-300 hover:bg-gray-700">
+                  <span className="mt-2 inline-flex rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold leading-4 text-white/75 backdrop-blur-sm transition-all duration-300 hover:bg-white/15">
                     {stage.tag}
                   </span>
                 )}
 
                 {stage.note && (
-                  <p className="mt-1 text-xs font-normal leading-5 text-zinc-400">
+                  <p className="mt-1 text-xs font-normal leading-5 text-white/55">
                     {stage.note}
                   </p>
                 )}
@@ -176,7 +179,7 @@ export default function Meaning() {
 
         {/* CTA */}
         <div
-          className={`mt-2 transition-all duration-700 delay-700 ease-out ${
+          className={`mt-2 transition-all delay-700 duration-700 ease-out ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-6 opacity-0"

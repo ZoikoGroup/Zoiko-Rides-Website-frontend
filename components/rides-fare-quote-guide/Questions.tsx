@@ -66,13 +66,14 @@ export default function Questions() {
       }`}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center">
+
         {/* HEADER */}
         <div className="flex w-full flex-col items-center gap-3 pb-8 text-center sm:pb-10">
           <p className="text-xs font-semibold leading-5 tracking-tight text-blue-600">
             QUESTIONS
           </p>
 
-          <h2 className="text-3xl font-bold leading-10 tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-4xl">
             Fare &amp; quote questions, answered
           </h2>
         </div>
@@ -93,10 +94,12 @@ export default function Questions() {
                   className="flex w-full items-center justify-between gap-6 px-1 py-5 text-left transition-all duration-300 hover:text-blue-600"
                   aria-expanded={isOpen}
                 >
+                  {/* QUESTION */}
                   <span className="text-base font-bold leading-6 text-gray-900 transition-colors duration-300">
                     {item.question}
                   </span>
 
+                  {/* ICON */}
                   <span
                     className={`flex size-7 shrink-0 items-center justify-center text-xl font-normal leading-8 text-slate-600 transition-transform duration-300 ${
                       isOpen ? "rotate-45" : "rotate-0"
@@ -106,6 +109,7 @@ export default function Questions() {
                   </span>
                 </button>
 
+                {/* ANSWER */}
                 <div
                   className={`grid transition-all duration-300 ease-in-out ${
                     isOpen
@@ -114,7 +118,7 @@ export default function Questions() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[680px] px-1 pb-5 text-sm leading-6 text-slate-600">
+                    <p className="max-w-[680px] px-1 pb-5 text-sm leading-5 text-slate-600">
                       {item.answer}
                     </p>
                   </div>
@@ -123,6 +127,7 @@ export default function Questions() {
             );
           })}
         </div>
+
       </div>
     </section>
   );

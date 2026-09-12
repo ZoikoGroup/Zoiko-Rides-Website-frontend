@@ -85,6 +85,7 @@ export default function Adjustments() {
       }`}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6">
+
         {/* HEADER */}
         <div className="flex flex-col items-start gap-3.5">
           <div>
@@ -92,12 +93,12 @@ export default function Adjustments() {
               POST-TRIP ADJUSTMENTS
             </p>
 
-            <h2 className="mt-2 max-w-[900px] text-3xl font-bold leading-10 tracking-tight text-gray-900 sm:text-4xl">
+            <h2 className="mt-2 max-w-[900px] text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-4xl">
               When your final fare can differ from the quote.
             </h2>
           </div>
 
-          <p className="max-w-[500px] text-sm leading-6 text-slate-600 sm:text-base">
+          <p className="max-w-[500px] text-base leading-6 text-slate-600">
             Only specific, governed categories — never a silent rewrite
             <br className="hidden sm:block" />
             of what you accepted.
@@ -115,6 +116,7 @@ export default function Adjustments() {
               }}
             >
               <div className="flex min-h-[190px] flex-col rounded-xl border border-gray-200 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_12px_30px_rgba(0,0,0,0.07)]">
+
                 {/* NUMBER */}
                 <div className="flex size-6 items-center justify-center rounded-xl bg-gray-100 transition-transform duration-300 group-hover:scale-110">
                   <span className="text-xs font-bold leading-5 text-blue-600">
@@ -123,12 +125,12 @@ export default function Adjustments() {
                 </div>
 
                 {/* TITLE */}
-                <h3 className="mt-2 pt-1 text-sm font-bold leading-5 text-gray-900">
+                <h3 className="mt-2 pt-1 text-base font-bold leading-6 text-gray-900">
                   {step.title}
                 </h3>
 
                 {/* DESCRIPTION */}
-                <p className="mt-1 text-xs font-normal leading-5 text-slate-600">
+                <p className="mt-1 text-sm leading-5 text-slate-600">
                   {step.description}
                 </p>
               </div>
@@ -152,6 +154,7 @@ export default function Adjustments() {
             Rider support →
           </button>
         </div>
+
       </div>
     </section>
   );

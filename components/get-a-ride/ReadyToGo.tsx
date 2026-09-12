@@ -40,7 +40,7 @@ export default function ReadyToGo() {
       <div className="relative mx-auto h-[280px] w-full max-w-[1070px] overflow-hidden rounded-[18px]">
         {/* BACKGROUND IMAGE ONLY */}
         <img
-          src="/images/get-a-ride/get-a-ride.png"
+          src="/images/get-a-ride/get-a-ride1.png"
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />

@@ -101,7 +101,7 @@ export default function SolutionMap() {
             SEVEN STARTING POINTS
           </p>
 
-          <h2 className="text-3xl font-bold leading-10 text-blue-900 sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-10 text-black sm:text-4xl">
             Solution family map
           </h2>
         </div>
@@ -128,7 +128,7 @@ export default function SolutionMap() {
               </div>
 
               {/* Title */}
-              <h3 className="min-h-12 text-base font-bold leading-6 text-blue-900">
+              <h3 className="min-h-12 text-base font-bold leading-6 text-black">
                 {solution.title}
               </h3>
 
