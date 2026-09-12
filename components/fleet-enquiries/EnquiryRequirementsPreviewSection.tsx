@@ -6,16 +6,19 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const REQUIREMENTS = [
   {
+    icon:"/images/fleet-enquries/image 10.png",
     title: "Legal & Licensing",
     description:
       "Operator identity, licence verification, and jurisdiction compliance.",
   },
   {
+    icon:"/images/fleet-enquries/image 11.png",
     title: "Insurance",
     description:
       "Proof of coverage and applicable liability.",
   },
   {
+    icon:"/images/fleet-enquries/image 12.png",
     title: "Quality Standards",
     description:
       "Vehicle condition, driver eligibility, and safety compliance.",
@@ -47,9 +50,11 @@ export function EnquiryRequirementsPreviewSection() {
                 className="h-full"
               >
                 <div className="h-full bg-white rounded-3xl p-8 outline outline-1 outline-offset-[-1px] outline-[#E2E8F0] hover:outline-[#CBD5E1] transition-all duration-200 shadow-sm flex flex-col items-center text-center justify-start gap-4">
+                  <div className="flex gap-2">
+                  <img src={item.icon}></img>
                   <h3 className="text-xl font-bold font-heading text-[#0F172A]">
                     {item.title}
-                  </h3>
+                  </h3></div>
                   <p className="text-sm font-normal text-[#64748B] font-sans leading-relaxed">
                     {item.description}
                   </p>

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function EarningsAndPaymentsPage() {
   return (
-    <div className="font-sans [&_h1]:[font-family:var(--font-body),sans-serif] [&_h2]:[font-family:var(--font-body),sans-serif] [&_h3]:[font-family:var(--font-body),sans-serif] [&_h4]:[font-family:var(--font-body),sans-serif] [&_h5]:[font-family:var(--font-body),sans-serif] [&_h6]:[font-family:var(--font-body),sans-serif]">
+    <div className="font-sans">
       <EarningsHeroSection />
       <ThreePartsSection />
       <HowEarningsCalculatedSection />

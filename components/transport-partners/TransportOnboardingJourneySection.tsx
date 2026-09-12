@@ -43,7 +43,7 @@ export function TransportOnboardingJourneySection() {
           {/* Stepper Roadmap Container */}
           <div className="relative w-full max-w-[1000px]">
             {/* Horizontal Track Line for desktop */}
-            <div className="hidden md:block absolute top-7 left-[12%] right-[12%] h-[2px] bg-slate-200 z-0" />
+            <div className="hidden md:block absolute top-4 left-[12%] right-[12%] h-[2px] bg-slate-900 z-0" />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 relative z-10">
               {JOURNEY_STEPS.map((item, index) => (
@@ -62,7 +62,7 @@ export function TransportOnboardingJourneySection() {
                     <h3 className="text-xl font-bold font-heading text-[#0F172A]">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm font-normal text-[#64748B] font-sans">
+                    <p className="text-xs mt-4 sm:text-sm font-normal text-slate-900 font-sans">
                       {item.description}
                     </p>
                   </div>

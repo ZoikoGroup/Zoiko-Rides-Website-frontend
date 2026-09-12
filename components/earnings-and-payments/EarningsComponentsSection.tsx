@@ -38,10 +38,10 @@ export function EarningsComponentsSection() {
     <section className="bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
+          <h2 className="text-3xl font-bold font-heading tracking-tight text-brand-navy sm:text-4xl">
             What can make up earnings
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base text-brand-navy/60">
+          <p className="mx-auto mt-3 max-w-2xl text-base font-normal font-sans text-brand-navy/60">
             These are the main components that can contribute to your total earnings across trips.
           </p>
         </ScrollReveal>
@@ -54,12 +54,12 @@ export function EarningsComponentsSection() {
               className="flex flex-col items-center justify-between rounded-3xl border border-gray-200/80 bg-[#F7F8FC] p-7 text-center transition-all duration-200 hover:-translate-y-1 hover:border-brand-blue/30 hover:bg-white hover:shadow-lg hover:shadow-brand-blue/5"
             >
               <div>
-                <h3 className="text-lg font-semibold text-brand-navy">{item.title}</h3>
-                <p className="mt-2 text-xs leading-5 text-brand-navy/60">{item.description}</p>
+                <h3 className="text-base sm:text-lg font-semibold font-heading text-brand-navy">{item.title}</h3>
+                <p className="mt-2 text-xs font-normal font-sans leading-5 text-brand-navy/60">{item.description}</p>
               </div>
 
               <div className="mt-6">
-                <span className="inline-block rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-700">
+              <span className="inline-block rounded-xl border border-[#E1AD01] bg-[#FEEAA1] px-3 py-1.5 text-xs font-semibold font-sans uppercase tracking-wider text-[#FF9F1C]">
                   {item.badge}
                 </span>
               </div>

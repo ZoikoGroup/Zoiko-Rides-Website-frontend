@@ -10,7 +10,7 @@ export function OperatesMapSection() {
         <ScrollReveal>
           {/* Section Heading - Left aligned */}
           <div className="mb-8">
-            <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-sans leading-10">
+            <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-heading leading-10">
               See where Zoiko operates
             </h2>
           </div>
@@ -19,7 +19,7 @@ export function OperatesMapSection() {
           <div className="flex flex-col justify-start items-start gap-4">
             <div className="relative w-full h-[320px] sm:h-[420px] lg:h-[500px]  overflow-hidden ">
               <Image
-                src="/images/locations/Background+Border.png"
+                src="/images/locations/map.png"
                 alt="Map showing where Zoiko operates"
                 fill
                 className="object-contain object-center"

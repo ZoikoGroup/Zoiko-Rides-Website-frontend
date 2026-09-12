@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Check } from "lucide-react";
+import { Check, Dot } from "lucide-react";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const CAPABILITIES = [
@@ -35,8 +35,8 @@ export function PeopleAndVehiclesSection() {
                 <ul className="mt-6 flex flex-col gap-3.5">
                   {CAPABILITIES.map((item) => (
                     <li key={item} className="flex items-center gap-3 text-sm sm:text-base font-normal text-[#64748B] font-sans">
-                      <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#245DFF]">
-                        <Check className="h-3.5 w-3.5" />
+                      <div className="flex h-5 w-5 shrink-0 items-center justify-center ">
+                        <Dot className="h-5 w-5" />
                       </div>
                       <span>{item}</span>
                     </li>

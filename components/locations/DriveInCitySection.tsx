@@ -32,7 +32,7 @@ export function DriveInCitySection() {
 
             {/* Right Column: Text & 4 Points */}
             <div className="lg:col-span-6 flex flex-col justify-start items-start gap-4">
-              <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-sans leading-[49.41px]">
+              <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-heading leading-[49.41px]">
                 Drive with Zoiko where you live
               </h2>
 

@@ -21,7 +21,7 @@ export function DriverSafetyMattersSection() {
           <ScrollReveal className="lg:col-span-6 flex justify-center">
             <div className="w-full max-w-[550px] overflow-hidden rounded-[20px] bg-zinc-200 shadow-md">
               <Image
-                src="/images/safety/Background (5).png"
+                src="/images/safety/Background (14).png"
                 alt="Driver safety"
                 width={550}
                 height={400}

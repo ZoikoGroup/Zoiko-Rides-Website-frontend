@@ -4,14 +4,17 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const SETTLEMENT_ITEMS = [
   {
+    icon:"/images/fleet-transport/icon (1).png",
     title: "Your Earnings",
     description: "Calculated from completed trips and premium services.",
   },
   {
+    icon:"/images/fleet-transport/icon (3).png",
     title: "Platform Economics",
     description: "Separate from your share. Transparent to all partners.",
   },
   {
+    icon:"/images/fleet-transport/icon (2).png",
     title: "Settlement Statement",
     description: "Ledger-derived. Always accurate and auditable.",
   },
@@ -42,9 +45,11 @@ export function TransportEarningsSettlementSection() {
                 className="h-full"
               >
                 <div className="h-full bg-white/10 hover:bg-white/[0.14] transition-colors rounded-2xl p-8 text-center flex flex-col items-center justify-center gap-3 border border-white/10 shadow-sm">
+                  <div className="flex gap-2">
+                  <img src={item.icon}></img>
                   <h3 className="text-xl font-bold font-heading text-white">
                     {item.title}
-                  </h3>
+                  </h3></div>
                   <p className="text-xs sm:text-sm font-normal text-white/80 font-sans leading-relaxed">
                     {item.description}
                   </p>

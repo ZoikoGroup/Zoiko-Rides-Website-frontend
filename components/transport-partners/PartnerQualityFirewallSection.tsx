@@ -42,11 +42,11 @@ export function PartnerQualityFirewallSection() {
       <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-20 xl:px-36">
         <div className="mx-auto max-w-[1160px] flex flex-col justify-start items-center gap-10">
           {/* Header */}
-          <ScrollReveal className="text-center max-w-[850px]">
+          <ScrollReveal className="text-center max-w-[950px]">
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-white leading-tight">
               Partner Quality Firewall
             </h2>
-            <p className="mt-4 text-base sm:text-lg font-normal text-white/90 font-sans leading-relaxed">
+            <p className="mt-4 text-base sm:text-xm font-normal text-white/90 font-sans leading-relaxed">
               We measure what matters. Reliability, safety, accessibility, vehicle quality,
               integration health, and financial integrity.
             </p>
@@ -72,11 +72,11 @@ export function PartnerQualityFirewallSection() {
                     <div className="col-span-4 sm:col-span-4 text-sm sm:text-base font-bold font-heading text-[#0F172A]">
                       {row.dimension}
                     </div>
-                    <div className="col-span-6 sm:col-span-6 text-xs sm:text-sm font-normal text-[#64748B] font-sans">
+                    <div className="col-span-6 sm:col-span-6 text-xs sm:text-sm font-normal text-slate-900 font-sans">
                       {row.measure}
                     </div>
                     <div className="col-span-2 sm:col-span-2 flex justify-center">
-                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                      <div className="flex h-6 w-6 items-center justify-center  text-emerald-600">
                         <Check className="h-4 w-4 stroke-[3]" />
                       </div>
                     </div>

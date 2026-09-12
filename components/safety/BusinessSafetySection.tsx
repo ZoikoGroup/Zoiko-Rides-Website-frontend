@@ -41,7 +41,7 @@ export function BusinessSafetySection() {
           <ScrollReveal delay={0.15} className="lg:col-span-6 flex justify-center">
             <div className="w-full max-w-[550px] overflow-hidden rounded-[20px] bg-zinc-200 shadow-md">
               <Image
-                src="/images/safety/Background (6).png"
+                src="/images/safety/Background (15).png"
                 alt="Zoiko Business safety"
                 width={550}
                 height={400}

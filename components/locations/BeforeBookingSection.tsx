@@ -37,7 +37,7 @@ export function BeforeBookingSection() {
             <div className="lg:col-span-6">
               <div className="relative h-96 sm:h-[450px] lg:h-[480px] w-full rounded-[20px] overflow-hidden">
                 <Image
-                  src="/images/locations/Background (16).png"
+                  src="/images/locations/loc-image.png"
                   alt="City Skyline"
                   fill
                   className="object-cover object-center rounded-[20px]"
@@ -49,7 +49,7 @@ export function BeforeBookingSection() {
             {/* Right Column: Title & 5 Cards */}
             <div className="lg:col-span-6 flex flex-col justify-start items-start gap-6">
               <div className="flex flex-col justify-start items-start gap-6 w-full">
-                <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-sans leading-10">
+                <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-heading leading-10">
                   Everything you need before booking
                 </h2>
 

@@ -43,7 +43,7 @@ export function MarketAvailabilitySection() {
     <section className="bg-zinc-50/70 py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center">
-          <h2 className="text-3xl font-bold text-zinc-900 sm:text-4xl">
+          <h2 className="text-3xl font-bold font-heading text-zinc-900 sm:text-4xl">
             Partnership availability depends on your market
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-base text-zinc-600 sm:text-lg">
@@ -84,7 +84,7 @@ export function MarketAvailabilitySection() {
 
         {/* Disclaimer Banner */}
         <ScrollReveal delay={0.3} className="mt-12 flex justify-center">
-          <div className="max-w-4xl rounded-xl border border-blue-200 bg-zinc-100 px-6 py-4 text-center">
+          <div className="max-w-6xl rounded-xl border border-blue-200 bg-zinc-100 px-6 py-4 text-center">
             <p className="text-xs font-normal leading-relaxed text-brand-blue sm:text-sm">
               Market availability is determined before onboarding begins. Check your market to see
               current partnership status and next steps.

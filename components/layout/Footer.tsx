@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -11,7 +10,6 @@ import {
   XIcon,
   YoutubeIcon,
 } from "@/components/shared/SocialIcons";
-import { AppStoreBadge, GooglePlayBadge } from "@/components/shared/StoreBadges";
 
 type FooterColumn = {
   title: string;
@@ -20,33 +18,33 @@ type FooterColumn = {
 
 const COLUMNS: FooterColumn[] = [
   {
-    title: "Ride",
+    title: "RIDE",
     links: [
       { label: "Get a ride", href: "/ride" },
       { label: "How it works", href: "/ride/how-it-works" },
-      { label: "Download app", href: "/app" },
+      { label: "Download app", href: "/download-app" },
       { label: "Fare & quote guide", href: "/ride-fare-quote-guide" },
       { label: "Rider support", href: "/rider-support" },
     ],
   },
   {
-    title: "Ride options",
+    title: "RIDE OPTIONS",
     links: [
       { label: "Live market products", href: "/ride/options" },
-      { label: "Compare ride options", href: "/ride/options/compare" },
+      { label: "Compare ride options", href: "/compare-ride-options" },
     ],
   },
   {
-    title: "Schedule & airports",
+    title: "SCHEDULE & AIRPORTS",
     links: [
       { label: "Schedule a ride", href: "/ride/schedule" },
-      { label: "Airport rides", href: "/ride/airport" },
+      { label: "Airport rides", href: "/airport-rides" },
       { label: "Pickup guide", href: "/ride/airport/pickup-guide" },
-      { label: "Airports served", href: "/ride/airport/served" },
+      { label: "Airports served", href: "/airports-served" },
     ],
   },
   {
-    title: "Drive",
+    title: "DRIVE",
     links: [
       { label: "Start driving", href: "/drive" },
       { label: "How driving works", href: "/drive/how-it-works" },
@@ -55,7 +53,7 @@ const COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Driver resources",
+    title: "DRIVER RESOURCES",
     links: [
       { label: "Driver app", href: "/drive/app" },
       { label: "Safety", href: "/safety/driver-safety" },
@@ -65,17 +63,17 @@ const COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Fleets & partners",
+    title: "FLEETS & PARTNERS",
     links: [
       { label: "Fleet operators", href: "/fleet-operators" },
       { label: "Transport partners", href: "/transport-partners" },
       { label: "Requirements", href: "/drive/fleets/requirements" },
       { label: "Enquiries", href: "/fleet-enquiries" },
-      { label: "Support", href: "/drive/fleets/support" },
+      { label: "Support", href: "/fleet-and-partner-support" },
     ],
   },
   {
-    title: "Business",
+    title: "BUSINESS",
     links: [
       { label: "Business overview", href: "/business-overview" },
       { label: "Employee travel", href: "/business/employee-travel" },
@@ -86,7 +84,7 @@ const COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Safety & accessibility",
+    title: "SAFETY & ACCESSIBILITY",
     links: [
       { label: "Safety overview", href: "/safety" },
       { label: "Rider safety", href: "/safety/rider-safety" },
@@ -97,7 +95,7 @@ const COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Where we ride",
+    title: "WHERE WE RIDE",
     links: [
       { label: "Launch market", href: "/locations/launch-market" },
       { label: "Coverage area", href: "/locations" },
@@ -108,7 +106,7 @@ const COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Help & support",
+    title: "HELP & SUPPORT",
     links: [
       { label: "Help centre", href: "/help" },
       { label: "Rider support", href: "/help/rider-support" },
@@ -119,7 +117,7 @@ const COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Company",
+    title: "COMPANY",
     links: [
       { label: "About", href: "/about-us" },
       { label: "Careers", href: "/careers" },
@@ -129,7 +127,7 @@ const COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Legal & privacy",
+    title: "LEGAL & PRIVACY",
     links: [
       { label: "Terms", href: "/legal/terms" },
       { label: "Privacy", href: "/legal/privacy" },
@@ -162,7 +160,24 @@ const BOTTOM_LINKS = [
   { label: "Intellectual Property", href: "/legal/intellectual-property" },
 ];
 
-const currentYear = new Date().getFullYear();
+function AppleIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M16.7 12.4c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.7-.7-1.4 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7s1.6.7 2.7.6c1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.4-.9-2.4-3zM14.4 6.3c.6-.7 1-1.7.9-2.6-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.5.9.1 1.9-.5 2.5-1.2Z" />
+    </svg>
+  );
+}
+
+function PlayIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M4.8 3.4c-.3.3-.5.8-.5 1.4v14.4c0 .6.2 1.1.5 1.4l.1.1L13 12.2v-.2L4.9 3.3l-.1.1Z" />
+      <path d="m15.8 15 2.7-1.5c.8-.4.8-1.5 0-1.9L15.8 10l-2.9 2.1 2.9 2.9Z" />
+      <path d="M13.9 12.1 5.6 20.3c.3.3.9.4 1.5 0l9.3-5.3-2.5-2.9Z" />
+      <path d="M13.9 11.9 6.4 3.7c-.4-.3-1-.3-1.5 0l8.4 8.2 2.9-2.1" />
+    </svg>
+  );
+}
 
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -170,144 +185,189 @@ function scrollToTop() {
 
 export function Footer() {
   return (
-    <footer className="bg-brand-navy text-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="max-w-xl">
-          <Link href="/" className="inline-flex items-center rounded-xl bg-white px-4 py-2.5">
+    <footer className="bg-zinc-900 text-white">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-20 xl:px-36 pt-14 pb-7">
+        <div className="mx-auto max-w-[1240px] flex flex-col justify-start items-start">
+          {/* Logo & Description */}
+          <Link href="/" className="px-3.5 py-2 bg-white rounded-lg inline-flex justify-start items-center">
             <Image
               src="/logo.png"
               alt="Zoiko Rides"
               width={798}
               height={136}
-              className="h-7 w-auto"
+              className="h-6 w-auto"
             />
           </Link>
-          <p className="mt-4 text-sm leading-relaxed text-white/60">
-            Your ride, right when you need it. The footer below is the full extension of the top
-            navigation — every rider, driver, business, safety and support journey continues
-            here, alongside company and legal information.
-          </p>
-        </div>
-
-        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
-          {COLUMNS.map((column) => (
-            <div key={column.title}>
-              <p className="font-heading text-xs font-semibold uppercase tracking-wide text-white">
-                {column.title}
-              </p>
-              <ul className="mt-4 space-y-3">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="block text-sm text-white/60 transition-colors duration-150 hover:text-brand-blue"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-16 grid grid-cols-1 gap-10 border-t border-white/10 pt-10 sm:grid-cols-2">
-          <div>
-            <p className="font-heading text-xs font-semibold uppercase tracking-wide text-white">
-              Get the app
+          <div className="w-full max-w-[480px] pt-4 flex flex-col justify-start items-start">
+            <p className="text-zinc-400 text-xs font-normal font-sans leading-5">
+              Your ride, right when you need it. The footer below is the full extension of the
+              top navigation — every rider, driver, business, safety and support journey
+              continues here, alongside company and legal information.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <AppStoreBadge variant="outline" />
-              <GooglePlayBadge variant="outline" />
-              <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-white p-1.5">
-                <Image
-                  src="/images/home/qr-code.png"
-                  alt="Scan to download the Zoiko Rides app"
-                  width={56}
-                  height={56}
-                  className="h-full w-full object-contain"
-                />
+          </div>
+
+          {/* 12 Columns Navigation Grid */}
+          <div className="w-full pt-6 pb-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-6 gap-y-10">
+            {COLUMNS.map((column) => (
+              <div key={column.title} className="flex flex-col justify-start items-start">
+                <div className="pb-3.5 flex justify-start items-end">
+                  <h4 className="text-white text-xs font-bold font-sans uppercase tracking-wide">
+                    {column.title}
+                  </h4>
+                </div>
+                <div className="flex flex-col justify-start items-start gap-2">
+                  {column.links.map((link) => (
+                    <div key={link.label} className="pt-[2.5px] flex flex-col justify-start items-start">
+                      <Link
+                        href={link.href}
+                        className="text-neutral-300 text-xs font-normal font-sans leading-4 hover:text-white transition-colors duration-150"
+                      >
+                        {link.label}
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Get App & Follow Zoiko Rides */}
+          <div className="w-full py-7 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-start gap-7">
+            {/* Get App */}
+            <div className="flex-1 pt-6 flex flex-col justify-start items-start gap-3.5">
+              <div className="text-zinc-400 text-xs font-bold font-sans uppercase tracking-wide">
+                GET THE APP
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/download-app"
+                  className="px-3.5 py-2.5 bg-gray-900 rounded-xl outline outline-1 outline-offset-[-1px] outline-slate-800 flex items-center gap-2 hover:bg-slate-800 transition-colors"
+                >
+                  <AppleIcon className="size-5 text-white shrink-0" />
+                  <div className="text-left">
+                    <div className="text-zinc-400 text-[9.5px] font-normal font-sans leading-3">Download on the</div>
+                    <div className="text-white text-xs font-bold font-sans leading-4">App Store</div>
+                  </div>
+                </Link>
+                <Link
+                  href="/download-app"
+                  className="px-3.5 py-2.5 bg-gray-900 rounded-xl outline outline-1 outline-offset-[-1px] outline-slate-800 flex items-center gap-2 hover:bg-slate-800 transition-colors"
+                >
+                  <img src="/images/SVG.png" className="size-5 text-white shrink-0" />
+                  <div className="text-left">
+                    <div className="text-zinc-400 text-[9.5px] font-normal font-sans leading-3">Get it on</div>
+                    <div className="text-white text-xs font-bold font-sans leading-4">Google Play</div>
+                  </div>
+                </Link>
+              </div>
+            </div>
+
+            {/* Follow Zoiko Rides */}
+            <div className="flex-1 pt-6 pb-4 flex flex-col justify-start items-start gap-3.5">
+              <div className="text-zinc-400 text-xs font-bold font-sans uppercase tracking-wide">
+                FOLLOW ZOIKO RIDES
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {SOCIALS.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={label}
+                    className="size-9 bg-gray-900 rounded-2xl outline outline-1 outline-offset-[-1px] outline-slate-800 flex justify-center items-center text-neutral-300 hover:text-white hover:bg-slate-800 transition-colors"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
 
-          <div>
-            <p className="font-heading text-xs font-semibold uppercase tracking-wide text-white">
-              Follow Zoiko Rides
-            </p>
-            <div className="mt-4 flex items-center gap-3">
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-blue"
+          {/* Global & European Headquarters */}
+          <div className="w-full py-7 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-7">
+            <div className="flex-1 pt-6 pb-px flex flex-col justify-start items-start gap-2.5">
+              <div className="text-indigo-600 text-xs font-bold font-sans uppercase tracking-wide">
+                GLOBAL HEADQUARTERS
+              </div>
+              <p className="text-neutral-300 text-xs font-normal font-sans leading-5">
+                1401 21st Street, Suite R Sacramento,
+                <br />
+                CA 95811 United States
+              </p>
+            </div>
+            <div className="flex-1 pt-6 pb-px flex flex-col justify-start items-start gap-2.5">
+              <div className="text-indigo-600 text-xs font-bold font-sans uppercase tracking-wide">
+                EUROPEAN HEADQUARTERS
+              </div>
+              <p className="text-neutral-300 text-xs font-normal font-sans leading-5">
+                167-169 Great Portland Street, 5th Floor
+                <br />
+                London W1W 5PF United Kingdom
+              </p>
+            </div>
+          </div>
+
+          {/* Service & Regulatory Information */}
+          <div className="w-full py-6 border-t border-slate-800 flex flex-col justify-start items-start gap-2">
+            <div className="pt-7 flex flex-col justify-start items-start">
+              <div className="text-zinc-400 text-xs font-bold font-sans uppercase leading-5 tracking-wide">
+                SERVICE &amp; REGULATORY INFORMATION
+              </div>
+            </div>
+            <div className="pt-[1.59px] pb-px flex flex-col justify-start items-start">
+              <p className="text-gray-500 text-xs font-medium font-mono leading-5">
+                &#123;Full legal entity name&#125; is a company registered in &#123;registration jurisdiction&#125; under company number &#123;company number&#125;. Registered office: &#123;registered office address&#125;.<br />
+                Where applicable: licensed by &#123;licensing authority&#125;, operator licence number &#123;licence number&#125;.
+              </p>
+            </div>
+            <div className="flex flex-col justify-start items-start">
+              <p className="text-zinc-400 text-xs font-normal font-sans leading-5">
+                Global and European Headquarters shown above are corporate-location labels only and are not automatically the registered office or licensed-operator address. This block renders the approved statutory disclosure for each live market once Legal confirms it — it is not published as live legal copy until then.
+              </p>
+            </div>
+          </div>
+
+          {/* Copyright & Bottom Links */}
+          <div className="w-full pt-6 border-t border-slate-800 flex flex-col justify-start items-start gap-4">
+            <div className="w-full flex flex-col sm:flex-row justify-between items-start gap-4">
+              <div className="flex flex-col justify-start items-start gap-1">
+                <div className="text-zinc-400 text-xs font-normal font-sans">
+                  © 2026 Zoiko Rides. A Zoiko Group business. All rights reserved.
+                </div>
+                <div className="text-zinc-400 text-xs font-normal font-sans">
+                  Zoiko Rides services are provided subject to the service model, licensing requirements, terms and availability applicable in each market.
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-3.5">
+                <div className="text-zinc-400 text-xs font-semibold font-sans">
+                  EN-GB
+                </div>
+                <button
+                  type="button"
+                  onClick={scrollToTop}
+                  className="text-center text-yellow-500 text-xs font-semibold font-sans hover:text-yellow-400 transition-colors cursor-pointer"
                 >
-                  <Icon className="h-4 w-4" />
-                </a>
+                  Back to top ↑
+                </button>
+              </div>
+            </div>
+
+            <div className="w-full flex flex-wrap items-center gap-x-4 gap-y-2">
+              {BOTTOM_LINKS.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="text-zinc-400 text-xs font-normal font-sans hover:text-white transition-colors"
+                >
+                  {link.label}
+                </Link>
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="mt-10 grid grid-cols-1 gap-8 border-t border-white/10 pt-10 sm:grid-cols-2">
-          <div>
-            <p className="font-heading text-xs font-semibold uppercase tracking-wide text-brand-purple">
-              Global headquarters
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-white/60">
-              1401 21st Street, Suite R, Sacramento,
-              <br />
-              CA 95811 United States
-            </p>
-          </div>
-          <div>
-            <p className="font-heading text-xs font-semibold uppercase tracking-wide text-brand-purple">
-              European headquarters
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-white/60">
-              167-169 Great Portland Street, 5th Floor
-              <br />
-              London W1W 5PF United Kingdom
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-start sm:justify-between">
-          <p className="max-w-2xl text-xs leading-relaxed text-white/40">
-            © {currentYear} Zoiko Rides. A Zoiko Group business.
-            <br />
-            Zoiko Rides is a trading name for Zoiko Mobility Inc, a wholly owned subsidiary of
-            Zoiko Group Inc. | Headquartered at 1401 21st Street, Suite R, Sacramento, CA 95811,
-            USA.
-          </p>
-          <div className="flex shrink-0 items-center gap-6 text-xs">
-            <span className="text-white/50">EN-GB</span>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-1 font-semibold text-brand-orange transition-colors hover:text-brand-orange/80"
-            >
-              Back to top
-              <ArrowUp className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-          {BOTTOM_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="whitespace-nowrap text-xs text-white/50 transition-colors hover:text-brand-blue"
-            >
-              {link.label}
-            </Link>
-          ))}
         </div>
       </div>
     </footer>
   );
 }
+

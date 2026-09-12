@@ -7,15 +7,15 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export function FleetHeroSection() {
   return (
-    <section className="relative overflow-hidden bg-[#0A1128] text-white py-14 lg:py-20">
+    <section className="relative overflow-hidden  text-white py-14 lg:py-20">
       {/* Background Graphic */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-30">
+      <div className="absolute inset-0 z-0 pointer-events-none ">
         <Image
-          src="/images/fleet-operators/section-1bg.png"
+          src="/images/fleet-operators/Banner - Hero Section.png"
           alt="Fleet network background"
           fill
           priority
-          className="object-cover object-center"
+          className="object-cover object-start"
         />
       </div>
 
@@ -59,11 +59,11 @@ export function FleetHeroSection() {
             <ScrollReveal delay={0.15} className="w-full max-w-[480px]">
               <div className="relative aspect-[468/400] w-full rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
                 <Image
-                  src="/images/fleet-operators/Overlay+Border.png"
+                  src="/images/fleet-operators/Overlay+Border (1).png"
                   alt="Connected fleet of vehicles"
                   fill
                   priority
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
             </ScrollReveal>
