@@ -7,19 +7,23 @@ export default function StartingPoint() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const element = sectionRef.current;
+
+    if (!element) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
-          observer.disconnect();
+          observer.unobserve(element);
         }
       },
-      { threshold: 0.2 }
+      {
+        threshold: 0.15,
+      }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    observer.observe(element);
 
     return () => observer.disconnect();
   }, []);
@@ -27,57 +31,73 @@ export default function StartingPoint() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#100d21] px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-24"
+      className="w-full bg-transparent px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14"
     >
-      <div className="mx-auto flex w-full max-w-[640px] flex-col items-center gap-3.5 text-center">
-        {/* Heading */}
-        <div
-          className={`w-full transition-all duration-700 ease-out ${
-            visible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-8 opacity-0"
-          }`}
-        >
-          <h2 className="text-3xl font-bold leading-10 text-white sm:text-4xl">
-            Found your starting point?
-          </h2>
-        </div>
+      {/* IMAGE CARD */}
+      <div className="relative mx-auto h-[300px] w-full max-w-[1080px] overflow-hidden rounded-[16px] sm:h-[314px]">
 
-        {/* Description */}
-        <div
-          className={`w-full transition-all delay-100 duration-700 ease-out ${
-            visible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-8 opacity-0"
-          }`}
-        >
-          <p className="text-sm font-normal leading-6 text-blue-200 sm:text-base">
-            Create a business account, or sign in if you&apos;re already set
-            up.
-          </p>
-        </div>
+        {/* Background Image */}
+        <img
+          src="/images/business-solutions/bg1.png"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 z-0 h-full w-full object-cover opacity-100"
+        />
 
-        {/* Buttons */}
-        <div
-          className={`flex w-full flex-col items-center justify-center gap-3.5 pt-4 transition-all delay-200 duration-700 ease-out sm:flex-row ${
-            visible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-8 opacity-0"
-          }`}
-        >
-          <a
-            href="/create-business-account"
-            className="w-full rounded-full bg-[#ff5a00] px-6 py-3.5 text-center text-sm font-semibold text-white outline outline-1 outline-transparent transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:bg-[#e95000] hover:shadow-lg sm:w-auto sm:text-base"
+        {/* Content */}
+        <div className="relative z-10 flex h-full flex-col items-center justify-center px-5 text-center">
+
+          {/* Heading */}
+          <div
+            className={`transition-all duration-1000 ease-out ${
+              visible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0"
+            }`}
           >
-            Create Business Account
-          </a>
+            <h2 className="font-['Space_Grotesk'] text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[32px]">
+              Found your starting point?
+            </h2>
+          </div>
 
-          <a
-            href="/business-sign-in"
-            className="w-full rounded-full px-6 py-3.5 text-center text-sm font-semibold text-white outline outline-1 outline-white/50 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:outline-white sm:w-auto sm:text-base"
+          {/* Description */}
+          <div
+            className={`mt-2 transition-all delay-100 duration-700 ease-out ${
+              visible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-5 opacity-0"
+            }`}
           >
-            Business sign in
-          </a>
+            <p className="font-['Inter'] text-xs leading-5 text-white sm:text-sm">
+              Create a business account, or sign in if you&apos;re already set
+              up.
+            </p>
+          </div>
+
+          {/* Buttons */}
+          <div
+            className={`mt-4 flex flex-col items-center gap-2.5 transition-all delay-200 duration-700 ease-out sm:flex-row ${
+              visible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-5 opacity-0"
+            }`}
+          >
+            {/* Create Business Account */}
+            <a
+              href="/create-business-account"
+              className="rounded-full bg-blue-600 px-5 py-2.5 font-['Inter'] text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:px-6 sm:py-3 sm:text-sm"
+            >
+              Create Business Account
+            </a>
+
+            {/* Business Sign In */}
+            <a
+              href="/business-sign-in"
+              className="rounded-full border border-white/50 px-5 py-2.5 font-['Inter'] text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 sm:px-6 sm:py-3 sm:text-sm"
+            >
+              Business sign in
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -47,7 +47,7 @@ export default function Accepted() {
       <div className="mx-auto w-full max-w-[1160px]">
         <div className="rounded-[20px] bg-[#101827] px-6 py-8 sm:px-8 sm:py-10 lg:px-10">
           <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-9">
-            
+
             {/* LEFT CONTENT */}
             <div className="flex flex-col items-start gap-6">
               <p className="text-xs font-semibold leading-5 tracking-tight text-indigo-300">
@@ -55,11 +55,11 @@ export default function Accepted() {
               </p>
 
               <div className="flex flex-col items-start gap-3">
-                <h2 className="max-w-[454px] text-3xl font-bold leading-9 tracking-tight text-white sm:text-4xl">
+                <h2 className="max-w-[454px] text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
                   The accepted commercial basis doesn&apos;t move
                 </h2>
 
-                <p className="max-w-[500px] text-sm font-normal leading-6 text-slate-300 sm:text-base">
+                <p className="max-w-[500px] text-base leading-6 text-slate-300">
                   Accepting a quote binds a specific set of terms for
                   <br className="hidden sm:block" />
                   your trip. Operational changes — like which driver is
@@ -84,7 +84,7 @@ export default function Accepted() {
                       ✓
                     </span>
 
-                    <span className="text-sm font-normal leading-5 text-slate-300">
+                    <span className="text-sm leading-5 text-slate-300">
                       {point}
                     </span>
                   </div>
@@ -93,7 +93,7 @@ export default function Accepted() {
 
               {/* NOTE */}
               <div className="w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-4 transition-all duration-300 hover:bg-white/[0.09]">
-                <p className="text-xs font-normal leading-5 text-slate-300">
+                <p className="text-sm leading-5 text-slate-300">
                   Supply and driver-assignment changes are operational —
                   they don&apos;t alter the
                   <br className="hidden sm:block" />

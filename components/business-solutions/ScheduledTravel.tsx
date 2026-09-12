@@ -44,7 +44,7 @@ export default function ScheduledTravel() {
           </p>
 
           {/* Heading */}
-          <h2 className="max-w-[520px] text-3xl font-bold leading-10 text-blue-900 sm:text-4xl">
+          <h2 className="max-w-[520px] text-3xl font-bold leading-10 text-black sm:text-4xl">
             Plan scheduled or recurring business travel
           </h2>
 

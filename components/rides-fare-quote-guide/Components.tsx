@@ -112,6 +112,7 @@ export default function Components() {
     >
       <div className="mx-auto w-full max-w-[1280px]">
 
+        {/* HEADER */}
         <div className="flex flex-col items-start gap-3.5">
           <div>
             <p className="text-xs font-semibold leading-5 tracking-tight text-blue-600">
@@ -129,6 +130,7 @@ export default function Components() {
           </p>
         </div>
 
+        {/* COMPONENT CARDS */}
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {components.map((component, index) => (
             <ComponentCard
@@ -142,10 +144,11 @@ export default function Components() {
           ))}
         </div>
 
+        {/* NOTE */}
         <div className="mt-5 flex items-start gap-2">
           <div className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-orange-400" />
 
-          <p className="text-xs leading-5 text-slate-600">
+          <p className="text-sm leading-5 text-slate-600">
             This list explains what can generally factor into a quote — it
             is not a breakdown of your price and includes no real figures.
           </p>
@@ -176,14 +179,17 @@ function ComponentCard({
         transitionDelay: `${index * 50}ms`,
       }}
     >
-      <h3 className="text-sm font-semibold leading-6 text-gray-900">
+      {/* TITLE */}
+      <h3 className="text-base font-bold leading-6 text-gray-900">
         {title}
       </h3>
 
-      <p className="mt-2 text-xs leading-5 text-slate-600">
+      {/* DESCRIPTION */}
+      <p className="mt-2 text-sm leading-5 text-slate-600">
         {description}
       </p>
 
+      {/* STATUS */}
       <div className="mt-auto pt-5">
         <span
           className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold leading-4 transition-transform duration-300 group-hover:scale-[1.02] ${

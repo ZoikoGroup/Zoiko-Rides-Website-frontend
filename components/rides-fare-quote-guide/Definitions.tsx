@@ -64,13 +64,28 @@ export default function Definitions() {
   return (
     <section
       ref={sectionRef}
-      className={`overflow-hidden bg-[#101827] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`relative overflow-hidden px-5 py-16 sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 transition-all duration-1000 ease-out ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-10 opacity-0"
       }`}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6">
+      {/* BACKGROUND IMAGE */}
+      <img
+        src="/images/rides-fare-quote-guide/bg.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
+      />
+
+      {/* VERY LIGHT OVERLAY */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-[#101827]/20"
+        aria-hidden="true"
+      />
+
+      {/* CONTENT */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col gap-6">
         {/* HEADER */}
         <div className="flex flex-col items-start gap-3.5">
           <div>
@@ -83,13 +98,13 @@ export default function Definitions() {
             </h2>
           </div>
 
-          <p className="max-w-[600px] text-sm font-normal leading-6 text-gray-400 sm:text-base">
+          <p className="max-w-[600px] text-sm font-normal leading-6 text-gray-300 sm:text-base">
             These are policy-dependent inputs, not universal rules that apply
             to every trip.
           </p>
         </div>
 
-        {/* DEFINITIONS */}
+        {/* DEFINITION CARDS */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {definitions.map((definition, index) => (
             <DefinitionCard
@@ -119,7 +134,7 @@ function DefinitionCard({
 }) {
   return (
     <div
-      className="group flex min-h-[150px] flex-col rounded-2xl border border-slate-600 bg-gray-900 p-5 transition-all duration-400 hover:-translate-y-1 hover:border-blue-500/60 hover:bg-gray-800 hover:shadow-[0_12px_30px_rgba(0,0,0,0.25)]"
+      className="group flex min-h-[150px] flex-col rounded-2xl border border-slate-600/80 bg-[#111827]/80 p-5 backdrop-blur-[1px] transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/60 hover:bg-[#111827]/90 hover:shadow-[0_12px_30px_rgba(0,0,0,0.25)]"
       style={{
         transitionDelay: `${index * 60}ms`,
       }}
@@ -129,7 +144,7 @@ function DefinitionCard({
       </h3>
 
       <div className="mt-1 flex flex-wrap items-start gap-2.5">
-        <p className="text-xs font-normal leading-5 text-gray-400">
+        <p className="text-xs font-normal leading-5 text-gray-300">
           {description}
         </p>
 

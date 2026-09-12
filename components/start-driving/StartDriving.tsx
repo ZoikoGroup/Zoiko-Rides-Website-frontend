@@ -114,9 +114,7 @@ export default function StartDriving() {
               }`}
             >
               <Benefit text="Flexible income opportunity" />
-
               <Benefit text="Simple onboarding process" />
-
               <Benefit text="Professional support team" />
             </div>
           </div>
@@ -131,11 +129,9 @@ export default function StartDriving() {
           >
             <AreaCheckCard />
           </div>
+
         </div>
       </div>
-
-      {/* Bottom Gradient */}
-      <div className="relative h-14 bg-gradient-to-r from-indigo-950 via-purple-900 to-orange-500 sm:h-16" />
     </section>
   );
 }
@@ -279,13 +275,9 @@ function AreaCheckCard() {
 
       {/* Benefits */}
       <div className="mt-6 flex flex-col gap-3">
-
         <AreaBenefit text="Quick application process" />
-
         <AreaBenefit text="Instant verification" />
-
         <AreaBenefit text="Drive within 24 hours" />
-
       </div>
 
       {/* Continue */}
@@ -332,7 +324,6 @@ function AreaCheckCard() {
 function AreaBenefit({ text }: { text: string }) {
   return (
     <div className="group flex items-center gap-2 transition-transform duration-300 hover:translate-x-1">
-
       <div className="flex w-4 shrink-0 justify-start">
         <span className="text-base font-bold leading-6 text-emerald-500">
           ✓

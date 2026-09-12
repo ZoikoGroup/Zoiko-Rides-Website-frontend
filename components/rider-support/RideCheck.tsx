@@ -32,10 +32,22 @@ export default function RideCheck() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#111111] py-12 sm:py-16 lg:py-20"
+      className="relative w-full overflow-hidden bg-transparent font-['Space_Grotesk']"
     >
-      <div className="mx-auto flex w-full max-w-[1760px] flex-col justify-center gap-8 px-5 sm:px-8 lg:px-16 xl:px-36">
+      {/* =====================================================
+          BACKGROUND IMAGE
+      ===================================================== */}
+      <img
+        src="/images/rider-support/bg1.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+      />
 
+      {/* =====================================================
+          CONTENT
+      ===================================================== */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1760px] flex-col justify-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:px-16 lg:py-20 xl:px-36">
         {/* Heading */}
         <div
           className={`flex w-full flex-col items-start gap-3 transition-all duration-700 ease-out ${
@@ -44,7 +56,7 @@ export default function RideCheck() {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <p className="text-xs font-semibold leading-5 tracking-tight text-[#9CA3AF]">
+          <p className="text-xs font-semibold leading-5 tracking-tight text-white/70">
             A QUICK CHECK
           </p>
 
@@ -52,7 +64,7 @@ export default function RideCheck() {
             Does this relate to a specific ride?
           </h2>
 
-          <p className="max-w-[620px] text-sm font-normal leading-6 text-[#9CA3AF] sm:text-base">
+          <p className="max-w-[620px] font-['Inter'] text-sm font-normal leading-6 text-white/75 sm:text-base">
             We only ask this when it actually matters — if not, we won&apos;t
             force you to sign in.
           </p>
@@ -60,10 +72,11 @@ export default function RideCheck() {
 
         {/* Options */}
         <div className="grid w-full grid-cols-1 gap-5 lg:grid-cols-2">
-
-          {/* Yes Card */}
+          {/* =====================================================
+              YES CARD
+          ===================================================== */}
           <div
-            className={`group relative flex w-full flex-col items-start gap-2 overflow-hidden rounded-[20px] border border-[#F5A623] bg-[#191919] p-6 transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(245,166,35,0.12)] sm:p-7 ${
+            className={`group relative flex w-full flex-col items-start gap-2 overflow-hidden rounded-[20px] border border-[#F5A623]/80 bg-transparent p-6 transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(245,166,35,0.12)] sm:p-7 ${
               isVisible
                 ? "translate-y-0 opacity-100"
                 : "translate-y-10 opacity-0"
@@ -72,9 +85,6 @@ export default function RideCheck() {
               transitionDelay: isVisible ? "150ms" : "0ms",
             }}
           >
-            {/* Figma glow */}
-            <div className="pointer-events-none absolute inset-x-2 top-0 h-48 rounded-[20px] bg-white/[0.02] shadow-[0px_20px_50px_-30px_rgba(36,87,255,0.35)] transition-opacity duration-300 group-hover:bg-white/[0.04]" />
-
             <div className="relative z-10 flex w-full flex-col items-start">
               <h3 className="text-lg font-bold leading-6 text-white transition-colors duration-300 group-hover:text-[#F5A623] sm:text-xl">
                 Yes, about a specific ride
@@ -82,7 +92,7 @@ export default function RideCheck() {
             </div>
 
             <div className="relative z-10 w-full pb-2">
-              <p className="text-sm font-normal leading-5 text-[#9CA3AF]">
+              <p className="font-['Inter'] text-sm font-normal leading-5 text-white/70">
                 We can securely find the ride so you don&apos;t have to
                 re-enter details — signing in is optional but helps us help
                 you faster.
@@ -97,9 +107,11 @@ export default function RideCheck() {
             </button>
           </div>
 
-          {/* No Card */}
+          {/* =====================================================
+              NO CARD
+          ===================================================== */}
           <div
-            className={`group flex w-full flex-col items-start gap-1.5 rounded-[20px] border border-[#374151] bg-[#191919] p-6 transition-all duration-700 ease-out hover:-translate-y-1 hover:border-[#596273] hover:shadow-[0_16px_40px_rgba(0,0,0,0.25)] sm:p-7 lg:pb-12 ${
+            className={`group flex w-full flex-col items-start gap-1.5 rounded-[20px] border border-white/20 bg-transparent p-6 transition-all duration-700 ease-out hover:-translate-y-1 hover:border-white/35 hover:shadow-[0_16px_40px_rgba(0,0,0,0.25)] sm:p-7 lg:pb-12 ${
               isVisible
                 ? "translate-y-0 opacity-100"
                 : "translate-y-10 opacity-0"
@@ -115,7 +127,7 @@ export default function RideCheck() {
             </div>
 
             <div className="w-full pb-2">
-              <p className="text-sm font-normal leading-5 text-[#9CA3AF]">
+              <p className="font-['Inter'] text-sm font-normal leading-5 text-white/70">
                 No sign-in needed — we&apos;ll take you straight to the
                 relevant guidance.
               </p>
@@ -123,7 +135,7 @@ export default function RideCheck() {
 
             <button
               type="button"
-              className="w-full rounded-full border border-[#374151] px-6 py-3.5 text-center text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5A623] hover:bg-white/5 hover:text-[#F5A623] active:translate-y-0 sm:text-base"
+              className="w-full rounded-full border border-white/25 px-6 py-3.5 text-center text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5A623] hover:bg-white/5 hover:text-[#F5A623] active:translate-y-0 sm:text-base"
             >
               Continue without signing in
             </button>

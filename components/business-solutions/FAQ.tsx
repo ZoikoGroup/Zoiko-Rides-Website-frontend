@@ -100,7 +100,7 @@ export default function FAQ() {
             QUESTIONS
           </p>
 
-          <h2 className="text-3xl font-bold leading-tight text-blue-950 sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-tight text-black sm:text-4xl">
             Solutions, answered
           </h2>
         </div>

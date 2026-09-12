@@ -61,7 +61,7 @@ export default function GovernCosts() {
             S4 &amp; S5 · GOVERN &amp; ORGANIZE COSTS
           </p>
 
-          <h2 className="max-w-[560px] text-3xl font-bold leading-10 text-blue-900 sm:text-4xl">
+          <h2 className="max-w-[560px] text-3xl font-bold leading-10 text-black sm:text-4xl">
             Set travel rules, and organize costs
           </h2>
         </div>

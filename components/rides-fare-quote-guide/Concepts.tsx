@@ -80,7 +80,6 @@ export default function Concepts() {
 
         {/* CONCEPTS */}
         <div className="mt-8 flex flex-col items-center gap-4 lg:flex-row lg:justify-center lg:gap-4">
-
           {concepts.map((concept, index) => (
             <div
               key={concept.number}
@@ -126,8 +125,8 @@ export default function Concepts() {
               )}
             </div>
           ))}
-
         </div>
+
       </div>
     </section>
   );

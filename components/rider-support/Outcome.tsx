@@ -138,10 +138,32 @@ export default function Outcome() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#0B1730] py-12 sm:py-16 lg:py-20"
+      className="relative w-full overflow-hidden bg-transparent py-12 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto flex w-full max-w-[1760px] flex-col items-start gap-8 px-5 sm:px-8 lg:gap-10 lg:px-16 xl:px-36">
+      {/* =====================================================
+          BACKGROUND IMAGE
+      ===================================================== */}
+      <img
+        src="/images/rider-support/bg2.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+      />
 
+      {/* =====================================================
+          DARK OVERLAY
+          Keeps the background image visible while improving
+          text readability.
+      ===================================================== */}
+      <div
+        className="absolute inset-0 z-[1] bg-[#020817]/45"
+        aria-hidden="true"
+      />
+
+      {/* =====================================================
+          CONTENT
+      ===================================================== */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1760px] flex-col items-start gap-8 px-5 sm:px-8 lg:gap-10 lg:px-16 xl:px-36">
         {/* Heading */}
         <div
           className={`flex w-full flex-col items-start gap-3 transition-all duration-700 ease-out ${
@@ -164,7 +186,7 @@ export default function Outcome() {
           {states.map((state, index) => (
             <div
               key={state.title}
-              className={`group flex w-full flex-col items-start gap-1.5 rounded-2xl border border-[#29416E] bg-[#14284A]/90 p-5 backdrop-blur-[2px] transition-all duration-700 ease-out hover:-translate-y-2 hover:border-[#3E5F96] hover:bg-[#182F55] hover:shadow-[0_18px_45px_-25px_rgba(36,87,255,0.45)] ${
+              className={`group flex w-full flex-col items-start gap-1.5 rounded-2xl border border-[#29416E] bg-transparent p-5 transition-all duration-700 ease-out hover:-translate-y-2 hover:border-[#3E5F96] hover:bg-white/[0.03] hover:shadow-[0_18px_45px_-25px_rgba(36,87,255,0.45)] ${
                 visible
                   ? "translate-y-0 opacity-100"
                   : "translate-y-10 opacity-0"

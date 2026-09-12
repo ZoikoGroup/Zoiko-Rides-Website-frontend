@@ -33,7 +33,7 @@ export default function ContinueOnPhone() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-16 sm:py-20"
+      className="w-full bg-transparent py-16 sm:py-20"
     >
       <div className="mx-auto flex w-full max-w-[1760px] items-center justify-center px-6 sm:px-10 lg:px-20 xl:px-36">
 
@@ -53,9 +53,6 @@ export default function ContinueOnPhone() {
             sizes="(max-width: 768px) 100vw, 1094px"
             className="object-cover"
           />
-
-          {/* Dark Overlay */}
-          <div className="absolute inset-0 bg-[#182033]/55" />
 
           {/* Content */}
           <div className="relative z-10 flex w-full max-w-[640px] flex-col items-center gap-3.5 px-6 text-center sm:px-10">

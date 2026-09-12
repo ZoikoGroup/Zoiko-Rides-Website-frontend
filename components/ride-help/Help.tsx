@@ -31,17 +31,25 @@ export default function Help() {
   return (
     <section
       ref={sectionRef}
-      className={`overflow-hidden bg-[#101827] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`relative overflow-hidden bg-transparent px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-10 opacity-0"
       }`}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-3.5">
+      {/* BACKGROUND IMAGE */}
+      <img
+        src="/images/ride-help/hero.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 z-0 h-full w-full object-cover opacity-100"
+      />
 
+      {/* CONTENT */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col items-center gap-3.5">
         {/* LABEL */}
         <div className="flex w-full justify-center">
-          <p className="text-center text-xs font-semibold leading-5 tracking-tight text-orange-400">
+          <p className="text-center text-xs font-semibold leading-5 tracking-tight text-[#6D9FEA]">
             HELP
           </p>
         </div>
@@ -59,10 +67,8 @@ export default function Help() {
 
         {/* SEARCH AREA */}
         <div className="mt-2 flex w-full max-w-[640px] flex-col gap-4">
-
           {/* SEARCH BAR */}
           <div className="flex w-full flex-col gap-3 rounded-full bg-white p-2 pl-5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)] transition-all duration-300 focus-within:shadow-[0_30px_70px_-20px_rgba(0,0,0,0.6)] sm:flex-row sm:items-center sm:gap-2">
-
             <div className="flex min-w-0 flex-1 items-center gap-3">
               <svg
                 width="16"
@@ -99,7 +105,6 @@ export default function Help() {
             >
               Search
             </button>
-
           </div>
 
           {/* TRIP HELP */}
@@ -111,9 +116,7 @@ export default function Help() {
               Get help with a trip →
             </button>
           </div>
-
         </div>
-
       </div>
     </section>
   );

@@ -59,7 +59,7 @@ export default function GuestTravel() {
           </p>
 
           {/* Heading */}
-          <h2 className="max-w-[760px] text-3xl font-bold leading-10 tracking-wide text-blue-900 sm:text-4xl">
+          <h2 className="max-w-[760px] text-3xl font-bold leading-10 tracking-wide text-black sm:text-4xl">
             Arrange travel for guests and visitors
           </h2>
 

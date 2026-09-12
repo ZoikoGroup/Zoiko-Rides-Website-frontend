@@ -31,20 +31,19 @@ export default function GetARide() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden font-['Space_Grotesk']"
+      className="relative w-full overflow-hidden bg-transparent font-['Space_Grotesk']"
     >
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img
-          src="/images/get-a-ride/get-a-ride.png"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </div>
+      {/* Background Image */}
+      <img
+        src="/images/get-a-ride/get-a-ride.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 z-0 h-full w-full object-cover opacity-100"
+      />
 
       {/* Main Content */}
-      <div className="relative mx-auto w-full max-w-[1280px] px-5 py-14 sm:px-8 md:px-10 lg:px-12 xl:px-0">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-14 sm:px-8 sm:py-16 md:px-10 lg:px-12 lg:py-20 xl:px-0">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
 
           {/* LEFT CONTENT */}
           <div
@@ -55,20 +54,20 @@ export default function GetARide() {
             }`}
           >
             {/* Label */}
-            <p className="text-xs font-semibold leading-5 tracking-tight text-yellow-500">
+            <p className="text-xs font-semibold leading-5 tracking-tight text-yellow-400">
               RIDE / PLAN A TRIP
             </p>
 
             {/* Heading */}
-            <h2 className="mt-3.5 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[48px] lg:leading-[52px]">
+            <h2 className="mt-3.5 font-['Space_Grotesk'] text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[48px] lg:leading-[52px]">
               Get a ride
             </h2>
 
-            {/* Yellow line */}
-            <div className="my-5 h-1 w-24 bg-yellow-500" />
+            {/* Yellow Line */}
+            <div className="my-5 h-1 w-24 bg-yellow-400" />
 
             {/* Description */}
-            <p className="max-w-[520px] text-base leading-7 text-slate-300 sm:text-lg sm:leading-7">
+            <p className="max-w-[520px] font-['Inter'] text-base leading-7 text-white/85 sm:text-lg sm:leading-7">
               Enter your pickup and destination — we&apos;ll check
               <br className="hidden sm:block" />
               live availability, ride options and current pricing for
@@ -78,7 +77,7 @@ export default function GetARide() {
 
             {/* Features */}
             <div
-              className={`mt-6 flex flex-wrap gap-x-8 gap-y-5 transition-all delay-150 duration-700 ${
+              className={`mt-7 flex flex-wrap gap-x-8 gap-y-5 transition-all delay-150 duration-700 ${
                 visible
                   ? "translate-y-0 opacity-100"
                   : "translate-y-5 opacity-0"
@@ -131,9 +130,6 @@ export default function GetARide() {
           </div>
         </div>
       </div>
-
-      {/* Bottom Gradient */}
-      <div className="h-14 bg-gradient-to-r from-indigo-950 via-purple-900 to-orange-500 sm:h-16" />
     </section>
   );
 }
@@ -155,7 +151,7 @@ function RideFeature({
         {title}
       </h3>
 
-      <p className="mt-0.5 text-xs leading-5 text-gray-400">
+      <p className="mt-0.5 font-['Inter'] text-xs leading-5 text-white/65">
         {description}
       </p>
     </div>
@@ -213,7 +209,7 @@ function RideBookingCard() {
           type="button"
           disabled={!canCheck}
           onClick={handleCheckAvailability}
-          className={`group/button flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold transition-all duration-300 ${
+          className={`group/button flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 font-['Inter'] text-base font-semibold transition-all duration-300 ${
             canCheck
               ? "bg-blue-600 text-white hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg"
               : "cursor-not-allowed bg-blue-600/40 text-white/80"
@@ -227,9 +223,7 @@ function RideBookingCard() {
             viewBox="0 0 16 16"
             fill="none"
             className={`transition-transform duration-300 ${
-              canCheck
-                ? "group-hover/button:translate-x-1"
-                : ""
+              canCheck ? "group-hover/button:translate-x-1" : ""
             }`}
           >
             <path
@@ -244,27 +238,24 @@ function RideBookingCard() {
 
         {/* Secondary Buttons */}
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-
           <button
             type="button"
-            className="rounded-full border border-zinc-900 px-6 py-3.5 text-base font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white"
+            className="rounded-full border border-zinc-900 px-6 py-3.5 font-['Inter'] text-base font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white"
           >
             Schedule a ride
           </button>
 
           <button
             type="button"
-            className="rounded-full border border-zinc-900 px-6 py-3.5 text-base font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white"
+            className="rounded-full border border-zinc-900 px-6 py-3.5 font-['Inter'] text-base font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white"
           >
             See ride options
           </button>
-
         </div>
       </div>
 
       {/* Information */}
       <div className="mt-4 flex items-start gap-2 border-t border-stone-200 pt-4">
-
         <svg
           width="13"
           height="14"
@@ -295,12 +286,11 @@ function RideBookingCard() {
           />
         </svg>
 
-        <p className="text-xs leading-5 text-zinc-500">
+        <p className="font-['Inter'] text-xs leading-5 text-zinc-500">
           No vehicle, price or pickup time is confirmed until you
           request a ride — this just checks what&apos;s currently
           available.
         </p>
-
       </div>
     </div>
   );
@@ -327,19 +317,15 @@ function RideInput({
 }) {
   return (
     <div className="mb-3.5">
-
-      {/* Input Container */}
       <div className="group/input rounded-[10px] border border-stone-200 px-4 py-3 transition-all duration-300 hover:border-blue-400 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/10">
 
         {/* Label */}
         <div className="flex h-4 items-center gap-2">
-
           <LocationIcon type={type} />
 
-          <span className="text-xs font-bold leading-4 tracking-tight text-zinc-500">
+          <span className="font-['Inter'] text-xs font-bold leading-4 tracking-tight text-zinc-500">
             {label}
           </span>
-
         </div>
 
         {/* Input */}
@@ -350,7 +336,7 @@ function RideInput({
             onChange={(e) => onChange(e.target.value)}
             placeholder={placeholder}
             autoComplete="off"
-            className="w-full bg-transparent text-base leading-6 text-zinc-900 outline-none placeholder:text-gray-400"
+            className="w-full bg-transparent font-['Inter'] text-base leading-6 text-zinc-900 outline-none placeholder:text-gray-400"
           />
         </div>
 
@@ -358,7 +344,7 @@ function RideInput({
         {helper && (
           <button
             type="button"
-            className="mt-1 text-xs font-semibold leading-4 text-blue-600 transition-colors duration-300 hover:text-blue-800"
+            className="mt-1 font-['Inter'] text-xs font-semibold leading-4 text-blue-600 transition-colors duration-300 hover:text-blue-800"
           >
             {helper}
           </button>
@@ -377,32 +363,6 @@ function LocationIcon({
 }: {
   type: "pickup" | "destination";
 }) {
-  if (type === "pickup") {
-    return (
-      <svg
-        width="13"
-        height="14"
-        viewBox="0 0 13 14"
-        fill="none"
-        className="shrink-0 text-blue-600"
-      >
-        <path
-          d="M6.5 12.2S10.2 8.8 10.2 5.7a3.7 3.7 0 1 0-7.4 0c0 3.1 3.7 6.5 3.7 6.5Z"
-          stroke="currentColor"
-          strokeWidth="1.3"
-        />
-
-        <circle
-          cx="6.5"
-          cy="5.7"
-          r="1.3"
-          stroke="currentColor"
-          strokeWidth="1.3"
-        />
-      </svg>
-    );
-  }
-
   return (
     <svg
       width="13"

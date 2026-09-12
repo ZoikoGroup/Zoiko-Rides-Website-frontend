@@ -66,6 +66,7 @@ export default function Receipt() {
       }`}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6">
+
         {/* HEADER */}
         <div className="flex flex-col items-start gap-3.5">
           <div>
@@ -73,12 +74,12 @@ export default function Receipt() {
               CURRENCY &amp; RECEIPT
             </p>
 
-            <h2 className="mt-2 max-w-[850px] text-3xl font-bold leading-10 tracking-tight text-gray-900 sm:text-4xl">
+            <h2 className="mt-2 max-w-[850px] text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-4xl">
               Your quote and receipt are authoritative.
             </h2>
           </div>
 
-          <p className="max-w-[600px] text-sm font-normal leading-6 text-slate-600 sm:text-base">
+          <p className="max-w-[600px] text-base leading-6 text-slate-600">
             This page never recalculates or restates your actual numbers.
           </p>
         </div>
@@ -118,14 +119,17 @@ function ReceiptCard({
         transitionDelay: `${index * 80}ms`,
       }}
     >
+      {/* TITLE */}
       <h3 className="text-base font-bold leading-6 text-gray-900 transition-colors duration-300 group-hover:text-blue-600">
         {title}
       </h3>
 
-      <p className="pb-2 text-sm font-normal leading-5 text-slate-600">
+      {/* DESCRIPTION */}
+      <p className="pb-2 text-sm leading-5 text-slate-600">
         {description}
       </p>
 
+      {/* BUTTON */}
       <button
         type="button"
         className="rounded-full border border-gray-900 px-5 py-2.5 text-sm font-bold leading-6 text-gray-900 transition-all duration-300 hover:bg-gray-900 hover:text-white hover:shadow-md"
