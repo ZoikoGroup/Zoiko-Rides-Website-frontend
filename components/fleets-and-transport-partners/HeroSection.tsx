@@ -26,7 +26,7 @@ export function HeroSection() {
           priority
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/95 via-zinc-950/85 to-zinc-900/70 lg:via-zinc-950/80" />
+        <div className="absolute inset-0  " />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -38,11 +38,11 @@ export function HeroSection() {
                 Fleet &amp; Transport Partners
               </span>
 
-              <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[48px] lg:leading-[54px]">
+              <h1 className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[48px] ">
                 Bring your fleet into a governed mobility network.
               </h1>
 
-              <p className="mt-4 text-base font-normal leading-relaxed text-white/90 sm:text-lg sm:leading-8">
+              <p className="mt-4 text-base font-normal leading-relaxed text-white/75 sm:text-lg sm:leading-8">
                 Where partnership is available, qualified fleet operators and transport partners can
                 work with Zoiko through approved integration or managed operating models, subject
                 to market-specific regulatory, technical, quality, and commercial requirements.
@@ -116,7 +116,7 @@ export function HeroSection() {
                 </div>
 
                 <div className="pt-1">
-                  <span className="inline-flex items-center rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+                  <span className="inline-flex items-center rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-[#1AB385]">
                     Partnership Available
                   </span>
                 </div>

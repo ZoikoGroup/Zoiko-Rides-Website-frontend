@@ -51,7 +51,7 @@ export function QualityAndServiceAssuranceSection() {
           {/* Right Column: Content */}
           <ScrollReveal delay={0.15} className="lg:col-span-7">
             <div>
-              <h2 className="text-3xl font-bold text-white sm:text-4xl">
+              <h2 className="text-3xl font-heading font-bold text-white sm:text-4xl">
                 Quality &amp; Service Assurance
               </h2>
 

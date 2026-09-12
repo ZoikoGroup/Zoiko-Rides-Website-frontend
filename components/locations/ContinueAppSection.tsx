@@ -6,42 +6,43 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export function ContinueAppSection() {
   return (
-    <section className="py-20 bg-[#F7F8F9]">
+    <section className="bg-[#F8F9FA] py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          {/* Section Heading - Left aligned */}
-          <div className="mb-8">
-            <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-sans leading-10">
+          {/* Section Heading - Centered */}
+          <div className="mb-10 text-center sm:mb-12">
+            <h2 className="text-3xl font-bold font-heading tracking-tight text-[#0B1528] sm:text-4xl leading-10">
               Continue right where you left off
             </h2>
           </div>
 
           {/* App Download Area */}
-          <div className="flex flex-col lg:flex-row justify-center items-center gap-12 lg:gap-14 pt-4">
+          <div className="flex flex-col items-center justify-center gap-8 lg:flex-row lg:gap-14">
             {/* Left: Phone Image & Orange Store Buttons */}
-            <div className="flex-1 flex flex-col justify-center items-center gap-6">
-              <div className="relative w-full max-w-[486px] h-80 sm:h-96 rounded-[20px] overflow-hidden">
+            <div className="flex w-full max-w-[450px] flex-col items-center gap-6">
+              <div className="relative aspect-square w-full overflow-hidden rounded-[20px] shadow-sm">
                 <Image
-                  src="/images/locations/Background (30).png"
-                  alt="Download Zoiko Rides App"
+                  src="/images/locations/app.png"
+                  alt="DriverX app in car"
                   fill
-                  className="object-contain object-center rounded-[20px]"
-                  sizes="(max-width: 768px) 100vw, 486px"
+                  className="object-cover rounded-[20px]"
+                  sizes="(max-width: 768px) 100vw, 450px"
+                  priority
                 />
               </div>
 
               {/* Orange Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="flex w-full flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/download-app"
-                  className="px-6 py-3 bg-[#FF6B00] hover:bg-[#E66000] active:bg-[#CC5500] text-white rounded-lg text-sm font-bold font-sans text-center transition-colors shadow-xs"
+                  className="rounded-lg bg-[#FF6B00] px-6 py-3 text-center text-sm font-bold font-sans text-white shadow-xs transition-all hover:bg-[#E66000] active:bg-[#CC5500]"
                 >
                   Download for iOS
                 </Link>
 
                 <Link
                   href="/download-app"
-                  className="px-6 py-3 bg-[#FF6B00] hover:bg-[#E66000] active:bg-[#CC5500] text-white rounded-lg text-sm font-bold font-sans text-center transition-colors shadow-xs"
+                  className="rounded-lg bg-[#FF6B00] px-6 py-3 text-center text-sm font-bold font-sans text-white shadow-xs transition-all hover:bg-[#E66000] active:bg-[#CC5500]"
                 >
                   Download for Android
                 </Link>
@@ -49,18 +50,16 @@ export function ContinueAppSection() {
             </div>
 
             {/* Right: QR Code Card */}
-            <div className="white flex flex-col justify-start items-start gap-4 ">
-              <div className="relative size-36 rounded-xl overflow-hidden bg-slate-50 p-1">
+            <div className="w-60 shrink-0">
+              <div className="relative overflow-hidden rounded-[20px]">
                 <Image
                   src="/images/locations/Background+Border (1).png"
                   alt="Scan to download app"
-                  fill
-                  className="object-contain"
-                  sizes="154px"
+                  width={240}
+                  height={260}
+                  className="h-auto w-full object-contain"
                 />
               </div>
-
-              
             </div>
           </div>
         </ScrollReveal>
@@ -68,3 +67,4 @@ export function ContinueAppSection() {
     </section>
   );
 }
+

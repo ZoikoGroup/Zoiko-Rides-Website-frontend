@@ -28,7 +28,7 @@ export function AfterTripSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Checklist */}
           <ScrollReveal className="lg:col-span-6">
-            <h2 className="text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
+            <h2 className="text-3xl font-bold font-heading tracking-tight text-brand-navy sm:text-4xl">
               What happens after every trip
             </h2>
 
@@ -42,15 +42,15 @@ export function AfterTripSection() {
                     <Check className="h-4 w-4 stroke-[3]" />
                   </div>
                   <div>
-                    <h3 className="text-base font-semibold text-brand-navy">{item.title}</h3>
-                    <p className="mt-0.5 text-xs text-brand-navy/60">{item.description}</p>
+                    <h3 className="text-base font-semibold font-heading text-brand-navy">{item.title}</h3>
+                    <p className="mt-0.5 text-xs font-normal font-sans text-brand-navy/60">{item.description}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="mt-6 rounded-xl border border-blue-200 bg-[#F0F9FF] p-4">
-              <p className="text-xs font-normal leading-relaxed text-brand-blue">
+              <p className="text-xs font-normal font-sans leading-relaxed text-brand-blue">
                 Trip history is preserved. Approved corrections create adjustment records rather
                 than replacing previous history.
               </p>
@@ -61,7 +61,7 @@ export function AfterTripSection() {
           <ScrollReveal delay={0.1} className="lg:col-span-6">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] shadow-lg">
               <Image
-                src="/images/earnings-and-payments/image (2).png"
+                src="/images/earnings-and-payments/Background (10).png"
                 alt="What happens after every trip"
                 fill
                 className="object-cover"

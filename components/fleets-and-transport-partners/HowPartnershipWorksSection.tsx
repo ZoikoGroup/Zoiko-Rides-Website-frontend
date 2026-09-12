@@ -100,7 +100,7 @@ export function HowPartnershipWorksSection() {
       <div className="mx-auto flex w-full max-w-[1240px] flex-col items-center justify-center gap-10">
         {/* Title */}
         <ScrollReveal className="w-full text-center">
-          <h2 className="text-3xl font-bold leading-10 text-zinc-900 sm:text-4xl font-sans">
+          <h2 className="text-3xl font-bold font-heading leading-10 text-zinc-900 sm:text-4xl font-sans">
             How partnership works
           </h2>
         </ScrollReveal>
@@ -128,10 +128,9 @@ export function HowPartnershipWorksSection() {
                 className="flex flex-col items-center text-center px-1"
               >
                 {/* Stepper Circle with outer blue ring + white ring */}
-                <div
-                  className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-[#245DFF] ring-4 ring-white shadow-[0px_0px_0px_2px_#245DFF]"
-                  style={{ backgroundColor: "#245DFF" }}
-                >
+                           <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-white bg-[#245DFF] shadow-[0_0_0_2px_#245DFF] text-white font-bold">
+
+                
                   <span className="text-lg font-bold leading-7 text-white font-sans">
                     {s.step}
                   </span>

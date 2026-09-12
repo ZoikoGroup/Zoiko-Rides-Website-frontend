@@ -9,9 +9,9 @@ export function EnquiryFinalCtaSection() {
   return (
     <section className="relative overflow-hidden bg-[#0A1128] text-white py-20 sm:py-28">
       {/* Background Graphic */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
+      <div className="absolute inset-0 z-0 pointer-events-none ">
         <Image
-          src="/images/fleet-enquries/cta-bg (2).webp"
+          src="/images/fleet-enquries/Complementary - Section 18_ Final CTA.png"
           alt="Partnership growth background"
           fill
           className="object-cover object-center"

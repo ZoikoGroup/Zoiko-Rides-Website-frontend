@@ -35,19 +35,19 @@ export function HowEarningsCalculatedSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Image */}
           <ScrollReveal className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] shadow-lg">
+            <div className="relative aspect-[4/3] w-full overflow-hidden ">
               <Image
-                src="/images/earnings-and-payments/image (1).png"
+                src="/images/earnings-and-payments/Background (9).png"
                 alt="How earnings are calculated"
                 fill
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           </ScrollReveal>
 
           {/* Right Column: Earnings Components List */}
           <ScrollReveal delay={0.1} className="lg:col-span-6">
-            <h2 className="text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
+            <h2 className="text-3xl font-bold font-heading tracking-tight text-brand-navy sm:text-4xl">
               How earnings are calculated
             </h2>
 
@@ -58,16 +58,12 @@ export function HowEarningsCalculatedSection() {
                   className="rounded-2xl border border-gray-200/80 bg-[#F7F8FC] p-4.5 transition-colors hover:border-brand-blue/30 hover:bg-white"
                 >
                   <h3 className="text-base font-semibold text-brand-navy">{item.title}</h3>
-                  <p className="mt-0.5 text-xs leading-5 text-brand-navy/60">{item.description}</p>
+                  <p className="mt-0.5 text-xs font-normal font-sans leading-5 text-brand-navy/60">{item.description}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 border-t border-gray-100 pt-4">
-              <p className="text-xs italic text-brand-navy/60">
-                Displayed components depend on your market and product type.
-              </p>
-            </div>
+           
           </ScrollReveal>
         </div>
       </div>

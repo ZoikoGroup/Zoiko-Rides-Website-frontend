@@ -71,7 +71,7 @@ export function TransportFaqSection() {
                         {item.question}
                       </span>
                       <div
-                        className={`h-8 w-8 shrink-0 rounded-full bg-slate-50 flex items-center justify-center text-[#0F172A] transition-transform duration-200 ${
+                        className={`h-8 w-8 shrink-0 rounded-full flex items-center justify-center  transition-transform duration-200 ${
                           isOpen ? "rotate-180 bg-blue-50 text-[#245DFF]" : ""
                         }`}
                       >

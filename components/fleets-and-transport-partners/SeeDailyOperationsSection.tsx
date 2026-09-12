@@ -41,7 +41,7 @@ export function SeeDailyOperationsSection() {
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center">
-          <h2 className="text-3xl font-bold text-zinc-900 sm:text-4xl">
+          <h2 className="text-3xl font-heading font-bold text-zinc-900 sm:text-4xl">
             See how partners manage daily operations
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-base text-zinc-600 sm:text-lg">

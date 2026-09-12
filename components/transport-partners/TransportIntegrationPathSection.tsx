@@ -4,16 +4,19 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const INTEGRATION_PATHS = [
   {
+    image:"/images/fleet-transport/Rectangle 4.png",
     title: "API Federated",
     description:
       "Direct system integration. Real-time data, webhooks, and canonical contracts.",
   },
   {
+    image:"/images/fleet-transport/Rectangle 4 (1).png",
     title: "Connector Federated",
     description:
       "Use approved dispatch adapters. Normalize your platform into Zoiko's mobility contract.",
   },
   {
+    image:"/images/fleet-transport/Rectangle 4 (2).png",
     title: "Zoiko Managed",
     description:
       "End-to-end operations. Driver app, dispatch, and quality built-in.",
@@ -44,10 +47,11 @@ export function TransportIntegrationPathSection() {
                 className="h-full"
               >
                 <div className="h-full bg-white rounded-[20px] p-8 outline outline-2 outline-offset-[-2px] outline-[#E2E8F0] hover:outline-[#CBD5E1] transition-all duration-200 shadow-sm flex flex-col items-center text-center justify-start gap-4">
+                  <img src={item.image}></img>
                   <h3 className="text-xl font-bold font-heading text-[#0F172A] leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm font-normal text-[#64748B] font-sans leading-relaxed">
+                  <p className="text-xs sm:text-sm font-normal text-[#64748B] font-sans leading-[27px]">
                     {item.description}
                   </p>
                 </div>

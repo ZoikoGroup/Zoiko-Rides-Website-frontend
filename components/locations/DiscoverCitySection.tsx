@@ -6,28 +6,28 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 const DISCOVER_CARDS = [
   {
     title: "Nightlife Districts",
-    descriptionLine1: "Safe, reliable rides to bars, clubs, and evening",
+    descriptionLine1: "Safe, reliable rides to bars, clubs, and evening ",
     descriptionLine2: "venues",
     image: "/images/locations/Background (21).png",
     isGradient: false,
   },
   {
     title: "Business Hubs",
-    descriptionLine1: "Professional commute to offices and business",
+    descriptionLine1: "Professional commute to offices and business ",
     descriptionLine2: "centers",
     image: "/images/locations/Background (22).png",
     isGradient: false,
   },
   {
     title: "Tourist Destinations",
-    descriptionLine1: "Visit landmarks, museums, and attractions with",
+    descriptionLine1: "Visit landmarks, museums, and attractions with ",
     descriptionLine2: "ease",
     image: "/images/locations/Background (23).png",
     isGradient: false,
   },
   {
     title: "Universities",
-    descriptionLine1: "Student discounts and reliable campus rides",
+    descriptionLine1: "Student discounts and reliable campus rides ",
     descriptionLine2: "",
     image: "/images/locations/Background (24).png",
     isGradient: false,
@@ -42,7 +42,7 @@ export function DiscoverCitySection() {
         <ScrollReveal>
           {/* Section Heading - Left aligned */}
           <div className="mb-8">
-            <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-sans leading-10">
+            <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-heading leading-10">
               Discover Zoiko in your city
             </h2>
           </div>
@@ -73,8 +73,7 @@ export function DiscoverCitySection() {
                   </h3>
                   <p className="text-[#64748B] text-xs font-normal font-sans leading-4">
                     {card.descriptionLine1}
-                    {card.descriptionLine2 && <br />}
-                    {card.descriptionLine2}
+                    {card.descriptionLine2 }
                   </p>
                 </div>
               </div>

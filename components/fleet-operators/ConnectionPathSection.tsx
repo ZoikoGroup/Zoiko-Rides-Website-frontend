@@ -8,19 +8,19 @@ const CONNECTION_MODELS = [
     title: "API Federated",
     description:
       "Direct system integration using approved APIs and webhooks for data exchange and assignment flow.",
-    disclaimer: "Availability varies by market and operator qualification.",
+    disclaimer: "⚠ Availability varies by market and operator qualification.",
   },
   {
     title: "Connector Federated",
     description:
       "Zoiko connector normalizes your approved dispatch platform into the canonical mobility contract.",
-    disclaimer: "Availability varies by market and operator qualification.",
+    disclaimer: "⚠ Availability varies by market and operator qualification.",
   },
   {
     title: "Zoiko Managed",
     description:
       "Managed Fleet Console and driver app support operations, capacity, jobs, compliance and quality workflows.",
-    disclaimer: "Availability varies by market and operator qualification.",
+    disclaimer: "⚠ Availability varies by market and operator qualification.",
   },
 ];
 
@@ -58,8 +58,7 @@ export function ConnectionPathSection() {
                     </p>
                   </div>
 
-                  <div className="flex items-start gap-2 text-xs sm:text-sm font-normal text-[#F4581E] font-sans pt-2 border-t border-[#F1F5F9]">
-                    <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 text-xs sm:text-sm font-normal text-[#FF9F1C] font-sans pt-2 border-t border-[#F1F5F9]">
                     <span>{model.disclaimer}</span>
                   </div>
                 </div>

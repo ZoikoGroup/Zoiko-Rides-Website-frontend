@@ -103,7 +103,7 @@ export function ExploreCitiesSection() {
                     5 services available
                   </div>
 
-                  <div className="mt-2 flex items-center justify-between w-full pt-1">
+                  <div className="mt-2 flex items-center justify-start gap-2 w-full pt-1">
                     <div className="px-3 py-1.5 bg-[#F7F8F9] rounded-lg outline outline-1 outline-offset-[-1px] outline-[#BFDBFE]">
                       <span className="text-xs font-semibold text-[#245DFF] font-sans leading-4">
                         {city.badge}

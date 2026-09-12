@@ -12,7 +12,7 @@ export function BusinessTravelCitySection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
             {/* Left Column: Text & Button */}
             <div className="lg:col-span-6 flex flex-col justify-start items-start gap-4">
-              <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-sans leading-[49.41px]">
+              <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-heading leading-[49.41px]">
                 Business travel available<br/> across supported cities
               </h2>
 

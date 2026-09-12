@@ -108,17 +108,16 @@ export function LocationsHeroSection() {
                 <form onSubmit={handleCheckAvailability} className="space-y-4">
                   {/* Search City Input */}
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-2">
                       Search City or Area
                     </label>
                     <div className="relative flex items-center">
-                      <Search className="absolute left-4 w-5 h-5 text-slate-400 pointer-events-none" />
                       <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Enter city name..."
-                        className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#245DFF] focus:border-transparent transition-all"
+                        placeholder="Enter city name"
+                        className="w-full pl-8 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-black text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#245DFF] focus:border-transparent transition-all"
                       />
                     </div>
                   </div>
@@ -126,7 +125,7 @@ export function LocationsHeroSection() {
                   {/* Country and City Selects */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5">
                         Country
                       </label>
                       <div className="relative">
@@ -134,16 +133,15 @@ export function LocationsHeroSection() {
                           value={selectedCountry}
                           onChange={(e) => setSelectedCountry(e.target.value)}
                           aria-label="Select Country"
-                          className="w-full appearance-none px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#245DFF] pr-9 transition-all cursor-pointer"
+                          className="w-full appearance-none px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-500 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#245DFF] pr-9 transition-all cursor-pointer"
                         >
                           <option value="India">India</option>
                         </select>
-                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-black mb-1.5">
                         City
                       </label>
                       <div className="relative">
@@ -154,7 +152,7 @@ export function LocationsHeroSection() {
                             setSearchQuery(e.target.value);
                           }}
                           aria-label="Select City"
-                          className="w-full appearance-none px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#245DFF] pr-9 transition-all cursor-pointer"
+                          className="w-full appearance-none px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-500 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#245DFF] pr-9 transition-all cursor-pointer"
                         >
                           <option value="">Select city</option>
                           {AVAILABLE_CITIES.map((c) => (
@@ -163,7 +161,6 @@ export function LocationsHeroSection() {
                             </option>
                           ))}
                         </select>
-                        <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                       </div>
                     </div>
                   </div>
@@ -188,7 +185,6 @@ export function LocationsHeroSection() {
                 {/* Popular Cities Pills */}
                 <div className="mt-6 pt-5 border-t border-slate-100">
                   <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-3">
-                    <MapPin className="w-3.5 h-3.5 text-[#245DFF]" />
                     <span>Popular Cities:</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -200,7 +196,7 @@ export function LocationsHeroSection() {
                         className={`text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full transition-all duration-150 cursor-pointer ${
                           selectedCity === city || searchQuery === city
                             ? "bg-[#245DFF] text-white shadow-sm"
-                            : "bg-sky-50 text-[#245DFF] hover:bg-sky-100"
+                            : "bg-sky-50 text-[#245DFF] hover:bg-sky-100 border border-sky-100"
                         }`}
                       >
                         {city}

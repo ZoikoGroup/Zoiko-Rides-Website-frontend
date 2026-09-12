@@ -75,7 +75,7 @@ export function SafetyFaqSection() {
                     className="flex w-full items-center justify-between p-5 text-left text-base font-semibold text-zinc-900 hover:text-brand-blue font-sans"
                   >
                     <span>{faq.question}</span>
-                    <span className="ml-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+                    <span className="ml-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full  text-indigo-600">
                       {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                     </span>
                   </button>

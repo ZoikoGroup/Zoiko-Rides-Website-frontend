@@ -59,7 +59,7 @@ export function LocationsFaqSection() {
         <ScrollReveal>
           {/* Section Heading - Centered */}
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-sans leading-10">
+            <h2 className="text-4xl font-bold tracking-tight text-[#0B1528] font-heading leading-10">
               Frequently asked questions
             </h2>
           </div>

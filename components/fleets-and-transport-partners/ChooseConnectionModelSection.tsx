@@ -39,7 +39,7 @@ export function ChooseConnectionModelSection() {
     <section className="bg-zinc-50/50 py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center">
-          <h2 className="text-3xl font-bold text-zinc-900 sm:text-4xl">
+          <h2 className="text-3xl  font-heading font-bold text-zinc-900 sm:text-4xl">
             Choose the connection model that fits your operations
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-base text-zinc-600 sm:text-lg">
@@ -71,7 +71,7 @@ export function ChooseConnectionModelSection() {
                   </p>
                 </div>
                 <div className="mt-6">
-                  <span className="inline-flex rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-amber-700">
+                  <span className="inline-flex rounded-xl border border-[#E1AD01] bg-[#FEEAA1] px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-[#FF9F1C]">
                     {item.badge}
                   </span>
                 </div>
