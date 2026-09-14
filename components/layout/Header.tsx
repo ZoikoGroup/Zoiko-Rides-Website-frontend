@@ -19,7 +19,9 @@ export function Header() {
 
   // Close dropdowns and mobile menus whenever the user navigates to a new page
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpenMenu(null);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileOpen(false);
   }, [pathname]);
 
