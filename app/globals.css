@@ -73,3 +73,55 @@ body {
   color: var(--foreground);
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
 }
+
+.font-inter {
+  font-family: var(--font-body), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.safety-reveal.is-visible,
+.market-reveal.revealed,
+.reveal.revealed,
+.get-ready-reveal.is-visible,
+.driver-type-reveal.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+@keyframes checkIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-check-in {
+  animation: checkIn 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safety-reveal,
+  .safety-reveal.is-visible,
+  .market-reveal,
+  .market-reveal.revealed,
+  .reveal,
+  .reveal.revealed,
+  .get-ready-reveal,
+  .get-ready-reveal.is-visible,
+  .driver-type-reveal,
+  .driver-type-reveal.is-visible,
+  .requirement-card,
+  .requirements-heading,
+  .requirements-description,
+  .requirement-card img,
+  .animate-check-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+

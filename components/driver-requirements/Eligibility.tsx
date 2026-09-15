@@ -172,7 +172,7 @@ export default function Eligibility() {
                     shrink-0
                     items-center
                     justify-center
-                    rounded-3xl
+                    rounded-full
                     bg-[#245DFF]
                     outline
                     outline-4

@@ -5,22 +5,22 @@ import { useEffect, useRef } from "react";
 
 const safetyItems = [
   {
-    title: "Identity Security",
+    title: "1.Identity Security",
     description:
       "We use advanced technology to verify and protect your identity throughout the process",
   },
   {
-    title: "Community Safety",
+    title: "2.Community Safety",
     description:
       "Background checks and behavioral standards ensure everyone using Zoiko is safe",
   },
   {
-    title: "Account Protection",
+    title: "3.Account Protection",
     description:
       "Your account is protected with encryption and security protocols throughout",
   },
   {
-    title: "Human Review Process",
+    title: "4.Human Review Process",
     description:
       "Our safety team reviews all applications for final approval and verification",
   },
@@ -75,7 +75,7 @@ export default function SafetyTrust() {
           }}
         >
           <Image
-            src="/images/driver-requirements/safety-trust.png"
+            src="/images/driver-requirements/Background.png"
             alt="Safety and account trust"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
@@ -116,33 +116,6 @@ export default function SafetyTrust() {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .font-inter {
-          font-family:
-            Inter,
-            ui-sans-serif,
-            system-ui,
-            -apple-system,
-            BlinkMacSystemFont,
-            "Segoe UI",
-            sans-serif;
-        }
-
-        .safety-reveal.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .safety-reveal,
-          .safety-reveal.is-visible {
-            opacity: 1;
-            transform: none;
-            transition: none !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }
