@@ -59,14 +59,28 @@ function PersonIcon(props: SVGProps<SVGSVGElement>) {
       <circle cx="15" cy="8" r="6" fill="#180F2E" />
       <path d="M15 14 L15 30" stroke="#2457FF" strokeWidth="6" strokeLinecap="round" />
       <path d="M15 18 L8 27" stroke="#180F2E" strokeWidth="4" strokeLinecap="round" />
-      <path d="M15 18 L24 8" stroke="#F4581E" strokeWidth="4.5" strokeLinecap="round" />
+      <g style={{ transformBox: "fill-box", transformOrigin: "0% 100%" }} className="animate-wave">
+        <path d="M15 18 L24 8" stroke="#F4581E" strokeWidth="4.5" strokeLinecap="round" />
+      </g>
       <path d="M15 30 L8 44" stroke="#180F2E" strokeWidth="4.5" strokeLinecap="round" />
       <path d="M15 30 L22 44" stroke="#180F2E" strokeWidth="4.5" strokeLinecap="round" />
     </svg>
   );
 }
 
-const DISPLAY_MS = 2900;
+function SignalLightIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 20 72" fill="none" {...props}>
+      <rect x="8" y="32" width="4" height="40" rx="1.5" fill="#0C1424" />
+      <rect x="0.5" y="0.5" width="19" height="34" rx="5" fill="#0C1424" />
+      <circle cx="10" cy="9" r="4.2" fill="#F4581E" className="animate-signal-red" />
+      <circle cx="10" cy="18" r="4.2" fill="#FFC53D" className="animate-signal-yellow" />
+      <circle cx="10" cy="27" r="4.2" fill="#22C55E" className="animate-signal-green" />
+    </svg>
+  );
+}
+
+const DISPLAY_MS = 3700;
 const FADE_MS = 400;
 
 export function LoadingScreen() {
@@ -103,7 +117,7 @@ export function LoadingScreen() {
         fading ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <div className="relative h-16 w-72 max-w-[80vw] sm:w-96">
+      <div className="relative h-24 w-80 max-w-[85vw] sm:w-[26rem]">
         <div
           aria-hidden
           className="absolute bottom-0 h-[3px] w-full animate-road"
@@ -113,8 +127,12 @@ export function LoadingScreen() {
           }}
         />
 
-        <div className="absolute bottom-0 left-[42%] -translate-x-1/2 animate-person-wait">
+        <div className="absolute bottom-0 left-[38%] -translate-x-1/2 animate-person-wait">
           <PersonIcon className="h-14 w-9 animate-bounce-slow" />
+        </div>
+
+        <div className="absolute bottom-0 left-[78%] -translate-x-1/2">
+          <SignalLightIcon className="h-[4.5rem] w-5" />
         </div>
 
         <div className="absolute bottom-0 animate-bike-cross" style={{ left: "-15%" }}>
