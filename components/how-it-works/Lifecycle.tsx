@@ -80,7 +80,8 @@ function VisualCard({ type }: { type: string }) {
               PICKUP
             </span>
           </div>
-          <p className="text-sm leading-5 text-zinc-900">
+
+          <p className="text-sm font-normal leading-5 text-zinc-900">
             Sample St & 4th Ave
           </p>
         </div>
@@ -92,7 +93,8 @@ function VisualCard({ type }: { type: string }) {
               DESTINATION
             </span>
           </div>
-          <p className="text-sm leading-5 text-zinc-900">
+
+          <p className="text-sm font-normal leading-5 text-zinc-900">
             Example Transit Center
           </p>
         </div>
@@ -112,7 +114,7 @@ function VisualCard({ type }: { type: string }) {
               {ride}
             </span>
 
-            <span className="text-xs font-bold leading-4 text-zinc-500">
+            <span className="text-xs font-bold leading-4 tracking-tight text-zinc-500">
               SAMPLE QUOTE
             </span>
           </div>
@@ -135,7 +137,10 @@ function VisualCard({ type }: { type: string }) {
               index !== 2 ? "border-b border-stone-200" : ""
             }`}
           >
-            <span className="text-xs leading-5 text-zinc-600">{key}</span>
+            <span className="text-xs font-normal leading-5 text-zinc-600">
+              {key}
+            </span>
+
             <span className="text-xs font-bold leading-5 text-zinc-900">
               {value}
             </span>
@@ -149,10 +154,10 @@ function VisualCard({ type }: { type: string }) {
     return (
       <div className="flex flex-col items-center justify-center py-4">
         <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-neutral-300">
-          <div className="h-3.5 w-3.5 rounded-md bg-blue-600 animate-pulse" />
+          <div className="h-3.5 w-3.5 animate-pulse rounded-md bg-blue-600" />
         </div>
 
-        <p className="mt-3 text-center text-xs leading-5 text-zinc-500">
+        <p className="mt-3 text-center text-xs font-normal leading-5 text-zinc-500">
           Matching to available supply — illustrative only
         </p>
       </div>
@@ -170,7 +175,8 @@ function VisualCard({ type }: { type: string }) {
           <p className="text-sm font-semibold leading-5 text-zinc-900">
             Driver — assigned
           </p>
-          <p className="text-xs leading-4 text-zinc-500">
+
+          <p className="text-xs font-normal leading-4 text-zinc-500">
             Vehicle details shown after assignment
           </p>
         </div>
@@ -242,7 +248,7 @@ export default function Lifecycle() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-stone-100 py-20 sm:py-24"
+      className="w-full overflow-hidden bg-stone-100 py-20 font-['Space_Grotesk'] sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-16 xl:px-36">
         {/* Header */}
@@ -257,7 +263,7 @@ export default function Lifecycle() {
             The full lifecycle
           </p>
 
-          <h2 className="mt-3.5 max-w-[600px] text-3xl font-bold leading-10 tracking-tight text-zinc-900 sm:text-4xl">
+          <h2 className="mt-3.5 max-w-[600px] text-3xl font-bold leading-[1.08] tracking-tight text-zinc-900 sm:text-4xl lg:text-[46px]">
             What actually happens at each step
           </h2>
         </div>
@@ -300,11 +306,11 @@ export default function Lifecycle() {
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-xl font-bold leading-8 text-zinc-900 sm:text-2xl">
+                    <h3 className="mt-3 text-xl font-bold leading-8 tracking-tight text-zinc-900 sm:text-2xl">
                       {step.title}
                     </h3>
 
-                    <p className="mt-2 max-w-[480px] text-base leading-6 text-zinc-600">
+                    <p className="mt-2 max-w-[480px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
                       {step.description}
                     </p>
                   </div>

@@ -35,7 +35,7 @@ const buttonReveal: Variants = {
 
 export default function ReadyToPlanAirportRide() {
   return (
-    <section className="w-full bg-transparent px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
+    <section className="w-full bg-transparent px-5 py-10 font-['Space_Grotesk'] sm:px-8 sm:py-12 lg:px-10 lg:py-14">
       <div className="relative mx-auto h-[280px] w-full max-w-[1070px] overflow-hidden rounded-[18px]">
         {/* BACKGROUND IMAGE */}
         <img
@@ -55,7 +55,7 @@ export default function ReadyToPlanAirportRide() {
               once: true,
               amount: 0.3,
             }}
-            className="font-['Space_Grotesk'] text-3xl font-bold leading-10 text-white sm:text-4xl"
+            className="text-3xl font-bold leading-10 text-white sm:text-4xl"
           >
             Ready to plan your airport ride?
           </motion.h2>
@@ -72,7 +72,7 @@ export default function ReadyToPlanAirportRide() {
             transition={{
               delay: 0.1,
             }}
-            className="mt-2 max-w-[700px] font-['Space_Grotesk'] text-base font-normal leading-6 text-gray-300"
+            className="mt-2 max-w-[700px] text-base font-normal leading-6 text-gray-300"
           >
             Check what&apos;s supported for your airport, then continue straight
             into a quote or booking.
@@ -91,14 +91,14 @@ export default function ReadyToPlanAirportRide() {
           >
             <button
               type="button"
-              className="flex items-center justify-center rounded-[999px] bg-blue-600 px-6 py-3.5 font-['Inter'] text-base font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-[0_8px_20px_rgba(37,99,235,0.35)] active:translate-y-0"
+              className="flex items-center justify-center rounded-[999px] bg-blue-600 px-6 py-3.5 text-base font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-[0_8px_20px_rgba(37,99,235,0.35)] active:translate-y-0"
             >
               <span className="text-center">Continue to booking</span>
             </button>
 
             <button
               type="button"
-              className="flex items-center justify-center rounded-[999px] px-6 py-3.5 font-['Inter'] text-base font-bold text-white outline outline-1 outline-offset-[-1px] outline-white/50 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:outline-white hover:shadow-[0_8px_20px_rgba(255,255,255,0.12)] active:translate-y-0"
+              className="flex items-center justify-center rounded-[999px] px-6 py-3.5 text-base font-bold text-white outline outline-1 outline-offset-[-1px] outline-white/50 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:outline-white hover:shadow-[0_8px_20px_rgba(255,255,255,0.12)] active:translate-y-0"
             >
               <span className="text-center">View ride options</span>
             </button>

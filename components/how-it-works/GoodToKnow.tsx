@@ -68,7 +68,7 @@ export default function GoodToKnow() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white py-20 sm:py-24"
+      className="w-full overflow-hidden bg-white py-20 font-['Space_Grotesk'] sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-16 xl:px-36">
         {/* Header */}
@@ -83,11 +83,11 @@ export default function GoodToKnow() {
             Good to know
           </p>
 
-          <h2 className="mt-3.5 max-w-[600px] text-3xl font-bold leading-10 tracking-tight text-zinc-900 sm:text-4xl">
+          <h2 className="mt-3.5 max-w-[600px] text-3xl font-bold leading-[1.08] tracking-tight text-zinc-900 sm:text-4xl lg:text-[46px]">
             What can change along the way
           </h2>
 
-          <p className="mt-4 max-w-[620px] text-base leading-6 text-zinc-600">
+          <p className="mt-4 max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
             Rides are a live, real-world service — here's the normal
             variability you might see, explained calmly and in advance.
           </p>
@@ -113,12 +113,12 @@ export default function GoodToKnow() {
               </span>
 
               {/* Title */}
-              <h3 className="mt-3 text-base font-bold leading-6 text-zinc-900">
+              <h3 className="mt-3 text-base font-bold leading-6 tracking-tight text-zinc-900">
                 {change.title}
               </h3>
 
               {/* Description */}
-              <p className="mt-1 text-sm leading-5 text-zinc-600">
+              <p className="mt-1 text-sm font-normal leading-5 text-zinc-600">
                 {change.description}
               </p>
             </article>

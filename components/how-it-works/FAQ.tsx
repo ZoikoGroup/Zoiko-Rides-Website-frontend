@@ -85,7 +85,7 @@ export default function FAQ() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
       <div className="mx-auto flex w-full max-w-[1760px] flex-col items-center gap-3.5 px-5 sm:px-8 lg:px-16 xl:px-36">
         {/* Label */}
@@ -96,7 +96,7 @@ export default function FAQ() {
               : "translate-y-4 opacity-0"
           }`}
         >
-          <p className="text-xs font-semibold leading-5 tracking-tight text-zinc-500">
+          <p className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500">
             QUESTIONS
           </p>
         </div>
@@ -109,7 +109,7 @@ export default function FAQ() {
               : "translate-y-4 opacity-0"
           }`}
         >
-          <h2 className="text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
+          <h2 className="text-3xl font-bold leading-[1.08] tracking-tight text-zinc-900 sm:text-4xl lg:text-[46px]">
             How it works, answered
           </h2>
         </div>
@@ -137,7 +137,7 @@ export default function FAQ() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-6 py-5 text-left"
                 >
-                  <span className="text-sm font-semibold leading-6 text-zinc-900 sm:text-base">
+                  <span className="text-sm font-semibold leading-6 tracking-tight text-zinc-900 sm:text-base">
                     {faq.question}
                   </span>
 
@@ -160,7 +160,7 @@ export default function FAQ() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[800px] pb-5 pr-8 text-sm leading-6 text-zinc-500 sm:text-base">
+                    <p className="max-w-[800px] pb-5 pr-8 text-sm font-normal leading-6 text-zinc-500 sm:text-base">
                       {faq.answer}
                     </p>
                   </div>

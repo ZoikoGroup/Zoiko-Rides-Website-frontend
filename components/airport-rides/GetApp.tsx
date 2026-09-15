@@ -32,7 +32,7 @@ export default function GetApp() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full overflow-hidden bg-white py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10">
         {/* LEFT CONTENT */}

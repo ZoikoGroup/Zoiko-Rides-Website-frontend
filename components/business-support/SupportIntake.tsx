@@ -35,7 +35,7 @@ export default function SupportIntake() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#F5F5F4] py-12 sm:py-16 lg:py-20"
+      className="w-full bg-[#F5F5F4] py-12 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1152px] px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
@@ -46,11 +46,11 @@ export default function SupportIntake() {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500 font-['Inter']">
+          <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500">
             SECURE SUPPORT INTAKE
           </span>
 
-          <h2 className="mt-3.5 text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10 font-['Inter']">
+          <h2 className="mt-3.5 text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
             Only what we actually need
           </h2>
         </div>
@@ -68,7 +68,7 @@ export default function SupportIntake() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="reference"
-                className="text-xs font-bold uppercase leading-4 tracking-tight text-zinc-500 font-['Inter']"
+                className="text-xs font-bold uppercase leading-4 tracking-tight text-zinc-500"
               >
                 RIDE OR BOOKING REFERENCE (OPTIONAL)
               </label>
@@ -79,10 +79,10 @@ export default function SupportIntake() {
                 value={reference}
                 onChange={(e) => setReference(e.target.value)}
                 placeholder="e.g. from your trip confirmation"
-                className="w-full rounded-[10px] border border-stone-200 bg-white px-4 py-3 text-sm leading-5 text-zinc-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 font-['Inter']"
+                className="w-full rounded-[10px] border border-stone-200 bg-white px-4 py-3 text-sm leading-5 text-zinc-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
 
-              <p className="text-xs font-normal leading-4 text-zinc-500 font-['Inter']">
+              <p className="text-xs font-normal leading-4 text-zinc-500">
                 Leave blank if this isn&apos;t about a specific trip.
               </p>
             </div>
@@ -91,7 +91,7 @@ export default function SupportIntake() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="contact"
-                className="text-xs font-bold uppercase leading-4 tracking-tight text-zinc-500 font-['Inter']"
+                className="text-xs font-bold uppercase leading-4 tracking-tight text-zinc-500"
               >
                 PREFERRED CONTACT METHOD
               </label>
@@ -100,7 +100,7 @@ export default function SupportIntake() {
                 id="contact"
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
-                className={`w-full appearance-none rounded-[10px] border border-stone-200 bg-white px-4 py-3 text-sm leading-5 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-100 font-['Inter'] ${
+                className={`w-full appearance-none rounded-[10px] border border-stone-200 bg-white px-4 py-3 text-sm leading-5 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-100 ${
                   contact ? "text-zinc-900" : "text-gray-400"
                 }`}
               >
@@ -119,7 +119,7 @@ export default function SupportIntake() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="description"
-                className="text-xs font-bold uppercase leading-4 tracking-tight text-zinc-500 font-['Inter']"
+                className="text-xs font-bold uppercase leading-4 tracking-tight text-zinc-500"
               >
                 TELL US WHAT&apos;S GOING ON
               </label>
@@ -130,10 +130,10 @@ export default function SupportIntake() {
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Briefly describe the issue — no need to include passwords, codes, or full card numbers."
                 rows={4}
-                className="w-full resize-y rounded-[10px] border border-stone-200 bg-white px-4 py-3 text-sm leading-5 text-zinc-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 font-['Inter']"
+                className="w-full resize-y rounded-[10px] border border-stone-200 bg-white px-4 py-3 text-sm leading-5 text-zinc-900 outline-none transition-all placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               />
 
-              <p className="text-xs font-normal leading-4 text-zinc-500 font-['Inter']">
+              <p className="text-xs font-normal leading-4 text-zinc-500">
                 Please don&apos;t include sensitive personal or payment details
                 here.
               </p>
@@ -141,7 +141,7 @@ export default function SupportIntake() {
 
             {/* Attachment */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-bold uppercase leading-4 tracking-tight text-zinc-500 font-['Inter']">
+              <label className="text-xs font-bold uppercase leading-4 tracking-tight text-zinc-500">
                 ATTACHMENT (WHERE APPROVED)
               </label>
 
@@ -151,7 +151,7 @@ export default function SupportIntake() {
               >
                 <Upload className="mb-2 h-5 w-5 text-zinc-500" />
 
-                <span className="text-xs font-normal leading-5 text-zinc-500 font-['Inter']">
+                <span className="text-xs font-normal leading-5 text-zinc-500">
                   {file
                     ? file.name
                     : "Attach a file — shown only where attachment handling is approved for this category"}
@@ -178,7 +178,7 @@ export default function SupportIntake() {
                 strokeWidth={1.8}
               />
 
-              <p className="text-xs font-normal leading-5 text-sky-900 font-['Inter']">
+              <p className="text-xs font-normal leading-5 text-sky-900">
                 Your request is used only to resolve this issue. We collect
                 the minimum information needed — never passwords, MFA codes,
                 full card numbers, or unrestricted location history.
@@ -188,7 +188,7 @@ export default function SupportIntake() {
             {/* Continue Button */}
             <button
               type="button"
-              className="w-fit rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg font-['Inter']"
+              className="w-fit rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg"
             >
               Continue to review
             </button>

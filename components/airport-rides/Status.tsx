@@ -78,7 +78,7 @@ export default function Status() {
   return (
     <section
       ref={sectionRef}
-      className={`w-full bg-stone-100 py-10 transition-all duration-700 ease-out sm:py-12 lg:py-16 ${
+      className={`w-full bg-stone-100 py-10 font-['Space_Grotesk'] transition-all duration-700 ease-out sm:py-12 lg:py-16 ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-10 opacity-0"
@@ -159,7 +159,7 @@ export default function Status() {
                   />
                 </svg>
 
-                <span className="font-mono text-[11px] leading-5 text-zinc-500 sm:text-xs">
+                <span className="text-[11px] leading-5 text-zinc-500 sm:text-xs">
                   CHECKED 2 MIN AGO
                 </span>
 

@@ -88,7 +88,7 @@ export default function HelpCategories() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-12 sm:py-16 lg:py-20"
+      className="w-full bg-white py-12 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1152px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -100,15 +100,15 @@ export default function HelpCategories() {
           }`}
         >
           <div className="flex flex-col gap-3.5">
-            <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500 font-['Inter']">
+            <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500">
               CHOOSE WHAT YOU NEED HELP WITH
             </span>
 
-            <h2 className="text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10 font-['Inter']">
+            <h2 className="text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
               What&apos;s this about?
             </h2>
 
-            <p className="max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base font-['Inter']">
+            <p className="max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
               Pick the category closest to your issue — we&apos;ll only ask
               the follow-up questions that are actually relevant.
             </p>
@@ -142,11 +142,11 @@ export default function HelpCategories() {
 
                 {/* Content */}
                 <div className="mt-3">
-                  <h3 className="text-base font-bold leading-6 text-zinc-900 font-['Inter']">
+                  <h3 className="text-base font-bold leading-6 text-zinc-900">
                     {category.title}
                   </h3>
 
-                  <p className="mt-1 text-xs font-normal leading-5 text-zinc-600 font-['Inter']">
+                  <p className="mt-1 text-xs font-normal leading-5 text-zinc-600">
                     {category.description}
                   </p>
                 </div>

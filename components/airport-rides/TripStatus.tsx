@@ -86,7 +86,7 @@ export default function TripStatus() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-stone-100 py-16 sm:py-20 lg:py-24"
+      className="w-full overflow-hidden bg-stone-100 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
       <div className="mx-auto flex w-full max-w-7xl flex-col items-start px-5 sm:px-8 lg:px-10">
         {/* Header */}

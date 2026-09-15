@@ -93,17 +93,15 @@ export default function Steps() {
   return (
     <section
       ref={sectionRef}
-      className={`w-full bg-white py-16 transition-all duration-700 ease-out sm:py-20 lg:py-24 ${
+      className={`w-full bg-white py-16 font-['Space_Grotesk'] transition-all duration-700 ease-out sm:py-20 lg:py-24 ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-10 opacity-0"
       }`}
     >
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 md:px-10 lg:px-12">
-
         {/* Heading */}
         <div className="flex flex-col items-start gap-3.5">
-
           <p className="text-xs font-semibold leading-5 tracking-tight text-zinc-500">
             HOW IT WORKS
           </p>
@@ -111,7 +109,6 @@ export default function Steps() {
           <h2 className="text-3xl font-bold leading-10 text-zinc-900 sm:text-4xl">
             From airport to address, in five steps
           </h2>
-
         </div>
 
         {/* Steps */}
@@ -165,7 +162,6 @@ function Step({
     >
       {/* Number + Connector */}
       <div className="flex items-center">
-
         <div className="flex size-8 shrink-0 items-center justify-center rounded-2xl bg-blue-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-blue-700">
           <span className="text-center text-sm font-bold leading-5 text-white">
             {number}
@@ -180,7 +176,6 @@ function Step({
 
       {/* Text */}
       <div className="pt-2">
-
         <h3 className="text-base font-bold leading-6 text-zinc-900 transition-colors duration-300 group-hover:text-blue-600">
           {title}
         </h3>
@@ -188,7 +183,6 @@ function Step({
         <p className="mt-0 text-sm font-normal leading-5 text-zinc-600">
           {description}
         </p>
-
       </div>
     </div>
   );

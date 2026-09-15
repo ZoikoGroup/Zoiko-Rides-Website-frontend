@@ -71,7 +71,7 @@ export default function Setup() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-stone-100 py-14 sm:py-16 lg:py-20"
+      className="w-full bg-stone-100 py-14 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto flex w-full max-w-[1760px] flex-col gap-9 px-5 sm:px-8 lg:px-12 xl:px-20 2xl:px-36">
 
@@ -100,7 +100,7 @@ export default function Setup() {
 
         {/* Main Card */}
         <div
-          className={`w-full rounded-[20px] border border-yellow-200 bg-white p-5 transition-all duration-700 delay-100 ease-out sm:p-7 lg:p-9 ${
+          className={`w-full rounded-[20px] border border-yellow-200 bg-white p-5 transition-all delay-100 duration-700 ease-out sm:p-7 lg:p-9 ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-8 opacity-0"

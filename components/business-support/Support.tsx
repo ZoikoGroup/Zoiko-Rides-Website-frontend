@@ -31,7 +31,7 @@ export default function Support() {
   return (
     <section
       ref={sectionRef}
-      className={`overflow-hidden bg-gray-900 px-5 pt-16 pb-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:pt-20 xl:px-0 ${
+      className={`overflow-hidden bg-gray-900 px-5 pt-16 pb-16 font-['Space_Grotesk'] transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:pt-20 xl:px-0 ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-10 opacity-0"

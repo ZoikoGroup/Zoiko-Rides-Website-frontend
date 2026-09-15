@@ -73,7 +73,7 @@ export default function SupportFAQ() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-12 sm:py-16 lg:py-20"
+      className="w-full bg-white py-12 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto flex w-full max-w-[1152px] flex-col items-center gap-3.5 px-4 sm:px-6 lg:px-8">
         {/* Label */}
@@ -84,7 +84,7 @@ export default function SupportFAQ() {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <p className="text-center text-xs font-semibold leading-5 tracking-tight text-zinc-500 font-['Inter']">
+          <p className="text-center text-xs font-semibold leading-5 tracking-tight text-zinc-500">
             QUESTIONS
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function SupportFAQ() {
           }`}
           style={{ transitionDelay: "80ms" }}
         >
-          <h2 className="text-center text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10 font-['Inter']">
+          <h2 className="text-center text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
             Support, answered
           </h2>
         </div>
@@ -126,7 +126,7 @@ export default function SupportFAQ() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors duration-300"
                 >
-                  <span className="text-sm font-bold leading-6 text-zinc-900 sm:text-base font-['Inter']">
+                  <span className="text-sm font-bold leading-6 text-zinc-900 sm:text-base">
                     {faq.question}
                   </span>
 
@@ -154,7 +154,7 @@ export default function SupportFAQ() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[820px] pb-5 pr-8 text-sm font-normal leading-6 text-zinc-600 font-['Inter']">
+                    <p className="max-w-[820px] pb-5 pr-8 text-sm font-normal leading-6 text-zinc-600">
                       {faq.answer}
                     </p>
                   </div>

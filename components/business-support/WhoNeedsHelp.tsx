@@ -42,7 +42,7 @@ export default function WhoNeedsHelp() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-transparent font-['Inter']"
+      className="relative w-full overflow-hidden bg-transparent font-['Space_Grotesk']"
     >
       {/* =====================================================
           BACKGROUND IMAGE

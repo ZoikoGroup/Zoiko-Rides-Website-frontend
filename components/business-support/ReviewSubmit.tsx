@@ -59,7 +59,7 @@ export default function ReviewSubmit() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-12 sm:py-16 lg:py-20"
+      className="w-full bg-white py-12 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto flex w-full max-w-[1152px] flex-col items-center px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -71,11 +71,11 @@ export default function ReviewSubmit() {
           }`}
         >
           <div className="flex flex-col items-center gap-3">
-            <span className="text-center text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500 font-['Inter']">
+            <span className="text-center text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500">
               REVIEW &amp; SUBMIT
             </span>
 
-            <h2 className="max-w-[560px] text-center text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10 font-['Inter']">
+            <h2 className="max-w-[560px] text-center text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
               Check everything before you send it
             </h2>
           </div>
@@ -103,21 +103,21 @@ export default function ReviewSubmit() {
                 >
                   {/* Label */}
                   <div className="min-w-0 flex-1">
-                    <span className="text-xs font-normal leading-4 text-zinc-500 font-['Inter']">
+                    <span className="text-xs font-normal leading-4 text-zinc-500">
                       {item.label}
                     </span>
                   </div>
 
                   {/* Value + Edit */}
                   <div className="flex shrink-0 items-center justify-end gap-2.5 text-right">
-                    <span className="max-w-[180px] text-sm font-normal leading-5 text-zinc-900 font-['Inter'] sm:max-w-none">
+                    <span className="max-w-[180px] text-sm font-normal leading-5 text-zinc-900 sm:max-w-none">
                       {item.value}
                     </span>
 
                     {item.editable !== false && (
                       <button
                         type="button"
-                        className="text-xs font-semibold leading-4 text-blue-600 transition-colors hover:text-blue-800 font-['Inter']"
+                        className="text-xs font-semibold leading-4 text-blue-600 transition-colors hover:text-blue-800"
                       >
                         Edit
                       </button>
@@ -153,7 +153,7 @@ export default function ReviewSubmit() {
             strokeWidth={1.8}
           />
 
-          <p className="max-w-[650px] text-center text-xs font-normal leading-4 text-zinc-500 font-['Inter']">
+          <p className="max-w-[650px] text-center text-xs font-normal leading-4 text-zinc-500">
             It&apos;s safe to submit once — if a submission is ever uncertain,
             we recover it rather than creating a duplicate case.
           </p>
@@ -162,7 +162,7 @@ export default function ReviewSubmit() {
         {/* Submit Button */}
         <button
           type="button"
-          className={`mt-6 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg font-['Inter'] ${
+          className={`mt-6 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg ${
             visible
               ? "translate-y-0 opacity-100"
               : "translate-y-4 opacity-0"

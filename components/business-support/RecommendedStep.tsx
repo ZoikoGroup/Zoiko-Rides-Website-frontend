@@ -31,7 +31,7 @@ export default function RecommendedStep() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-12 sm:py-16 lg:py-20"
+      className="w-full bg-white py-12 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1152px] px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
@@ -42,11 +42,11 @@ export default function RecommendedStep() {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500 font-['Inter']">
+          <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500">
             BASED ON WHAT YOU TOLD US
           </span>
 
-          <h2 className="mt-3.5 text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10 font-['Inter']">
+          <h2 className="mt-3.5 text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
             Your recommended next step
           </h2>
         </div>
@@ -75,32 +75,32 @@ export default function RecommendedStep() {
             <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
               {/* Badge */}
               <div className="rounded-full bg-blue-400/20 px-3 py-1">
-                <span className="text-xs font-bold uppercase leading-4 tracking-tight text-blue-300 font-['Inter']">
+                <span className="text-xs font-bold uppercase leading-4 tracking-tight text-blue-300">
                   EXAMPLE OUTCOME
                 </span>
               </div>
 
               {/* Heading */}
-              <h3 className="pt-1.5 text-xl font-bold leading-7 text-white font-['Inter']">
+              <h3 className="pt-1.5 text-xl font-bold leading-7 text-white">
                 Sign in to continue with your ride details
               </h3>
 
               {/* Description */}
-              <p className="max-w-[460px] text-sm font-normal leading-5 text-neutral-300 font-['Inter']">
+              <p className="max-w-[460px] text-sm font-normal leading-5 text-neutral-300">
                 Because this is about a specific booking, we can help fastest
                 once you&apos;re signed in — your trip and organization context
                 comes with you automatically.
               </p>
 
               {/* Guest Text */}
-              <p className="pt-0.5 text-xs font-normal leading-5 text-gray-400 font-['Inter']">
+              <p className="pt-0.5 text-xs font-normal leading-5 text-gray-400">
                 Not able to sign in? Continue as a guest instead.
               </p>
 
               {/* Button */}
               <a
                 href="/login"
-                className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg font-['Inter']"
+                className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg"
               >
                 Business sign in
                 <ArrowRight

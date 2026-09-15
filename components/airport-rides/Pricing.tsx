@@ -50,7 +50,7 @@ export default function Pricing() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Section Header */}
@@ -100,7 +100,7 @@ export default function Pricing() {
             {/* Price Header */}
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <div className="font-mono text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+                <div className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
                   $38.20
                 </div>
 
@@ -144,7 +144,7 @@ export default function Pricing() {
 
             {/* Quote Refresh */}
             <div className="mt-6 flex flex-col gap-3 border-t border-gray-800 pt-4 sm:flex-row sm:items-center sm:justify-between">
-              <span className="font-mono text-xs leading-5 text-gray-400">
+              <span className="text-xs leading-5 text-gray-400">
                 Quote valid for 8:42
               </span>
 

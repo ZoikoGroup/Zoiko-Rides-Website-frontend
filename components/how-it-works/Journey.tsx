@@ -37,7 +37,7 @@ export default function Journey() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white py-20 sm:py-24"
+      className="w-full overflow-hidden bg-white py-20 font-['Space_Grotesk'] sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-16 xl:px-36">
         {/* Heading */}
@@ -52,7 +52,7 @@ export default function Journey() {
             Journey at a glance
           </p>
 
-          <h2 className="text-3xl font-bold leading-10 tracking-tight text-zinc-900 sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-[1.08] tracking-tight text-zinc-900 sm:text-4xl lg:text-[46px]">
             Seven steps, start to finish
           </h2>
         </div>
@@ -85,7 +85,7 @@ export default function Journey() {
 
               {/* Text */}
               <div className="mt-4 pr-3">
-                <p className="text-base font-bold leading-6 text-zinc-900 transition-colors duration-300 group-hover:text-blue-600">
+                <p className="text-base font-bold leading-6 tracking-tight text-zinc-900 transition-colors duration-300 group-hover:text-blue-600">
                   {step}
                 </p>
               </div>
@@ -122,7 +122,7 @@ export default function Journey() {
 
                 {/* Text */}
                 <div className="pt-1">
-                  <p className="text-base font-bold leading-6 text-zinc-900 transition-colors duration-300 group-hover:text-blue-600">
+                  <p className="text-base font-bold leading-6 tracking-tight text-zinc-900 transition-colors duration-300 group-hover:text-blue-600">
                     {step}
                   </p>
                 </div>

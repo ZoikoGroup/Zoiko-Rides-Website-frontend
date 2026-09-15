@@ -78,7 +78,7 @@ export default function RideOptions() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-stone-100 py-20 sm:py-24"
+      className="w-full overflow-hidden bg-stone-100 py-20 font-['Space_Grotesk'] sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-16 xl:px-36">
         {/* Heading */}
@@ -93,7 +93,7 @@ export default function RideOptions() {
             Two ways to ride
           </p>
 
-          <h2 className="mt-3.5 max-w-[600px] text-3xl font-bold leading-10 tracking-tight text-zinc-900 sm:text-4xl">
+          <h2 className="mt-3.5 max-w-[600px] text-3xl font-bold leading-[1.08] tracking-tight text-zinc-900 sm:text-4xl lg:text-[46px]">
             Request now, or schedule ahead
           </h2>
         </div>
@@ -133,13 +133,13 @@ export default function RideOptions() {
                   <OptionIcon type={option.icon} />
                 </div>
 
-                <h3 className="text-xl font-bold leading-7 text-zinc-900">
+                <h3 className="text-xl font-bold leading-7 tracking-tight text-zinc-900">
                   {option.title}
                 </h3>
               </div>
 
               {/* Description */}
-              <p className="mt-4 text-sm leading-5 text-zinc-600">
+              <p className="mt-4 text-sm font-normal leading-6 text-zinc-600 sm:text-base">
                 {option.description}
               </p>
 
@@ -148,7 +148,7 @@ export default function RideOptions() {
                 {option.points.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2.5 text-sm leading-5 text-zinc-600"
+                    className="flex items-start gap-2.5 text-sm font-normal leading-5 text-zinc-600"
                   >
                     <span className="mt-1.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center">
                       <span className="h-1.5 w-2.5 rotate-[-45deg] border-b-[1.5px] border-l-[1.5px] border-blue-600" />
@@ -161,7 +161,7 @@ export default function RideOptions() {
 
               {/* Button */}
               <button
-                className={`mt-6 w-full rounded-full px-6 py-3.5 text-base font-semibold transition-all duration-300 active:translate-y-0 ${
+                className={`mt-6 w-full rounded-full px-6 py-3.5 text-sm font-semibold leading-6 transition-all duration-300 active:translate-y-0 sm:text-base ${
                   option.highlighted
                     ? "bg-blue-600 text-white hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25"
                     : "border border-zinc-900 text-zinc-900 hover:-translate-y-1 hover:bg-zinc-900 hover:text-white"

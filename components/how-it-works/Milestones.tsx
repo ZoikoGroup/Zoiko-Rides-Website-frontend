@@ -113,7 +113,7 @@ export default function Milestones() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white py-20 sm:py-24"
+      className="w-full overflow-hidden bg-white py-20 font-['Space_Grotesk'] sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-16 xl:px-36">
         {/* Heading */}
@@ -128,11 +128,11 @@ export default function Milestones() {
             Milestones
           </p>
 
-          <h2 className="mt-3 max-w-[600px] text-3xl font-bold leading-10 tracking-tight text-zinc-900 sm:text-4xl">
+          <h2 className="mt-3 max-w-[600px] text-3xl font-bold leading-[1.08] tracking-tight text-zinc-900 sm:text-4xl lg:text-[46px]">
             What &quot;confirmed&quot; actually means
           </h2>
 
-          <p className="mt-4 max-w-[726px] text-base leading-6 text-zinc-600">
+          <p className="mt-4 max-w-[726px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
             These are separate milestones, not one generic &quot;ride
             booked&quot; state. A quote can expire before you book. A booking
             can exist before a driver is assigned.
@@ -170,11 +170,11 @@ export default function Milestones() {
 
                   {/* Content */}
                   <div className="min-w-0 flex-1 pt-[-1px]">
-                    <h3 className="text-base font-bold leading-6 text-zinc-900 transition-colors duration-300 group-hover:text-blue-600">
+                    <h3 className="text-base font-bold leading-6 tracking-tight text-zinc-900 transition-colors duration-300 group-hover:text-blue-600">
                       {milestone.title}
                     </h3>
 
-                    <p className="mt-1 max-w-[520px] text-sm leading-5 text-zinc-600">
+                    <p className="mt-1 max-w-[520px] text-sm font-normal leading-5 text-zinc-600">
                       {milestone.description}
                     </p>
 
@@ -215,7 +215,7 @@ export default function Milestones() {
               : "translate-y-6 opacity-0"
           }`}
         >
-          <button className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0">
+          <button className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold leading-6 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0">
             Get a ride
           </button>
         </div>
