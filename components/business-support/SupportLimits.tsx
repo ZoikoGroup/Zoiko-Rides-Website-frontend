@@ -44,7 +44,7 @@ export default function SupportLimits() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#F5F5F4] py-12 sm:py-16 lg:py-20"
+      className="w-full bg-[#F5F5F4] py-12 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1152px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -55,11 +55,11 @@ export default function SupportLimits() {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500 font-['Inter']">
+          <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500">
             GOOD TO KNOW
           </span>
 
-          <h2 className="mt-3.5 max-w-[560px] text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10 font-['Inter']">
+          <h2 className="mt-3.5 max-w-[560px] text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
             What Support can — and can&apos;t — do
           </h2>
         </div>
@@ -74,7 +74,7 @@ export default function SupportLimits() {
                 : "translate-y-8 opacity-0"
             }`}
           >
-            <h3 className="text-base font-bold leading-6 text-zinc-900 font-['Inter']">
+            <h3 className="text-base font-bold leading-6 text-zinc-900">
               Support can
             </h3>
 
@@ -89,7 +89,7 @@ export default function SupportLimits() {
                     strokeWidth={1.8}
                   />
 
-                  <p className="text-xs font-normal leading-5 text-zinc-600 font-['Inter']">
+                  <p className="text-xs font-normal leading-5 text-zinc-600">
                     {item}
                   </p>
                 </div>
@@ -99,7 +99,7 @@ export default function SupportLimits() {
 
           {/* Support Can't */}
           <div
-            className={`rounded-[20px] border-x border-b border-stone-200 border-t-[3px] border-t-zinc-500 bg-white px-5 py-6 transition-all duration-700 hover:-translate-y-1 hover:shadow-md ${
+            className={`rounded-[20px] border-x border-b border-stone-200 border-t-[3px] border-t-zinc-500 bg-white px-5 py-6 transition-all duration-700 hover:-translate-y-1 hover:shadow-md sm:px-6 ${
               visible
                 ? "translate-y-0 opacity-100"
                 : "translate-y-8 opacity-0"
@@ -108,7 +108,7 @@ export default function SupportLimits() {
               transitionDelay: "120ms",
             }}
           >
-            <h3 className="text-base font-bold leading-6 text-zinc-900 font-['Inter']">
+            <h3 className="text-base font-bold leading-6 text-zinc-900">
               Support can&apos;t
             </h3>
 
@@ -123,7 +123,7 @@ export default function SupportLimits() {
                     strokeWidth={1.8}
                   />
 
-                  <p className="text-xs font-normal leading-5 text-zinc-600 font-['Inter']">
+                  <p className="text-xs font-normal leading-5 text-zinc-600">
                     {item}
                   </p>
                 </div>

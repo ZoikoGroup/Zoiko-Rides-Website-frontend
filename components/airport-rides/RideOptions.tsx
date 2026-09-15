@@ -81,7 +81,7 @@ export default function RideOptions() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-stone-100 py-16 sm:py-20 lg:py-24"
+      className="w-full overflow-hidden bg-stone-100 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
       <div className="mx-auto flex w-full max-w-7xl flex-col items-start px-5 sm:px-8 lg:px-10">
         {/* Header */}
@@ -259,11 +259,11 @@ export default function RideOptions() {
 
         {/* Ride Cards */}
         <div
-          className={`
+          className="
             mt-5 grid w-full gap-4
             sm:grid-cols-2
             lg:grid-cols-5
-          `}
+          "
         >
           {rides.map((ride, index) => (
             <div
@@ -327,10 +327,7 @@ export default function RideOptions() {
                       font-bold
                       leading-4
                       tracking-tight
-                      ${
-                        ride.capacityStyle ??
-                        "text-zinc-500"
-                      }
+                      ${ride.capacityStyle ?? "text-zinc-500"}
                     `}
                   >
                     {ride.capacity}

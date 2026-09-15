@@ -30,7 +30,7 @@ const itemVariants: Variants = {
 
 export default function DriverX() {
   return (
-    <section className="w-full bg-white px-5 py-14 sm:px-8 sm:py-16 md:px-12 lg:px-20 xl:px-36 xl:py-20">
+    <section className="w-full bg-white px-5 py-14 font-['Space_Grotesk'] sm:px-8 sm:py-16 md:px-12 lg:px-20 xl:px-36 xl:py-20">
       <div className="mx-auto flex w-full max-w-[1168px] flex-col items-center gap-10 lg:flex-row lg:gap-20">
         {/* Left Image */}
         <motion.div

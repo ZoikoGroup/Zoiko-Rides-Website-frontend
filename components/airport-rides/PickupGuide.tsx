@@ -52,7 +52,7 @@ export default function PickupGuide() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Heading */}
@@ -96,8 +96,6 @@ export default function PickupGuide() {
               transitionDelay: "150ms",
             }}
           >
-            {/* Replace this filename with the actual airport image
-                available inside public/images/airport-rides/ */}
             <img
               src="/images/airport-rides/airport-pickup.png"
               alt="Terminal 2 pickup area"
@@ -149,17 +147,17 @@ export default function PickupGuide() {
               transitionDelay: "250ms",
             }}
           >
-            {steps.map((step, index) => (
+            {steps.map((step) => (
               <div
                 key={step.number}
                 className="
                   group
+                  -mx-2
                   flex
                   items-start
                   gap-4
                   rounded-xl
                   p-2
-                  -mx-2
                   transition-all
                   duration-300
                   hover:bg-zinc-50
@@ -231,6 +229,7 @@ export default function PickupGuide() {
                       strokeWidth="1.29"
                       className="text-yellow-800"
                     />
+
                     <circle
                       cx="6"
                       cy="6.5"

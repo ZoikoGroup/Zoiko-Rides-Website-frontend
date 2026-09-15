@@ -51,12 +51,7 @@ function SafetyIcon({ type }: { type: string }) {
           strokeLinecap="round"
         />
 
-        <circle
-          cx="13"
-          cy="18"
-          r="1.15"
-          fill="currentColor"
-        />
+        <circle cx="13" cy="18" r="1.15" fill="currentColor" />
       </svg>
     );
   }
@@ -96,9 +91,7 @@ function CheckIcon({ type }: { type: string }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={
-        type === "emergency"
-          ? "text-yellow-500"
-          : "text-blue-400"
+        type === "emergency" ? "text-yellow-500" : "text-blue-400"
       }
     >
       <path
@@ -151,7 +144,7 @@ export default function SafetyTrust() {
       </div>
 
       <div className="relative mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-16 xl:px-36">
-        {/* ================= HEADER ================= */}
+        {/* Header */}
         <div
           className={`transition-all duration-700 ease-out ${
             visible
@@ -163,12 +156,12 @@ export default function SafetyTrust() {
             Safety &amp; Trust
           </p>
 
-          <h2 className="mt-3.5 max-w-[600px] text-3xl font-bold leading-10 tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3.5 max-w-[600px] text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[46px]">
             Built in, not bolted on
           </h2>
         </div>
 
-        {/* ================= TWO CARDS ================= */}
+        {/* Two Cards */}
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
           {cards.map((card, index) => {
             const emergency = card.type === "emergency";
@@ -189,13 +182,13 @@ export default function SafetyTrust() {
                   transitionDelay: `${index * 150}ms`,
                 }}
               >
-                {/* Subtle glow */}
+                {/* Subtle Glow */}
                 {emergency && (
                   <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-yellow-500/5 blur-3xl transition-all duration-700 group-hover:bg-yellow-500/10" />
                 )}
 
                 <div className="relative flex h-full flex-col">
-                  {/* ================= TITLE ================= */}
+                  {/* Title */}
                   <div className="flex items-center gap-3">
                     <div
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-all duration-300 group-hover:scale-105 ${
@@ -207,17 +200,17 @@ export default function SafetyTrust() {
                       <SafetyIcon type={card.type} />
                     </div>
 
-                    <h3 className="text-xl font-bold leading-6 text-white">
+                    <h3 className="text-xl font-bold leading-7 tracking-tight text-white">
                       {card.title}
                     </h3>
                   </div>
 
-                  {/* ================= DESCRIPTION ================= */}
-                  <p className="mt-4 max-w-[700px] text-sm font-normal leading-5 text-neutral-300">
+                  {/* Description */}
+                  <p className="mt-4 max-w-[700px] text-sm font-normal leading-6 text-neutral-300 sm:text-base">
                     {card.description}
                   </p>
 
-                  {/* ================= POINTS ================= */}
+                  {/* Points */}
                   <ul className="mt-5 flex flex-col gap-2.5">
                     {card.points.map((point) => (
                       <li
@@ -233,11 +226,11 @@ export default function SafetyTrust() {
                     ))}
                   </ul>
 
-                  {/* ================= BUTTON ================= */}
+                  {/* Button */}
                   <div className="mt-6">
                     <button
                       type="button"
-                      className={`rounded-full px-6 py-3.5 text-base transition-all duration-300 active:translate-y-0 ${
+                      className={`rounded-full px-6 py-3.5 text-sm leading-6 transition-all duration-300 active:translate-y-0 sm:text-base ${
                         emergency
                           ? "bg-yellow-500 font-bold text-orange-950 hover:-translate-y-1 hover:bg-yellow-400 hover:shadow-lg hover:shadow-yellow-500/20"
                           : "border border-white/50 font-semibold text-white hover:-translate-y-1 hover:border-white hover:bg-white/10"

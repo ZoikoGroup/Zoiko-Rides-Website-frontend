@@ -64,7 +64,7 @@ export default function Definitions() {
   return (
     <section
       ref={sectionRef}
-      className={`relative overflow-hidden px-5 py-16 sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 transition-all duration-1000 ease-out ${
+      className={`relative overflow-hidden px-5 py-16 font-['Space_Grotesk'] transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-10 opacity-0"

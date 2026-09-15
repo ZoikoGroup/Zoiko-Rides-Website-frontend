@@ -70,7 +70,7 @@ export default function CommonHelp() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-12 sm:py-16 lg:py-20"
+      className="w-full bg-white py-12 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1152px] px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -81,15 +81,15 @@ export default function CommonHelp() {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500 font-['Inter']">
+          <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500">
             SELF-SERVICE
           </span>
 
-          <h2 className="mt-3.5 text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10 font-['Inter']">
+          <h2 className="mt-3.5 text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
             Common Business help
           </h2>
 
-          <p className="mt-3 max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base font-['Inter']">
+          <p className="mt-3 max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
             Quick answers for frequent topics — human help is always one click
             away if a resource doesn&apos;t cover it.
           </p>
@@ -122,17 +122,17 @@ export default function CommonHelp() {
                 </div>
 
                 {/* Title */}
-                <h3 className="mt-3 text-sm font-bold leading-5 text-zinc-900 font-['Inter']">
+                <h3 className="mt-3 text-sm font-bold leading-5 text-zinc-900">
                   {resource.title}
                 </h3>
 
                 {/* Description */}
-                <p className="mt-1 pb-2 text-xs font-normal leading-5 text-zinc-600 font-['Inter']">
+                <p className="mt-1 pb-2 text-xs font-normal leading-5 text-zinc-600">
                   {resource.description}
                 </p>
 
                 {/* Link */}
-                <span className="text-xs font-bold leading-4 text-blue-600 transition-all duration-300 group-hover:text-blue-700 font-['Inter']">
+                <span className="text-xs font-bold leading-4 text-blue-600 transition-all duration-300 group-hover:text-blue-700">
                   Open resource →
                 </span>
               </a>
@@ -148,13 +148,13 @@ export default function CommonHelp() {
               : "translate-y-6 opacity-0"
           }`}
         >
-          <p className="text-xs font-normal leading-5 text-zinc-600 font-['Inter']">
+          <p className="text-xs font-normal leading-5 text-zinc-600">
             Didn&apos;t find what you needed?
           </p>
 
           <a
             href="/support"
-            className="inline-flex w-full items-center justify-center rounded-full border border-zinc-900 px-6 py-3 text-center text-sm font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white sm:w-auto font-['Inter']"
+            className="inline-flex w-full items-center justify-center rounded-full border border-zinc-900 px-6 py-3 text-center text-sm font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white sm:w-auto"
           >
             Continue to support routing
           </a>

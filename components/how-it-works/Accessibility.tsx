@@ -87,7 +87,6 @@ function FeatureIcon({ type }: { type: string }) {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Half circle */}
         <path
           d="M6 15C6 10.03 10.03 6 15 6C19.97 6 24 10.03 24 15"
           stroke="currentColor"
@@ -95,7 +94,6 @@ function FeatureIcon({ type }: { type: string }) {
           strokeLinecap="round"
         />
 
-        {/* Question mark */}
         <path
           d="M11.8 11.5C12.15 9.95 13.35 9 15 9C16.9 9 18.2 10.2 18.2 11.85C18.2 13.25 17.35 14.1 16.05 14.85C15.1 15.4 14.7 16.1 14.7 17.2"
           stroke="currentColor"
@@ -103,7 +101,12 @@ function FeatureIcon({ type }: { type: string }) {
           strokeLinecap="round"
         />
 
-        <circle cx="14.7" cy="20.3" r="1.2" fill="currentColor" />
+        <circle
+          cx="14.7"
+          cy="20.3"
+          r="1.2"
+          fill="currentColor"
+        />
       </svg>
     );
   }
@@ -129,7 +132,12 @@ function FeatureIcon({ type }: { type: string }) {
         strokeWidth="2.4"
         strokeLinecap="round"
       />
-      <circle cx="14" cy="19" r="1.3" fill="currentColor" />
+      <circle
+        cx="14"
+        cy="19"
+        r="1.3"
+        fill="currentColor"
+      />
     </svg>
   );
 }
@@ -161,9 +169,10 @@ export default function Accessibility() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-stone-100 py-20 sm:py-24"
+      className="w-full overflow-hidden bg-stone-100 py-20 font-['Space_Grotesk'] sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-16 xl:px-36">
+
         {/* Section Heading */}
         <div
           className={`transition-all duration-700 ease-out ${
@@ -176,7 +185,7 @@ export default function Accessibility() {
             Accessibility
           </p>
 
-          <h2 className="mt-3.5 max-w-[600px] text-3xl font-bold leading-10 tracking-tight text-zinc-900 sm:text-4xl">
+          <h2 className="mt-3.5 max-w-[600px] text-3xl font-bold leading-[1.08] tracking-tight text-zinc-900 sm:text-4xl lg:text-[46px]">
             Assistance, matched to your trip
           </h2>
         </div>
@@ -189,16 +198,18 @@ export default function Accessibility() {
               : "translate-y-10 opacity-0"
           }`}
         >
+
           {/* Left Content */}
           <div className="flex flex-col justify-center">
-            <p className="max-w-[620px] text-base leading-6 text-zinc-600">
+
+            <p className="max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
               Where supported, you can declare assistance requirements — like
               wheelchair access or a service animal — and we'll match them
               against real vehicle, driver and fleet capability, not a single
               checkbox.
             </p>
 
-            <p className="mt-6 max-w-[620px] text-base leading-6 text-zinc-600">
+            <p className="mt-6 max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
               You can also set communication preferences for how your driver
               reaches you. What's actually available depends on your trip and
               market — we'll always show you clearly what's supported before
@@ -206,7 +217,10 @@ export default function Accessibility() {
             </p>
 
             <div className="mt-7">
-              <button className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0">
+              <button
+                type="button"
+                className="rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0 sm:text-base"
+              >
                 Ride options
               </button>
             </div>
@@ -226,6 +240,7 @@ export default function Accessibility() {
                   transitionDelay: `${index * 120}ms`,
                 }}
               >
+
                 {/* Icon */}
                 <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-emerald-50 text-blue-600 transition-all duration-300 group-hover:scale-105 group-hover:bg-emerald-100">
                   <FeatureIcon type={feature.icon} />
@@ -237,12 +252,14 @@ export default function Accessibility() {
                 </h3>
 
                 {/* Description */}
-                <p className="mt-1 text-xs leading-5 text-zinc-600">
+                <p className="mt-1 text-xs font-normal leading-5 text-zinc-600">
                   {feature.description}
                 </p>
+
               </div>
             ))}
           </div>
+
         </div>
       </div>
     </section>

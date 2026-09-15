@@ -30,7 +30,7 @@ export default function Confirmation() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#F5F5F4] py-12 sm:py-16 lg:py-20"
+      className="w-full bg-[#F5F5F4] py-12 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1152px] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -41,11 +41,11 @@ export default function Confirmation() {
               : "translate-y-8 opacity-0"
           }`}
         >
-          <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500 font-['Inter']">
+          <span className="text-xs font-semibold uppercase leading-5 tracking-tight text-zinc-500">
             CONFIRMATION
           </span>
 
-          <h2 className="mt-3.5 max-w-[560px] text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10 font-['Inter']">
+          <h2 className="mt-3.5 max-w-[560px] text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl sm:leading-10">
             Your request has been received
           </h2>
         </div>
@@ -67,12 +67,12 @@ export default function Confirmation() {
           </div>
 
           {/* Case Reference */}
-          <h3 className="pt-3 text-center text-xl font-bold leading-8 text-zinc-900 font-['Inter']">
+          <h3 className="pt-3 text-center text-xl font-bold leading-8 text-zinc-900">
             Case ref — example only
           </h3>
 
           {/* Confirmation Message */}
-          <p className="pb-3.5 text-center text-xs font-normal leading-5 text-zinc-500 font-['Inter']">
+          <p className="pb-3.5 text-center text-xs font-normal leading-5 text-zinc-500">
             Accepted just now · A confirmation is sent to your selected
             contact method
           </p>
@@ -80,11 +80,11 @@ export default function Confirmation() {
           {/* Next Step */}
           <div className="w-full max-w-[460px] rounded-[10px] bg-[#F5F5F4] px-4 py-3.5">
             <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-bold uppercase leading-4 tracking-tight text-zinc-500 font-['Inter']">
+              <span className="text-xs font-bold uppercase leading-4 tracking-tight text-zinc-500">
                 NEXT STEP
               </span>
 
-              <p className="text-sm font-normal leading-5 text-zinc-600 font-['Inter']">
+              <p className="text-sm font-normal leading-5 text-zinc-600">
                 We&apos;ll follow up using your preferred contact method. A
                 case reference like this only appears after your request is
                 actually accepted — never shown in advance.

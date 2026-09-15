@@ -163,7 +163,7 @@ export default function Safety() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-gray-950 py-16 sm:py-20 lg:py-24"
+      className="w-full overflow-hidden bg-gray-950 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">

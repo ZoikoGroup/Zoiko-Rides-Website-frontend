@@ -31,19 +31,30 @@ export default function StartDriving() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#101827]"
+      className="relative overflow-hidden"
+      style={{
+        backgroundImage: "url('/images/start-driving/hero.jpeg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
     >
-      {/* Background */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[#101827]" />
+      {/* =====================================================
+          DARK LEFT SHADOW
+          Strong on the left and fades completely toward right.
+      ===================================================== */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(16,24,39,0.98) 0%, rgba(16,24,39,0.90) 22%, rgba(16,24,39,0.65) 40%, rgba(16,24,39,0.20) 58%, rgba(16,24,39,0) 75%)",
+        }}
+      />
 
-        <div className="absolute inset-0 bg-gradient-to-br from-zinc-900/30 via-zinc-900/5 via-[38%] to-zinc-900/90" />
-
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(30,64,175,0.12),transparent_45%)]" />
-      </div>
-
-      {/* Content */}
-      <div className="relative mx-auto flex min-h-[650px] w-full max-w-[1280px] items-center px-5 py-14 sm:px-8 md:px-10 lg:px-12 xl:px-0">
+      {/* =====================================================
+          CONTENT
+      ===================================================== */}
+      <div className="relative z-10 mx-auto flex min-h-[650px] w-full max-w-[1280px] items-center px-5 py-14 sm:px-8 md:px-10 lg:px-12 xl:px-0">
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_510px] lg:gap-14">
 
           {/* LEFT CONTENT */}
@@ -129,7 +140,6 @@ export default function StartDriving() {
           >
             <AreaCheckCard />
           </div>
-
         </div>
       </div>
     </section>
@@ -169,8 +179,6 @@ function AreaCheckCard() {
     if (!isAvailable) return;
 
     console.log("Selected city:", city);
-
-    // Add your navigation/API logic here
   };
 
   return (
@@ -197,8 +205,6 @@ function AreaCheckCard() {
         </label>
 
         <div className="group/input flex min-h-[46px] items-center rounded-[10px] border border-stone-200 bg-white px-4 transition-all duration-300 hover:border-blue-400 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/10">
-
-          {/* Search Icon */}
           <svg
             width="14"
             height="14"
@@ -232,7 +238,6 @@ function AreaCheckCard() {
             className="w-full bg-transparent text-sm leading-6 text-zinc-900 outline-none placeholder:text-gray-400"
           />
 
-          {/* Clear */}
           {city && (
             <button
               type="button"

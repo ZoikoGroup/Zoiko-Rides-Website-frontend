@@ -30,7 +30,7 @@ export default function SafetyAlert() {
   return (
     <section
       ref={sectionRef}
-      className="w-full border-y border-yellow-500/30 bg-gradient-to-r from-yellow-950 to-zinc-900 py-8 sm:py-9"
+      className="w-full border-y border-yellow-500/30 bg-gradient-to-r from-yellow-950 to-zinc-900 py-8 font-['Space_Grotesk'] sm:py-9"
     >
       <div className="mx-auto flex w-full max-w-[1152px] flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8">
         {/* Left Content */}
@@ -51,11 +51,11 @@ export default function SafetyAlert() {
 
           {/* Text */}
           <div className="max-w-[560px]">
-            <h2 className="text-base font-bold leading-6 text-white sm:text-lg font-['Inter']">
+            <h2 className="text-base font-bold leading-6 text-white sm:text-lg">
               Immediate safety concern or active-trip emergency?
             </h2>
 
-            <p className="mt-1.5 text-sm font-normal leading-5 text-orange-300 font-['Inter']">
+            <p className="mt-1.5 text-sm font-normal leading-5 text-orange-300">
               This is a separate, priority path — it bypasses general support
               routing and stays available even if general Business Support is
               degraded.
@@ -66,7 +66,7 @@ export default function SafetyAlert() {
         {/* CTA */}
         <a
           href="/safety"
-          className={`inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-yellow-500 px-6 py-3 text-center text-sm font-bold text-orange-950 transition-all duration-500 hover:-translate-y-0.5 hover:bg-yellow-400 hover:shadow-lg sm:text-base font-['Inter'] ${
+          className={`inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-yellow-500 px-6 py-3 text-center text-sm font-bold text-orange-950 transition-all duration-500 hover:-translate-y-0.5 hover:bg-yellow-400 hover:shadow-lg sm:text-base ${
             visible
               ? "translate-x-0 opacity-100"
               : "translate-x-6 opacity-0"

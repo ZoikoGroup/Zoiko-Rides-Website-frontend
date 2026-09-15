@@ -46,7 +46,7 @@ export default function GovernCosts() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-white py-14 sm:py-16 lg:py-20"
+      className="w-full bg-white py-14 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto flex w-full max-w-[1760px] flex-col gap-9 px-5 sm:px-8 lg:px-12 xl:px-20 2xl:px-36">
         {/* Heading */}
