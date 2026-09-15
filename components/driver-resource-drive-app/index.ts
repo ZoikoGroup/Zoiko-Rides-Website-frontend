@@ -1,0 +1,10 @@
+export { DriverAppHeroSection } from "./DriverAppHeroSection";
+export { WhatDriverAppIsSection } from "./WhatDriverAppIsSection";
+export { GetReadyBeforeOnlineSection } from "./GetReadyBeforeOnlineSection";
+export { ControlAvailabilitySection } from "./ControlAvailabilitySection";
+export { HowDriverAppWorksSection } from "./HowDriverAppWorksSection";
+export { UnderstandEarningsSection } from "./UnderstandEarningsSection";
+export { SafetyAndAccountProtectionsSection } from "./SafetyAndAccountProtectionsSection";
+export { GetDriverAppDownloadSection } from "./GetDriverAppDownloadSection";
+export { DriverAppFaqSection } from "./DriverAppFaqSection";
+export { DriverAppFinalCtaSection } from "./DriverAppFinalCtaSection";
