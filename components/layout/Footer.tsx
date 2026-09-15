@@ -48,14 +48,14 @@ const COLUMNS: FooterColumn[] = [
     links: [
       { label: "Start driving", href: "/drive" },
       { label: "How driving works", href: "/drive/how-it-works" },
-      { label: "Application", href: "/drive/apply" },
+      { label: "Application", href: "/drive-application" },
       { label: "Requirements", href: "/driver-requirements" },
     ],
   },
   {
     title: "DRIVER RESOURCES",
     links: [
-      { label: "Driver app", href: "/drive/app" },
+      { label: "Driver app", href: "/driver-resource-drive-app" },
       { label: "Safety", href: "/safety/driver-safety" },
       { label: "Earnings & payments", href: "/earnings-and-payments" },
       { label: "Account", href: "/drive/account" },
@@ -77,10 +77,10 @@ const COLUMNS: FooterColumn[] = [
     links: [
       { label: "Business overview", href: "/business-overview" },
       { label: "Employee travel", href: "/business/employee-travel" },
-      { label: "Guest travel", href: "/business/guest-travel" },
-      { label: "Airport travel", href: "/business/airport-travel" },
+      { label: "Guest travel", href: "/business-guest-travel" },
+      { label: "Airport travel", href: "/business-airport-travel" },
       { label: "Support", href: "/business/support" },
-      { label: "Talk to sales", href: "/business/contact-sales" },
+      { label: "Talk to sales", href: "/business-talk-to-sales" },
     ],
   },
   {

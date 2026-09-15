@@ -92,7 +92,7 @@ export default function ReqGlance() {
         </div>
 
         {/* Cards */}
-        <div className="mt-8 grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-8 grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
           {requirements.map((item, index) => (
             <article
               key={item.title}
@@ -129,24 +129,6 @@ export default function ReqGlance() {
           ))}
         </div>
       </div>
-
-      <style jsx>{`
-        .font-inter {
-          font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-            BlinkMacSystemFont, "Segoe UI", sans-serif;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .requirement-card,
-          .requirements-heading,
-          .requirements-description,
-          .requirement-card img {
-            transition: none !important;
-            animation: none !important;
-            transform: none !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

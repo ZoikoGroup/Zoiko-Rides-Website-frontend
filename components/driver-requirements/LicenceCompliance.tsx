@@ -112,13 +112,14 @@ export default function LicenceCompliance() {
           }}
         >
           {/* Saved Info Icon */}
-          <div className="flex size-8 shrink-0 items-center justify-center">
-            <img
-              src="/images/driver-requirements/info.png"
-              alt=""
-              className="size-8 object-contain"
-            />
-          </div>
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#245DFF]">
+  <img 
+    src="/images/driver-requirements/info.png" 
+    alt="" 
+    className="size-5 object-contain" 
+  />
+</div>
+
 
           {/* Information Text */}
           <div className="flex flex-1 flex-col">
@@ -130,33 +131,6 @@ export default function LicenceCompliance() {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .font-inter {
-          font-family:
-            Inter,
-            ui-sans-serif,
-            system-ui,
-            -apple-system,
-            BlinkMacSystemFont,
-            "Segoe UI",
-            sans-serif;
-        }
-
-        .reveal.revealed {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .reveal,
-          .reveal.revealed {
-            opacity: 1;
-            transform: none;
-            transition: none !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }

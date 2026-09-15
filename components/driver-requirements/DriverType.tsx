@@ -166,39 +166,6 @@ export default function DriverType() {
         </div>
       </div>
 
-      {/* ===========================================================
-          ANIMATION
-      =========================================================== */}
-      <style jsx>{`
-        .font-inter {
-          font-family:
-            Inter,
-            ui-sans-serif,
-            system-ui,
-            -apple-system,
-            BlinkMacSystemFont,
-            "Segoe UI",
-            sans-serif;
-        }
-
-        .driver-type-reveal.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .driver-type-reveal,
-          .driver-type-reveal.is-visible {
-            opacity: 1;
-            transform: none;
-            transition: none !important;
-          }
-
-          .group:hover {
-            transform: none !important;
-          }
-        }
-      `}</style>
     </section>
   );
 }
