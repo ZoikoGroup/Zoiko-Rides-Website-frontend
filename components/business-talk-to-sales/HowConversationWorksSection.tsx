@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 "use client";
 
 const processSteps = [
@@ -64,7 +65,8 @@ const assurances = [
 
 export default function HowConversationWorksSection() {
   return (
-    <section className="w-full bg-[#F8FAFC] py-16 sm:py-20 md:py-24">
+    <ScrollReveal>
+<section className="w-full bg-[#F8FAFC] py-16 sm:py-20 md:py-24">
       <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[800px] flex-col items-start gap-3">
@@ -95,7 +97,10 @@ export default function HowConversationWorksSection() {
                 {step.description}
               </p>
             </div>
-          ))}
+          )
+  </ScrollReveal>
+  );
+}
         </div>
 
         {/* 4 Assurances Footer Row */}
