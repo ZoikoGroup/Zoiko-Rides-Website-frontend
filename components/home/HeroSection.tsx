@@ -5,20 +5,24 @@ import {
   ArrowRight,
   Calendar,
   Car,
+  CarFrontIcon,
   Clock,
   Flag,
   Locate,
+  LocateFixed,
   Lock,
   MapPin,
   Shield,
+  ShieldCheck,
+  UserRound,
   Users,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const TRUST_BADGES = [
-  { Icon: Shield, title: "Safe", subtitle: "Always" },
+  { Icon: ShieldCheck, title: "Safe", subtitle: "Always" },
   { Icon: Clock, title: "Reliable", subtitle: "Every time" },
-  { Icon: Users, title: "People", subtitle: "First" },
+  { Icon: UserRound, title: "People", subtitle: "First" },
 ];
 
 export function HeroSection() {
@@ -89,7 +93,7 @@ export function HeroSection() {
                     type="button"
                     className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-blue transition-colors hover:text-brand-navy"
                   >
-                    <Locate className="h-3 w-3" />
+                    <LocateFixed className="h-3 w-3" />
                     Use current location
                   </button>
                 </div>
@@ -118,7 +122,7 @@ export function HeroSection() {
                       : "border-transparent bg-[#F5F4F1] text-brand-navy/50"
                   }`}
                 >
-                  <Car className="h-4 w-4" />
+                  <CarFrontIcon className="h-4 w-4" />
                   Ride now
                 </button>
                 <button

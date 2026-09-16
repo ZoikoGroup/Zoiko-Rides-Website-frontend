@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function StartConversationFormSection() {
   const [formData, setFormData] = useState({
@@ -24,7 +25,8 @@ export default function StartConversationFormSection() {
   };
 
   return (
-    <section id="start-conversation" className="w-full bg-white py-16 sm:py-20 md:py-24">
+    <ScrollReveal>
+<section id="start-conversation" className="w-full bg-white py-16 sm:py-20 md:py-24">
       <div className="mx-auto flex w-full max-w-[1360px] flex-col items-center gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[700px] flex-col items-center gap-3 text-center">
@@ -56,7 +58,10 @@ export default function StartConversationFormSection() {
               </p>
               <button
                 type="button"
-                onClick={() => setSubmitted(false)}
+                onClick={() => setSubmitted(false
+  </ScrollReveal>
+  );
+}
                 className="mt-2 text-sm font-semibold text-blue-600 underline hover:text-blue-700"
               >
                 Submit another inquiry

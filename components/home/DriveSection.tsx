@@ -47,7 +47,7 @@ export function DriveSection() {
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-white/70">DriverX — online</p>
                 <span className="flex h-5 w-9 items-center rounded-full bg-emerald-500 p-0.5">
-                  <span className="h-4 w-4 rounded-full bg-white" />
+                  <span className="h-4 w-4 rounded-full   bg-white" />
                 </span>
               </div>
               <p className="mt-4 font-semibold text-white">Trip request</p>

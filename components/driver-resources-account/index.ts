@@ -1,0 +1,12 @@
+export { default as DriverAccountHeroSection } from "./DriverAccountHeroSection";
+export { default as WhatDoYouNeedHelpWithSection } from "./WhatDoYouNeedHelpWithSection";
+export { default as HowDriverAccountFitsTogetherSection } from "./HowDriverAccountFitsTogetherSection";
+export { default as ProfileAndContactInfoSection } from "./ProfileAndContactInfoSection";
+export { default as IdentityVerificationSection } from "./IdentityVerificationSection";
+export { default as LicenceComplianceTrainingSection } from "./LicenceComplianceTrainingSection";
+export { default as VehicleAndReadinessSection } from "./VehicleAndReadinessSection";
+export { default as SecurityDevicesAccessSection } from "./SecurityDevicesAccessSection";
+export { default as RestrictionsAdverseActionsSection } from "./RestrictionsAdverseActionsSection";
+export { default as PrivacyConsentDataRightsSection } from "./PrivacyConsentDataRightsSection";
+export { default as DriverAccountFaqSection } from "./DriverAccountFaqSection";
+export { default as DriverAccountFinalCtaSection } from "./DriverAccountFinalCtaSection";
