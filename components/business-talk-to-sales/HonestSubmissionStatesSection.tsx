@@ -52,20 +52,19 @@ const submissionStates = [
 
 export default function HonestSubmissionStatesSection() {
   return (
-    <ScrollReveal>
-<section className="relative w-full overflow-hidden bg-[#0A1128] py-16 sm:py-20 md:py-24">
+    <section className="relative w-full overflow-hidden bg-[#0A1128] py-16 sm:py-20 md:py-24">
       {/* Background Image with Dark Navy Overlay */}
       <div className="pointer-events-none absolute inset-0">
         <Image
           src="/images/business-talk-to-sales/Background.png"
           alt=""
           fill
-          className="object-cover "
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-[#0A1128]/85" />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="relative mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[800px] flex-col items-start gap-3">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-blue-400">
@@ -97,10 +96,7 @@ export default function HonestSubmissionStatesSection() {
                 </p>
               </div>
             </div>
-          )
-  </ScrollReveal>
-  );
-}
+          ))}
         </div>
 
         {/* Disclaimer Callout */}
@@ -113,7 +109,7 @@ export default function HonestSubmissionStatesSection() {
             Retrying after a network issue or double-clicking submit never creates two enquiries. We never promise a response time, meeting or demo on this page.
           </p>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -1,5 +1,6 @@
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
 "use client";
+
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const excludedDataTags = [
   "Traveler names",
@@ -11,9 +12,8 @@ const excludedDataTags = [
 
 export default function DataBoundaryNoticeSection() {
   return (
-    <ScrollReveal>
-<section className="w-full bg-white py-12 sm:py-16">
-      <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-16">
+    <section className="w-full bg-white py-12 sm:py-16">
+      <ScrollReveal className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col items-start gap-5 rounded-[20px] border border-blue-100 bg-[#E5F2F8] p-6 shadow-xs sm:p-8 md:flex-row md:items-center">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm">
             <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -39,14 +39,11 @@ export default function DataBoundaryNoticeSection() {
                 >
                   {tag}
                 </span>
-              )
-  </ScrollReveal>
-  );
-}
+              ))}
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
