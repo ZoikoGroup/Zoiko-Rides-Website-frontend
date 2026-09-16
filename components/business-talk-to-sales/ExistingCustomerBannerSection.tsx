@@ -2,14 +2,11 @@
 
 import { Clock } from "lucide-react";
 import Link from "next/link";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function ExistingCustomerBannerSection() {
   return (
     <section className="w-full bg-[#F5F4F1] py-10 sm:py-14">
-      
-      <ScrollReveal className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-16">
-
+      <div className="mx-auto max-w-[1360px] px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col items-center justify-between gap-6 rounded-[20px] border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:p-8">
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -36,7 +33,7 @@ export default function ExistingCustomerBannerSection() {
             </Link>
           </div>
         </div>
-            </ScrollReveal>
+      </div>
     </section>
   );
 }

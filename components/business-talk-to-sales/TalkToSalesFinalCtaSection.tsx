@@ -2,14 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function TalkToSalesFinalCtaSection() {
   return (
     <section className="w-full bg-white pb-20 pt-8 sm:pb-28">
-      
-      <ScrollReveal className="mx-auto max-w-[1100px] px-6 sm:px-10">
-
+      <div className="mx-auto max-w-[1100px] px-6 sm:px-10">
         <div className="relative overflow-hidden rounded-3xl bg-[#0A1128] px-8 py-16 text-center text-white shadow-2xl sm:px-16 md:py-20">
           {/* Background Texture / Gradient Image */}
           <div className="pointer-events-none absolute inset-0 ">
@@ -45,7 +42,7 @@ export default function TalkToSalesFinalCtaSection() {
             </div>
           </div>
         </div>
-            </ScrollReveal>
+      </div>
     </section>
   );
 }

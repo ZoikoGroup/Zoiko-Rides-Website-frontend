@@ -1,30 +1,30 @@
 import Image from "next/image";
+import { Car, CheckCircle2, ChevronRight, Compass, FileText, MapPin } from "lucide-react";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { ChevronRight } from "lucide-react";
 
 const STEPS = [
   {
-    Icon: "/images/home/SVG (2).png",
+    Icon: MapPin,
     title: "Enter trip details",
     description: "Pickup, destination, and when you need your ride.",
   },
   {
-    Icon: "/images/home/SVG (3).png",
+    Icon: Car,
     title: "See ride options",
     description: "View available ride types, ETA and prices upfront.",
   },
   {
-    Icon: "/images/home/SVG (4).png",
+    Icon: FileText,
     title: "Choose your ride",
     description: "Select the option that fits your needs.",
   },
   {
-    Icon: "/images/home/SVG (5).png",
+    Icon: Compass,
     title: "Request or schedule",
     description: "Request a ride now or schedule for later.",
   },
   {
-    Icon: "/images/home/SVG (6).png",
+    Icon: CheckCircle2,
     title: "You're all set",
     description: "Track your ride in real time. We've got you.",
   },
@@ -35,7 +35,7 @@ function StepCard({ Icon, title, description, index }: (typeof STEPS)[number] & 
     <div className="flex items-start gap-4 lg:flex-col lg:items-start lg:gap-0">
       <div className="relative shrink-0">
         <div className="flex h-14 w-14 items-center justify-center rounded-full border border-brand-navy/10 bg-white text-brand-blue">
-          <img className="h-6 w-6"  src={Icon}/>
+          <Icon className="h-6 w-6" />
         </div>
         <span className="absolute -left-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-brand-blue text-xs font-bold text-white">
           {index + 1}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const discussionTopics = [
   {
@@ -71,8 +70,7 @@ export default function WhatCanWeDiscussSection() {
   const [selectedTopic, setSelectedTopic] = useState<string>("employee-travel");
 
   return (
-    <ScrollReveal>
-<section className="w-full bg-white py-16 sm:py-20 md:py-24">
+    <section className="w-full bg-white py-16 sm:py-20 md:py-24">
       <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[800px] flex-col items-start gap-3">
@@ -94,10 +92,7 @@ export default function WhatCanWeDiscussSection() {
             return (
               <div
                 key={topic.id}
-                onClick={() => setSelectedTopic(topic.id
-  </ScrollReveal>
-  );
-}
+                onClick={() => setSelectedTopic(topic.id)}
                 className={`flex cursor-pointer flex-col justify-start rounded-2xl p-6 transition-all duration-200 ${
                   isSelected
                     ? "border-2 border-blue-600 bg-blue-50/40 shadow-md ring-2 ring-blue-600/20"

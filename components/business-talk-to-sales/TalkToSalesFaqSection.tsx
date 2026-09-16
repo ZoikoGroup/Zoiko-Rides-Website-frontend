@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const faqs = [
   {
@@ -49,8 +48,7 @@ export default function TalkToSalesFaqSection() {
   };
 
   return (
-    <ScrollReveal>
-<section className="w-full bg-white py-16 sm:py-20 md:py-24">
+    <section className="w-full bg-white py-16 sm:py-20 md:py-24">
       <div className="mx-auto flex w-full max-w-[1020px] flex-col items-center gap-12 px-6 sm:px-10">
         {/* Header */}
         <div className="flex flex-col items-center gap-3 text-center">
@@ -70,10 +68,7 @@ export default function TalkToSalesFaqSection() {
               <div key={index} className="w-full">
                 <button
                   type="button"
-                  onClick={() => toggleFaq(index
-  </ScrollReveal>
-  );
-}
+                  onClick={() => toggleFaq(index)}
                   className="flex w-full items-center justify-between py-6 text-left transition-colors duration-150 hover:text-blue-600"
                 >
                   <span className="font-sans text-base font-semibold text-gray-900 sm:text-lg">
