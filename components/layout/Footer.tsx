@@ -47,7 +47,7 @@ const COLUMNS: FooterColumn[] = [
     title: "DRIVE",
     links: [
       { label: "Start driving", href: "/drive" },
-      { label: "How driving works", href: "/drive-how-driving-works" },
+      { label: "How driving works", href: "/drive/how-it-works" },
       { label: "Application", href: "/drive-application" },
       { label: "Requirements", href: "/driver-requirements" },
     ],
@@ -56,9 +56,9 @@ const COLUMNS: FooterColumn[] = [
     title: "DRIVER RESOURCES",
     links: [
       { label: "Driver app", href: "/driver-resource-drive-app" },
-      { label: "Safety", href: "/driver-resources-safety" },
+      { label: "Safety", href: "/safety/driver-safety" },
       { label: "Earnings & payments", href: "/earnings-and-payments" },
-      { label: "Account", href: "/driver-resources-account" },
+      { label: "Account", href: "/drive/account" },
       { label: "Support", href: "/drive/support" },
     ],
   },
@@ -67,7 +67,7 @@ const COLUMNS: FooterColumn[] = [
     links: [
       { label: "Fleet operators", href: "/fleet-operators" },
       { label: "Transport partners", href: "/transport-partners" },
-      { label: "Requirements", href: "/fleet-and-partner-requirements" },
+      { label: "Requirements", href: "/drive/fleets/requirements" },
       { label: "Enquiries", href: "/fleet-enquiries" },
       { label: "Support", href: "/fleet-and-partner-support" },
     ],
@@ -76,7 +76,7 @@ const COLUMNS: FooterColumn[] = [
     title: "BUSINESS",
     links: [
       { label: "Business overview", href: "/business-overview" },
-      { label: "Employee travel", href: "/business-employee-travel" },
+      { label: "Employee travel", href: "/business/employee-travel" },
       { label: "Guest travel", href: "/business-guest-travel" },
       { label: "Airport travel", href: "/business-airport-travel" },
       { label: "Support", href: "/business/support" },
@@ -87,8 +87,8 @@ const COLUMNS: FooterColumn[] = [
     title: "SAFETY & ACCESSIBILITY",
     links: [
       { label: "Safety overview", href: "/safety" },
-      { label: "Rider safety", href: "/rider-safety" },
-      { label: "Driver safety", href: "/driver-safety" },
+      { label: "Rider safety", href: "/safety/rider-safety" },
+      { label: "Driver safety", href: "/safety/driver-safety" },
       { label: "Accessibility", href: "/legal/accessibility" },
       { label: "Community guidelines", href: "/safety/community-guidelines" },
       { label: "Report an issue", href: "/safety/report" },
@@ -97,7 +97,7 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "WHERE WE RIDE",
     links: [
-      { label: "Launch market", href: "/where-we-ride-launch-market" },
+      { label: "Launch market", href: "/locations/launch-market" },
       { label: "Coverage area", href: "/locations" },
       { label: "Airports", href: "/ride/airport" },
       { label: "Ride locally", href: "/locations/ride" },
