@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const submissionStates = [
   {
