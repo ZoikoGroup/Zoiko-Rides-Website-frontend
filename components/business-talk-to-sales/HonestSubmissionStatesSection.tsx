@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const submissionStates = [
   {
@@ -51,7 +52,8 @@ const submissionStates = [
 
 export default function HonestSubmissionStatesSection() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#0A1128] py-16 sm:py-20 md:py-24">
+    <ScrollReveal>
+<section className="relative w-full overflow-hidden bg-[#0A1128] py-16 sm:py-20 md:py-24">
       {/* Background Image with Dark Navy Overlay */}
       <div className="pointer-events-none absolute inset-0">
         <Image
@@ -95,7 +97,10 @@ export default function HonestSubmissionStatesSection() {
                 </p>
               </div>
             </div>
-          ))}
+          )
+  </ScrollReveal>
+  );
+}
         </div>
 
         {/* Disclaimer Callout */}
