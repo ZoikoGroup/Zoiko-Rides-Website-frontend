@@ -1,0 +1,10 @@
+export { default as HeroSection } from "./HeroSection";
+export { default as CoverageCheckerSection } from "./CoverageCheckerSection";
+export { default as PublishedAreasSection } from "./PublishedAreasSection";
+export { default as HowCoverageWorksSection } from "./HowCoverageWorksSection";
+export { default as BoundariesSpecialAreasSection } from "./BoundariesSpecialAreasSection";
+export { default as CoverageStatusAndChangesSection } from "./CoverageStatusAndChangesSection";
+export { default as NextStepsSection } from "./NextStepsSection";
+export { default as FaqSection } from "./FaqSection";
+export { default as SupportTrustSection } from "./SupportTrustSection";
+export { default as RelatedDestinationsSection } from "./RelatedDestinationsSection";
