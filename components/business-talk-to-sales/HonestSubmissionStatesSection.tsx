@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const submissionStates = [
   {
@@ -58,12 +59,12 @@ export default function HonestSubmissionStatesSection() {
           src="/images/business-talk-to-sales/Background.png"
           alt=""
           fill
-          className="object-cover "
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-[#0A1128]/85" />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="relative mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[800px] flex-col items-start gap-3">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-blue-400">
@@ -108,7 +109,7 @@ export default function HonestSubmissionStatesSection() {
             Retrying after a network issue or double-clicking submit never creates two enquiries. We never promise a response time, meeting or demo on this page.
           </p>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

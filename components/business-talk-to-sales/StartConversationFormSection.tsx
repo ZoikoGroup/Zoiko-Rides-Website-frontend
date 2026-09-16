@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function StartConversationFormSection() {
   const [formData, setFormData] = useState({
@@ -25,7 +26,7 @@ export default function StartConversationFormSection() {
 
   return (
     <section id="start-conversation" className="w-full bg-white py-16 sm:py-20 md:py-24">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col items-center gap-10 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col items-center gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[700px] flex-col items-center gap-3 text-center">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -57,7 +58,7 @@ export default function StartConversationFormSection() {
               <button
                 type="button"
                 onClick={() => setSubmitted(false)}
-                className="mt-2 text-sm font-semibold text-blue-600 underline hover:text-blue-700"
+                className="mt-2 text-sm font-semibold text-blue-600 underline hover:text-blue-700 cursor-pointer"
               >
                 Submit another inquiry
               </button>
@@ -171,14 +172,14 @@ export default function StartConversationFormSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-blue-600 py-3.5 font-sans text-base font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 disabled:opacity-70"
+                className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-blue-600 py-3.5 font-sans text-base font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 disabled:opacity-70 cursor-pointer"
               >
                 {isSubmitting ? "Sending..." : "Start the conversation"}
               </button>
             </form>
           )}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

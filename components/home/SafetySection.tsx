@@ -28,7 +28,7 @@ const SAFETY_ITEMS = [
 
 export function SafetySection() {
   return (
-    <section className="bg-brand-navy text-white">
+    <section className="bg-black text-white">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <ScrollReveal>
           <p className="font-heading text-xs font-semibold uppercase tracking-widest text-white/50">
@@ -49,7 +49,7 @@ export function SafetySection() {
             {SAFETY_ITEMS.map(({ Icon, title, description }, index) => (
               <ScrollReveal key={title} delay={0.15 + index * 0.08}>
                 <div className="h-full rounded-2xl bg-white/5 p-6 transition-colors duration-300 hover:bg-white/10">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-blue/20 text-brand-blue">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-blue">
                     <Icon className="h-5 w-5" />
                   </span>
                   <p className="mt-4 font-semibold text-white">{title}</p>

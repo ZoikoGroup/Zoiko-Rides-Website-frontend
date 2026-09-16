@@ -1,9 +1,11 @@
 "use client";
 
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
+
 export default function OnlyIfRelevantSection() {
   return (
     <section className="w-full bg-[#F5F4F1] py-16 sm:py-20 md:py-24">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[800px] flex-col items-start gap-3">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -51,7 +53,7 @@ export default function OnlyIfRelevantSection() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
