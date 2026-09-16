@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function TalkToSalesHeroSection() {
   return (
@@ -10,7 +11,9 @@ export default function TalkToSalesHeroSection() {
       <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-indigo-600/10 blur-3xl" />
 
-      <div className="relative mx-auto flex w-full max-w-[1360px] flex-col items-center justify-between gap-12 px-6 sm:px-10 lg:flex-row lg:gap-14 lg:px-16">
+      
+      <ScrollReveal className="relative mx-auto flex w-full max-w-[1360px] flex-col items-center justify-between gap-12 px-6 sm:px-10 lg:flex-row lg:gap-14 lg:px-16">
+
         {/* Left Column: Heading & CTAs */}
         <div className="flex flex-1 flex-col items-start gap-4">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-orange-300">
@@ -59,7 +62,7 @@ export default function TalkToSalesHeroSection() {
             sizes="(max-width: 1024px) 100vw, 560px"
           />
         </div>
-      </div>
+            </ScrollReveal>
     </section>
   );
 }
