@@ -1,0 +1,12 @@
+export { TermsHeroSection } from "./TermsHeroSection";
+export { TermsOverviewSection } from "./TermsOverviewSection";
+export { TermsApplicabilitySection } from "./TermsApplicabilitySection";
+export { TermsAccountsConsentSection } from "./TermsAccountsConsentSection";
+export { TermsRideBookingSection } from "./TermsRideBookingSection";
+export { TermsPaymentReceiptsSection } from "./TermsPaymentReceiptsSection";
+export { TermsCancellationRemediesSection } from "./TermsCancellationRemediesSection";
+export { TermsSafetyConductSection } from "./TermsSafetyConductSection";
+export { TermsPrivacyCookiesDataSection } from "./TermsPrivacyCookiesDataSection";
+export { TermsIpLiabilitySection } from "./TermsIpLiabilitySection";
+export { TermsChangesVersionHistorySection } from "./TermsChangesVersionHistorySection";
+export { TermsFaqSection } from "./TermsFaqSection";

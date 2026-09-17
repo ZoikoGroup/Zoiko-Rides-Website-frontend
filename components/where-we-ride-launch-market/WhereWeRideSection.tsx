@@ -71,7 +71,7 @@ export function WhereWeRideSection() {
               {
                 title: "Drive Locally",
                 image: "/images/where-we-ride-launch-market/Background (5).png",
-                href: "/start-driving",
+                href: "/where-we-ride-drive-locally",
               },
             ].map(({ title, image, href }) => (
               <Link key={title} href={href} className="group block">
