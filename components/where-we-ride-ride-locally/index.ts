@@ -1,0 +1,12 @@
+export { default as HeroSection } from "./HeroSection";
+export { default as CoverageCheckerSection } from "./CoverageCheckerSection";
+export { default as RideNowVsScheduleSection } from "./RideNowVsScheduleSection";
+export { default as PickupDestinationGuidanceSection } from "./PickupDestinationGuidanceSection";
+export { default as HowLocalRidesWorkSection } from "./HowLocalRidesWorkSection";
+export { default as AccessibilityAssistanceSection } from "./AccessibilityAssistanceSection";
+export { default as AccessibilityAssistanceMobileSection } from "./AccessibilityAssistanceMobileSection";
+export { default as TrustCardsSection } from "./TrustCardsSection";
+export { default as SafetyNetworkSection } from "./SafetyNetworkSection";
+export { default as FaqSection } from "./FaqSection";
+export { default as RelatedDestinationsSection } from "./RelatedDestinationsSection";
+export { default as FinalCtaSection } from "./FinalCtaSection";
