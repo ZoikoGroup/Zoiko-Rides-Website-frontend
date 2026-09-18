@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const FAQS = [
@@ -41,6 +42,10 @@ const FAQS = [
 export function WaitlistFaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  const toggleFaq = (idx: number) => {
+    setOpenIndex((prev) => (prev === idx ? null : idx));
+  };
+
   return (
     <section className="w-full bg-[#FBFCFF] px-6 py-20 lg:px-36">
       <div className="mx-auto flex w-full max-w-[900px] flex-col items-center gap-8">
@@ -51,48 +56,58 @@ export function WaitlistFaqSection() {
         </ScrollReveal>
 
         <div className="flex w-full flex-col gap-4">
-          {FAQS.map((faq, idx) => (
-            <ScrollReveal key={idx} delay={idx * 0.05}>
-              <div className="overflow-hidden rounded-2xl bg-white outline outline-1 outline-offset-[-1px] outline-gray-200">
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                  aria-expanded={openIndex === idx}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left"
-                >
-                  <span className="font-['Space_Grotesk'] text-base font-semibold text-gray-800">
-                    {faq.q}
-                  </span>
-                  <span
-                    className={`relative flex size-5 shrink-0 items-center justify-center text-blue-600 transition-transform duration-300 ${
-                      openIndex === idx ? "rotate-180" : ""
-                    }`}
+          {FAQS.map((faq, idx) => {
+            const isOpen = openIndex === idx;
+
+            return (
+              <ScrollReveal key={idx} delay={idx * 0.05}>
+                <div className="bg-white rounded-2xl border border-[#D1D3D8] overflow-hidden transition-colors shadow-xs">
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(idx)}
+                    className="flex w-full items-center justify-between gap-4 p-6 text-left cursor-pointer group"
+                    aria-expanded={isOpen}
                   >
-                    <svg
-                      className="size-4"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2}
+                    <span className="text-[#12131C] text-base font-semibold font-['Space_Grotesk'] group-hover:text-[#4A5FD9] transition-colors pr-4">
+                      {faq.q}
+                    </span>
+                    <span
+                      className={`flex size-7 shrink-0 items-center justify-center transition-transform duration-300 ${
+                        isOpen ? "rotate-180" : "rotate-0"
+                      }`}
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </span>
-                </button>
-                {openIndex === idx && (
-                  <div className="px-6 pb-6 pt-0">
-                    <p className="font-['Inter'] text-base leading-6 text-gray-500">
-                      {faq.a}
-                    </p>
-                  </div>
-                )}
-              </div>
-            </ScrollReveal>
-          ))}
+                      <svg
+                        width="12"
+                        height="8"
+                        viewBox="0 0 12 8"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path d="M6 8L0 0H12L6 8Z" fill="#12131C" />
+                      </svg>
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                      >
+                        <div className="px-6 pb-6 pt-0">
+                          <p className="text-slate-600 text-base font-['Inter'] leading-relaxed">
+                            {faq.a}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>
