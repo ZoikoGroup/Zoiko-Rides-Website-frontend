@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Plus, Minus } from "lucide-react";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const faqs = [
@@ -64,12 +63,10 @@ export function FaqSection() {
                     <span className="text-[#12131C] text-base font-semibold font-['Space_Grotesk'] group-hover:text-[#4A5FD9] transition-colors pr-4">
                       {faq.q}
                     </span>
-                    <span className="flex size-7 shrink-0 items-center justify-center text-[#4A5FD9]">
-                      {isOpen ? (
-                        <Minus className="size-5" />
-                      ) : (
-                        <Plus className="size-5" />
-                      )}
+                    <span className={`flex size-7 shrink-0 items-center justify-center transition-transform duration-300 ${isOpen ? "rotate-180" : "rotate-0"}`}>
+                      <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 8L0 0H12L6 8Z" fill="#12131C"/>
+                      </svg>
                     </span>
                   </button>
 

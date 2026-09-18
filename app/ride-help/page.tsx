@@ -1,27 +1,38 @@
+import type { Metadata } from "next";
 import {
-  ExampleArticle,
-  GoodToKnow,
-  Help,
-  Questions,
-  ReportIssue,
-  SafetyAlert,
-  StillNeedHelp,
-  Topics,
+  HelpCentreHero,
+  SafetyBanner,
+  HelpCategories,
   TripHelp,
-} from "@/components/ride-help";
+  HelpDirectory,
+  QuickHelp,
+  LostItemCta,
+  AccountHelp,
+  ReportIssueForm,
+  HelpCentreFaq,
+  StillStuckCta,
+} from "@/components/help-centre";
 
-export default function Page() {
+export const metadata: Metadata = {
+  title: "Help Centre | Zoiko Rides",
+  description:
+    "Find answers about rides, payments, lost items, accounts, accessibility and more.",
+};
+
+export default function RideHelpPage() {
   return (
     <main>
-      <Help />
-      <SafetyAlert />
-      <Topics />
+      <HelpCentreHero />
+      <SafetyBanner />
+      <HelpCategories />
       <TripHelp />
-      <ExampleArticle />
-      <ReportIssue />
-      <GoodToKnow />
-      <Questions />
-      <StillNeedHelp />
+      <HelpDirectory />
+      <QuickHelp />
+      <LostItemCta />
+      <AccountHelp />
+      <ReportIssueForm />
+      <HelpCentreFaq />
+      <StillStuckCta />
     </main>
   );
 }

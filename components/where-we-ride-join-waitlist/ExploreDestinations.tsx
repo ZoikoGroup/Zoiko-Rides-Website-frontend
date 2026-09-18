@@ -1,89 +1,88 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
-const DESTINATIONS = [
-  {
-    label: "Launch Market",
-    href: "/where-we-ride/launch-market",
-    image: "/where-we-ride-airports/grid-1.png",
-    current: false,
-  },
-  {
-    label: "Coverage Area",
-    href: "/where-we-ride/coverage-area",
-    image: "/where-we-ride-airports/grid-2.png",
-    current: false,
-  },
-  {
-    label: "Airports",
-    href: "/where-we-ride/airports",
-    image: "/where-we-ride-airports/grid-3.png",
-    current: false,
-  },
-  {
-    label: "Ride Locally",
-    href: "/where-we-ride/ride-locally",
-    image: "/where-we-ride-airports/grid-4.png",
-    current: false,
-  },
-  {
-    label: "Drive Locally",
-    href: "/where-we-ride/drive-locally",
-    image: "/where-we-ride-airports/grid-5.png",
-    current: false,
-  },
-  {
-    label: "Join Waitlist",
-    href: "/where-we-ride/join-waitlist",
-    image: "/where-we-ride-airports/grid-6.png",
-    current: true,
-  },
-];
-
 export function ExploreDestinations() {
   return (
-    <section className="w-full bg-white px-6 py-20 lg:px-36">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-12">
-        <ScrollReveal className="text-center">
-          <h2 className="font-['Space_Grotesk'] text-3xl font-bold leading-[64px] text-gray-800 md:text-4xl">
+    <section className="w-full py-20 px-6 bg-white">
+      <div className="w-full max-w-7xl mx-auto flex flex-col items-center gap-12">
+        <ScrollReveal className="text-center max-w-3xl">
+          <h2 className="text-[#12131C] text-3xl md:text-4xl font-bold font-['Space_Grotesk'] mb-4">
             Explore other Where We Ride destinations
           </h2>
         </ScrollReveal>
 
-        <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {DESTINATIONS.map((dest, idx) => (
-            <ScrollReveal key={dest.label} delay={idx * 0.1}>
-              <Link
-                href={dest.href}
-                className={`group relative block h-64 overflow-hidden rounded-xl shadow-[0px_1px_2px_-1px_rgba(0,0,0,0.10),0px_1px_3px_0px_rgba(0,0,0,0.10)] ${
-                  dest.current ? "border-2 border-brand-blue" : ""
-                }`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={dest.image}
-                  alt={dest.label}
-                  className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/70 to-zinc-900/0" />
-                <div className="absolute inset-0 flex flex-col justify-end p-6">
-                  <p className="font-['Inter'] text-sm font-normal leading-5 text-slate-50">
-                    Where We Ride
-                  </p>
-                  <h3 className="font-['Space_Grotesk'] text-2xl font-bold leading-8 text-white">
-                    {dest.label}
-                  </h3>
-                </div>
-                {dest.current && (
-                  <div className="absolute right-4 top-4 rounded-full bg-[#4A5FD9] px-3 py-1">
-                    <span className="font-['Inter'] text-xs font-normal leading-4 text-white">
-                      Current
-                    </span>
-                  </div>
-                )}
-              </Link>
-            </ScrollReveal>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
+          {/* Row 1: Launch Market (2/3 width = 8 cols) */}
+          <ScrollReveal delay={0.1} className="md:col-span-8">
+            <Link href="/where-we-ride/launch-market" className="block h-[260px] rounded-2xl overflow-hidden group">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/where-we-ride-airports/grid-5.png"
+                alt="Launch Market"
+                className="w-full h-full object-cover object-left-bottom group-hover:scale-105 transition-transform duration-500"
+              />
+            </Link>
+          </ScrollReveal>
+
+          {/* Row 1: Coverage Area (1/3 width = 4 cols) */}
+          <ScrollReveal delay={0.2} className="md:col-span-4">
+            <Link href="/where-we-ride/coverage-area" className="block h-[260px] rounded-2xl overflow-hidden group">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/where-we-ride-airports/grid-6.png"
+                alt="Coverage Area"
+                className="w-full h-full object-cover object-left-bottom group-hover:scale-105 transition-transform duration-500"
+              />
+            </Link>
+          </ScrollReveal>
+
+          {/* Row 2: Airports (1/3 width = 4 cols) */}
+          <ScrollReveal delay={0.3} className="md:col-span-4">
+            <Link href="/where-we-ride/airports" className="block h-[260px] rounded-2xl overflow-hidden group">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/where-we-ride-airports/grid-3.png"
+                alt="Airports"
+                className="w-full h-full object-cover object-left-bottom group-hover:scale-105 transition-transform duration-500"
+              />
+            </Link>
+          </ScrollReveal>
+
+          {/* Row 2: Ride Locally (1/3 width = 4 cols) */}
+          <ScrollReveal delay={0.4} className="md:col-span-4">
+            <Link href="/where-we-ride/ride-locally" className="block h-[260px] rounded-2xl overflow-hidden group">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/where-we-ride-airports/grid-1.png"
+                alt="Ride Locally"
+                className="w-full h-full object-cover object-left-bottom group-hover:scale-105 transition-transform duration-500"
+              />
+            </Link>
+          </ScrollReveal>
+
+          {/* Row 2: Drive Locally (1/3 width = 4 cols) */}
+          <ScrollReveal delay={0.5} className="md:col-span-4">
+            <Link href="/where-we-ride/drive-locally" className="block h-[260px] rounded-2xl overflow-hidden group">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/where-we-ride-airports/grid-2.png"
+                alt="Drive Locally"
+                className="w-full h-full object-cover object-left-bottom group-hover:scale-105 transition-transform duration-500"
+              />
+            </Link>
+          </ScrollReveal>
+
+          {/* Row 3: Join Waitlist (1/3 width = 4 cols) */}
+          <ScrollReveal delay={0.6} className="md:col-span-4">
+            <Link href="/where-we-ride/join-waitlist" className="block h-[260px] rounded-2xl overflow-hidden group">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/where-we-ride-airports/grid-4.png"
+                alt="Join Waitlist"
+                className="w-full h-full object-cover object-left-bottom group-hover:scale-105 transition-transform duration-500"
+              />
+            </Link>
+          </ScrollReveal>
         </div>
       </div>
     </section>
