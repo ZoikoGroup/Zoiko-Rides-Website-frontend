@@ -1,0 +1,11 @@
+export { CookiesHeroSection } from "./CookiesHeroSection";
+export { CookiesOverviewSection } from "./CookiesOverviewSection";
+export { CookiesApplicabilitySection } from "./CookiesApplicabilitySection";
+export { CookiesPurposeCategorySection } from "./CookiesPurposeCategorySection";
+export { CookiesTechnologyRegistrySection } from "./CookiesTechnologyRegistrySection";
+export { CookiesTechnologyDetailSection } from "./CookiesTechnologyDetailSection";
+export { CookiesManageChoicesSection } from "./CookiesManageChoicesSection";
+export { CookiesDurationStorageSection } from "./CookiesDurationStorageSection";
+export { CookiesAnalyticsAdvertisingSection } from "./CookiesAnalyticsAdvertisingSection";
+export { CookiesChangesHistorySection } from "./CookiesChangesHistorySection";
+export { CookiesFaqSection } from "./CookiesFaqSection";

@@ -1,0 +1,11 @@
+export { PrivacyHeroSection } from "./PrivacyHeroSection";
+export { PrivacyAtAGlanceSection } from "./PrivacyAtAGlanceSection";
+export { PrivacyApplicabilitySection } from "./PrivacyApplicabilitySection";
+export { PrivacyDataCategoriesSection } from "./PrivacyDataCategoriesSection";
+export { PrivacySourcesAndUseSection } from "./PrivacySourcesAndUseSection";
+export { PrivacyLocationMobilitySection } from "./PrivacyLocationMobilitySection";
+export { PrivacySharingRetentionSection } from "./PrivacySharingRetentionSection";
+export { PrivacyRightsRequestsSection } from "./PrivacyRightsRequestsSection";
+export { PrivacyConsentSecuritySection } from "./PrivacyConsentSecuritySection";
+export { PrivacyInternationalAiSection } from "./PrivacyInternationalAiSection";
+export { PrivacyFaqSection } from "./PrivacyFaqSection";
