@@ -1,0 +1,10 @@
+export { CookieSettingsHeroSection } from "./CookieSettingsHeroSection";
+export { CookieSettingsHowItWorksSection } from "./CookieSettingsHowItWorksSection";
+export { CookieSettingsScopeSection } from "./CookieSettingsScopeSection";
+export { CookieSettingsManageablePurposesSection } from "./CookieSettingsManageablePurposesSection";
+export { CookieSettingsRequiredProcessingSection } from "./CookieSettingsRequiredProcessingSection";
+export { CookieSettingsTechDetailsSection } from "./CookieSettingsTechDetailsSection";
+export { CookieSettingsBulkActionsSection } from "./CookieSettingsBulkActionsSection";
+export { CookieSettingsSaveResetSection } from "./CookieSettingsSaveResetSection";
+export { CookieSettingsReconsentSection } from "./CookieSettingsReconsentSection";
+export { CookieSettingsFaqSection } from "./CookieSettingsFaqSection";

@@ -1,0 +1,12 @@
+export { RegulatoryDisclosuresHeroSection } from "./RegulatoryDisclosuresHeroSection";
+export { RegulatoryApplicabilitySection } from "./RegulatoryApplicabilitySection";
+export { RegulatoryDisclosureIndexSection } from "./RegulatoryDisclosureIndexSection";
+export { RegulatoryCommercialRolesSection } from "./RegulatoryCommercialRolesSection";
+export { RegulatoryLicencesSection } from "./RegulatoryLicencesSection";
+export { RegulatoryInsuranceClaimsSection } from "./RegulatoryInsuranceClaimsSection";
+export { RegulatoryPricingTaxSection } from "./RegulatoryPricingTaxSection";
+export { RegulatoryWorkerAlgorithmicSection } from "./RegulatoryWorkerAlgorithmicSection";
+export { RegulatoryPrivacyReportingSection } from "./RegulatoryPrivacyReportingSection";
+export { RegulatorySafetyAccessibilitySection } from "./RegulatorySafetyAccessibilitySection";
+export { RegulatoryChangesHistorySection } from "./RegulatoryChangesHistorySection";
+export { RegulatoryFaqSection } from "./RegulatoryFaqSection";
