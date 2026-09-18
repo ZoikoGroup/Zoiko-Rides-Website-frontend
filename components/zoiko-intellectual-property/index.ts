@@ -1,0 +1,13 @@
+export { default as HeroSection } from "./HeroSection";
+export { default as CurrentnessLegalStatusSection } from "./CurrentnessLegalStatusSection";
+export { default as BrandIdentifiersTrademarksSection } from "./BrandIdentifiersTrademarksSection";
+export { default as CopyrightContentRightsSection } from "./CopyrightContentRightsSection";
+export { default as SoftwareApisOpenSourceSection } from "./SoftwareApisOpenSourceSection";
+export { default as ThirdPartyNoticesSection } from "./ThirdPartyNoticesSection";
+export { default as MapsFontsMediaAttributionSection } from "./MapsFontsMediaAttributionSection";
+export { default as BrandAssetsMediaUsageSection } from "./BrandAssetsMediaUsageSection";
+export { default as PermissionRequestSection } from "./PermissionRequestSection";
+export { default as ReportIpConcernSection } from "./ReportIpConcernSection";
+export { default as ChangeHistorySection } from "./ChangeHistorySection";
+export { default as FaqSection } from "./FaqSection";
+export { default as RelatedLegalPagesSection } from "./RelatedLegalPagesSection";
