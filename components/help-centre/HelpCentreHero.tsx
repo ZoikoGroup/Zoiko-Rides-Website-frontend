@@ -24,8 +24,6 @@ export function HelpCentreHero() {
           "url('/images/help-centre/Section - 02 HERO + SEARCH.png')",
       }}
     >
-      <div className="absolute inset-0 bg-[#0C1323]/75 backdrop-blur-[1px]" />
-
       <ScrollReveal className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-3.5">
         <div className="self-stretch inline-flex justify-center items-start">
           <p className="text-center text-xs font-semibold leading-5 tracking-tight text-blue-400 font-['Space_Grotesk']">
@@ -37,8 +35,8 @@ export function HelpCentreHero() {
             How can we help?
           </h1>
         </div>
-        <div className="w-full max-w-[560px] flex flex-col justify-start items-center">
-          <p className="text-center text-base font-normal leading-6 text-[#8FB0FF] font-['Inter']">
+        <div className="w-full max-w-3xl flex flex-col justify-start items-center">
+          <p className="text-center text-base font-normal leading-6 text-[#F8F8FF] font-['Inter']">
             Find answers about rides, payments, lost items, accounts, accessibility and more.
           </p>
         </div>
@@ -55,10 +53,12 @@ export function HelpCentreHero() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search help topics"
+              suppressHydrationWarning
               className="min-w-0 flex-1 bg-transparent text-base font-medium text-zinc-900 outline-none placeholder:text-[#5A5C6B] font-['Inter']"
             />
             <button
               type="submit"
+              suppressHydrationWarning
               className="shrink-0 rounded-[999px] bg-blue-600 px-6 py-3 text-sm font-bold text-white font-['Inter'] transition-colors hover:bg-blue-700"
             >
               Search
