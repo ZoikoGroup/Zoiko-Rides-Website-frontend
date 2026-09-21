@@ -35,17 +35,17 @@ const buttonReveal: Variants = {
 
 export default function ReadyToPlanAirportRide() {
   return (
-    <section className="w-full bg-transparent px-5 py-10 font-['Space_Grotesk'] sm:px-8 sm:py-12 lg:px-10 lg:py-14">
-      <div className="relative mx-auto h-[280px] w-full max-w-[1070px] overflow-hidden rounded-[18px]">
-        {/* BACKGROUND IMAGE */}
+    <section className="w-full bg-transparent px-5 py-10 font-['Space_Grotesk'] border-t border-white/10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
+      <div className="relative mx-auto min-h-[260px] sm:h-[280px] w-full max-w-[1070px] overflow-hidden rounded-[20px] bg-[#0f1424] p-6 sm:p-0">
+        {/* BACKGROUND IMAGE (Desktop) */}
         <img
           src="/images/airport-rides/bg.png"
           alt=""
-          className="absolute inset-0 z-0 h-full w-full object-cover"
+          className="absolute inset-0 z-0 h-full w-full object-cover opacity-60 sm:opacity-100"
         />
 
         {/* CONTENT */}
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-5 text-center">
+        <div className="relative z-10 flex h-full flex-col items-start sm:items-center justify-center text-left sm:text-center sm:px-5">
           {/* HEADING */}
           <motion.h2
             variants={reveal}
@@ -55,7 +55,7 @@ export default function ReadyToPlanAirportRide() {
               once: true,
               amount: 0.3,
             }}
-            className="text-3xl font-bold leading-10 text-white sm:text-4xl"
+            className="text-2xl sm:text-4xl font-bold leading-tight sm:leading-10 text-white"
           >
             Ready to plan your airport ride?
           </motion.h2>
@@ -72,7 +72,7 @@ export default function ReadyToPlanAirportRide() {
             transition={{
               delay: 0.1,
             }}
-            className="mt-2 max-w-[700px] text-base font-normal leading-6 text-gray-300"
+            className="mt-2 max-w-[700px] text-xs sm:text-base font-normal leading-5 sm:leading-6 text-blue-200/80 sm:text-gray-300 font-['Inter']"
           >
             Check what&apos;s supported for your airport, then continue straight
             into a quote or booking.
@@ -87,18 +87,18 @@ export default function ReadyToPlanAirportRide() {
               once: true,
               amount: 0.3,
             }}
-            className="flex items-center justify-center gap-4 pt-5"
+            className="flex flex-col sm:flex-row items-center justify-start sm:justify-center gap-3 sm:gap-4 pt-5 w-full sm:w-auto"
           >
             <button
               type="button"
-              className="flex items-center justify-center rounded-[999px] bg-blue-600 px-6 py-3.5 text-base font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-[0_8px_20px_rgba(37,99,235,0.35)] active:translate-y-0"
+              className="w-full sm:w-auto flex items-center justify-center rounded-[999px] bg-white sm:bg-blue-600 px-6 py-3.5 text-sm sm:text-base font-bold text-zinc-900 sm:text-white transition-all duration-300 hover:bg-stone-100 sm:hover:bg-blue-700 hover:shadow-[0_8px_20px_rgba(37,99,235,0.35)] active:translate-y-0"
             >
               <span className="text-center">Continue to booking</span>
             </button>
 
             <button
               type="button"
-              className="flex items-center justify-center rounded-[999px] px-6 py-3.5 text-base font-bold text-white outline outline-1 outline-offset-[-1px] outline-white/50 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:outline-white hover:shadow-[0_8px_20px_rgba(255,255,255,0.12)] active:translate-y-0"
+              className="w-full sm:w-auto flex items-center justify-center rounded-[999px] px-6 py-3.5 text-sm sm:text-base font-bold text-white outline outline-1 outline-offset-[-1px] outline-white/30 sm:outline-white/50 transition-all duration-300 hover:bg-white/10 hover:outline-white hover:shadow-[0_8px_20px_rgba(255,255,255,0.12)] active:translate-y-0"
             >
               <span className="text-center">View ride options</span>
             </button>

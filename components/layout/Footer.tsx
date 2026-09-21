@@ -108,11 +108,11 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "HELP & SUPPORT",
     links: [
-      { label: "Help centre", href: "/ride-help" },
+      { label: "Help center", href: "/help-center" },
       { label: "Rider support", href: "/rider-support" },
       { label: "Driver support", href: "/help/driver-support" },
       { label: "Lost item", href: "/lost-item" },
-      { label: "Payments", href: "/help/payments" },
+      { label: "Payments", href: "/payments" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -126,12 +126,12 @@ const COLUMNS: FooterColumn[] = [
       { label: "Group website", href: "/" },
     ],
   },
-  {
+ {
     title: "LEGAL & PRIVACY",
     links: [
-      { label: "Terms", href: "/terms" },
-      { label: "Privacy", href: "/privacy" },
-      { label: "Cookies", href: "/cookies" },
+      { label: "Terms", href: "/terms-of-service" },
+      { label: "Privacy", href: "/privacy-policy" },
+      { label: "Cookies", href: "/cookie-policy"},
       { label: "Cookie settings", href: "/cookie-settings" },
       { label: "Accessibility statement", href: "/accessibility-statement" },
       { label: "Regulatory disclosures", href: "/regulatory-disclosures" },
