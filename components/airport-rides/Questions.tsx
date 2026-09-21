@@ -37,7 +37,6 @@ export default function Questions() {
 
   useEffect(() => {
     const element = sectionRef.current;
-
     if (!element) return;
 
     const observer = new IntersectionObserver(
@@ -47,13 +46,10 @@ export default function Questions() {
           observer.unobserve(element);
         }
       },
-      {
-        threshold: 0.12,
-      }
+      { threshold: 0.12 }
     );
 
     observer.observe(element);
-
     return () => observer.disconnect();
   }, []);
 
@@ -64,72 +60,43 @@ export default function Questions() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white py-16 font-['Space_Grotesk'] sm:py-20"
+      className="w-full overflow-hidden bg-white py-16 font-['Space_Grotesk'] border-t border-stone-200 sm:py-20"
     >
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-start sm:items-center px-5 sm:px-8 lg:px-10">
         {/* Section Label */}
         <div
-          className={`
-            w-full
-            text-center
-            transition-all
-            duration-700
-            ease-out
-            ${
-              visible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-8 opacity-0"
-            }
-          `}
+          className={`w-full text-left sm:text-center transition-all duration-700 ease-out ${
+            visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+          }`}
         >
-          <p className="text-xs font-semibold leading-5 tracking-tight text-zinc-500">
+          <p className="text-xs font-semibold leading-5 tracking-tight text-blue-600 sm:text-zinc-500 uppercase">
             QUESTIONS
           </p>
         </div>
 
         {/* Heading */}
         <div
-          className={`
-            mt-3
-            w-full
-            text-center
-            transition-all
-            duration-700
-            ease-out
-            ${
-              visible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-8 opacity-0"
-            }
-          `}
-          style={{
-            transitionDelay: "100ms",
-          }}
+          className={`mt-1 sm:mt-3 w-full text-left sm:text-center transition-all duration-700 ease-out ${
+            visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+          }`}
+          style={{ transitionDelay: "100ms" }}
         >
-          <h2 className="text-3xl font-bold leading-10 tracking-tight text-zinc-900 sm:text-4xl">
+          <h2 className="text-2xl sm:text-4xl font-bold leading-tight sm:leading-10 tracking-tight text-zinc-900">
             Airport rides, answered
           </h2>
         </div>
 
-        {/* Questions */}
-        <div className="mt-8 w-full">
+        {/* Questions Accordion */}
+        <div className="mt-6 sm:mt-8 w-full max-w-4xl">
           {questions.map((item, index) => {
             const isOpen = openIndex === index;
 
             return (
               <div
                 key={item.question}
-                className={`
-                  border-b border-stone-200
-                  transition-all
-                  duration-700
-                  ease-out
-                  ${
-                    visible
-                      ? "translate-y-0 opacity-100"
-                      : "translate-y-8 opacity-0"
-                  }
-                `}
+                className={`border-b border-stone-200 transition-all duration-700 ease-out ${
+                  visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+                }`}
                 style={{
                   transitionDelay: `${180 + index * 70}ms`,
                 }}
@@ -138,79 +105,32 @@ export default function Questions() {
                   type="button"
                   onClick={() => toggleQuestion(index)}
                   aria-expanded={isOpen}
-                  className="
-                    flex
-                    w-full
-                    items-center
-                    justify-between
-                    gap-6
-                    py-5
-                    text-left
-                    transition-colors
-                    duration-200
-                    hover:text-blue-600
-                  "
+                  className="flex w-full items-center justify-between gap-4 py-4 sm:py-5 text-left transition-colors duration-200 hover:text-blue-600 group"
                 >
                   <span
-                    className={`
-                      text-sm
-                      font-semibold
-                      leading-6
-                      transition-colors
-                      duration-200
-                      sm:text-base
-                      ${
-                        isOpen
-                          ? "text-blue-600"
-                          : "text-zinc-900"
-                      }
-                    `}
+                    className={`text-sm sm:text-base font-semibold leading-6 transition-colors duration-200 font-['Inter'] ${
+                      isOpen ? "text-blue-600" : "text-zinc-900"
+                    }`}
                   >
                     {item.question}
                   </span>
 
-                  {/* Plus / Minus */}
-                  <span
-                    className={`
-                      flex
-                      h-6
-                      w-6
-                      shrink-0
-                      items-center
-                      justify-center
-                      text-xl
-                      font-normal
-                      leading-8
-                      text-blue-600
-                      transition-transform
-                      duration-300
-                      ${
-                        isOpen
-                          ? "rotate-45"
-                          : "rotate-0"
-                      }
-                    `}
-                  >
-                    +
+                  {/* Plus / Minus Button */}
+                  <span className="flex size-5 sm:size-6 shrink-0 items-center justify-center rounded-lg sm:rounded-none border sm:border-0 border-stone-300 text-xs sm:text-xl font-normal text-zinc-600 sm:text-blue-600 transition-transform duration-300">
+                    {isOpen ? "−" : "+"}
                   </span>
                 </button>
 
                 {/* Answer */}
                 <div
-                  className={`
-                    grid
-                    transition-all
-                    duration-300
-                    ease-in-out
-                    ${
-                      isOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
-                    }
-                  `}
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isOpen
+                      ? "grid-rows-[1fr] opacity-100 pb-4"
+                      : "grid-rows-[0fr] opacity-0 pb-0"
+                  }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-3xl pb-5 pr-10 text-sm leading-6 text-zinc-600">
+                    <p className="max-w-3xl pr-4 sm:pr-10 text-xs sm:text-sm leading-5 sm:leading-6 text-zinc-600 font-['Inter']">
                       {item.answer}
                     </p>
                   </div>
