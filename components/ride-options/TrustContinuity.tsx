@@ -66,8 +66,10 @@ export default function TrustContinuity() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-gray-900 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
+      className="w-full overflow-hidden font-['Space_Grotesk']"
     >
+      {/* ===== DESKTOP (unchanged) ===== */}
+      <div className="hidden bg-gray-900 py-16 sm:py-20 lg:block lg:py-24">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-5 sm:px-8 lg:px-16 xl:px-24">
         {/* HEADER */}
         <div
@@ -182,6 +184,50 @@ export default function TrustContinuity() {
             </div>
           ))}
         </div>
+      </div>
+      </div>
+
+      {/* ===== MOBILE (Figma mobile frame, node 1926:1652) ===== */}
+      <div className="flex flex-col gap-3 border-t border-[#eef0f6] bg-[#0a0e1e] px-5 py-20 lg:hidden">
+        <p className="font-['Inter'] text-[11px] font-bold text-[#7c97ff]">
+          TRUST &amp; CONTINUITY
+        </p>
+
+        <div className="flex flex-col gap-1.75">
+          <h2 className="font-['Inter'] text-xl font-extrabold leading-[25.6px] tracking-[-0.2px] text-white">
+            What we can promise, plainly.
+          </h2>
+          <p className="font-['Inter'] text-sm leading-[21.7px] text-[#c7cbe0]">
+            Only what&apos;s confirmed by current data — nothing implied.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 pt-2.5">
+          {promises.map((promise) => (
+            <div
+              key={promise.title}
+              className="flex flex-col gap-1.25 rounded-[14px] border border-[#262e4a] bg-[#141a30] p-3.5"
+            >
+              <span className="flex size-8 items-center justify-center rounded-[9px] bg-[#1e2748] font-['Inter'] text-[15px] font-extrabold text-[#8fa4ff]">
+                {promise.icon}
+              </span>
+              <p className="pt-1.5 font-['Inter'] text-[13px] font-bold text-white">
+                {promise.title}
+              </p>
+              <p className="font-['Inter'] text-[11.5px] leading-[16.68px] text-[#c7cbe0]">
+                {promise.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <p className="flex flex-wrap items-center gap-1.5 pt-3 font-['Inter'] text-[11px]">
+          <span className="font-black text-[#c7cbe0]">Web</span>
+          <span className="font-semibold text-[#8b93b4]">
+            → Approved handoff → Revalidation →
+          </span>
+          <span className="font-black text-[#c7cbe0]">Continuation</span>
+        </p>
       </div>
     </section>
   );

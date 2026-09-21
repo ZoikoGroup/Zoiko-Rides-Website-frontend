@@ -59,8 +59,10 @@ export default function FitCapacity() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-slate-50 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
+      className="w-full overflow-hidden font-['Space_Grotesk']"
     >
+      {/* ===== DESKTOP (unchanged) ===== */}
+      <div className="hidden bg-slate-50 py-16 sm:py-20 lg:block lg:py-24">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-5 sm:px-8 lg:px-16 xl:px-24">
         {/* HEADER */}
         <div
@@ -182,6 +184,67 @@ export default function FitCapacity() {
             Table values shown are sample product data for design preview.
           </p>
         </div>
+      </div>
+      </div>
+
+      {/* ===== MOBILE (Figma mobile frame, node 1926:1542) ===== */}
+      <div className="flex flex-col gap-3 border-t border-[#eef0f6] bg-[#f5f4f1] px-5 py-20 lg:hidden">
+        <p className="font-['Inter'] text-[11px] font-bold text-[#2451ff]">
+          FIT &amp; CAPACITY
+        </p>
+
+        <div className="flex flex-col gap-1.5">
+          <h2 className="font-['Inter'] text-xl font-extrabold leading-[25.6px] tracking-[-0.2px] text-[#0f1222]">
+            Choose by what it can carry
+          </h2>
+          <p className="font-['Inter'] text-sm leading-[21.7px] text-[#5a6178]">
+            Capacity figures shown are approved product data — never guessed
+            from a photo. Unknown fields stay blank rather than estimated.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          {capacityOptions.map((item) => (
+            <div
+              key={item.option}
+              className="flex flex-col gap-2.5 rounded-[14px] border border-[#e4e7f0] bg-white px-4 py-3.5"
+            >
+              <p className="font-['Inter'] text-[14.5px] font-extrabold text-[#0f1222]">
+                {item.option}
+              </p>
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex flex-col gap-1">
+                  <span className="font-['Inter'] text-[10px] font-bold tracking-[0.3px] text-[#8a90a3]">
+                    PASSENGERS
+                  </span>
+                  <span className="font-['Inter'] text-[12.5px] font-semibold leading-[16.88px] text-[#0f1222]">
+                    {item.passengers}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="font-['Inter'] text-[10px] font-bold tracking-[0.3px] text-[#8a90a3]">
+                    LUGGAGE
+                  </span>
+                  <span className="font-['Inter'] text-[12.5px] font-semibold leading-[16.88px] text-[#0f1222]">
+                    {item.luggage}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col gap-1">
+                  <span className="font-['Inter'] text-[10px] font-bold tracking-[0.3px] text-[#8a90a3]">
+                    ACCESSIBILITY
+                  </span>
+                  <span className="font-['Inter'] text-[12.5px] font-semibold leading-[16.88px] text-[#0f1222]">
+                    {item.accessibility}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p className="pt-1 font-['Inter'] text-[11px] leading-[16.5px] text-[#8a90a3]">
+          Table values shown are sample product data for design preview.
+        </p>
       </div>
     </section>
   );

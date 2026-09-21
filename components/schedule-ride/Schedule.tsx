@@ -31,114 +31,248 @@ export default function Schedule() {
   return (
     <section
       ref={sectionRef}
-      className={`relative overflow-hidden px-5 py-16 font-['Space_Grotesk'] transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`relative overflow-hidden font-['Space_Grotesk'] transition-all duration-1000 ease-out ${
         visible
           ? "translate-y-0 opacity-100"
           : "translate-y-10 opacity-0"
       }`}
     >
-      {/* BACKGROUND IMAGE */}
-      <div className="absolute inset-0 -z-0">
-        <img
-          src="/images/schedule-ride/hero.png"
-          alt=""
-          className="h-full w-full object-cover"
-        />
-      </div>
+      {/* ===== DESKTOP (unchanged) ===== */}
+      <div className="hidden px-5 py-16 sm:px-8 md:px-10 lg:block lg:px-12 lg:py-20 xl:px-0">
+        {/* BACKGROUND IMAGE */}
+        <div className="absolute inset-0 -z-0">
+          <img
+            src="/images/schedule-ride/hero.png"
+            alt=""
+            className="h-full w-full object-cover"
+          />
+        </div>
 
-      {/* CONTENT */}
-      <div className="relative z-10 mx-auto w-full max-w-[1280px]">
-        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_590px] lg:gap-12">
+        {/* CONTENT */}
+        <div className="relative z-10 mx-auto w-full max-w-[1280px]">
+          <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_590px] lg:gap-12">
 
-          {/* LEFT CONTENT */}
-          <div className="flex flex-col items-start">
+            {/* LEFT CONTENT */}
+            <div className="flex flex-col items-start">
 
-            {/* LABEL */}
-            <p className="text-xs font-semibold uppercase tracking-tight text-indigo-400">
-              RIDE · SCHEDULE A RIDE
-            </p>
+              {/* LABEL */}
+              <p className="text-xs font-semibold uppercase tracking-tight text-indigo-400">
+                RIDE · SCHEDULE A RIDE
+              </p>
 
-            {/* HEADING */}
-            <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-              Schedule a ride.
-            </h1>
+              {/* HEADING */}
+              <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+                Schedule a ride.
+              </h1>
 
-            {/* YELLOW LINE */}
-            <div className="my-5 h-1 w-[84px] bg-yellow-500 transition-all duration-500 hover:w-24" />
+              {/* YELLOW LINE */}
+              <div className="my-5 h-1 w-[84px] bg-yellow-500 transition-all duration-500 hover:w-24" />
 
-            {/* DESCRIPTION */}
-            <p className="max-w-[500px] text-base leading-6 text-neutral-300 sm:text-lg">
-              Plan a pickup for later today or a future date. Enter your trip
-              and we&apos;ll show you eligible ride options and pickup times
-              once your route is known.
-            </p>
+              {/* DESCRIPTION */}
+              <p className="max-w-[500px] text-base leading-6 text-neutral-300 sm:text-lg">
+                Plan a pickup for later today or a future date. Enter your trip
+                and we&apos;ll show you eligible ride options and pickup times
+                once your route is known.
+              </p>
 
-            {/* ACTIONS */}
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              {/* ACTIONS */}
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
 
-              {/* PRIMARY */}
-              <button
-                type="button"
-                className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg"
-              >
-                Check scheduled ride options
-              </button>
-
-              {/* SECONDARY */}
-              <button
-                type="button"
-                className="rounded-full border border-white/50 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#101827]"
-              >
-                Get a ride
-              </button>
-            </div>
-
-            {/* INFO */}
-            <div className="mt-6 flex max-w-[500px] items-start gap-2.5">
-              <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
+                {/* PRIMARY */}
+                <button
+                  type="button"
+                  className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg"
                 >
-                  <circle
-                    cx="8"
-                    cy="8"
-                    r="6"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    className="text-gray-400"
-                  />
+                  Check scheduled ride options
+                </button>
 
-                  <path
-                    d="M8 7v4"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    strokeLinecap="round"
-                    className="text-gray-400"
-                  />
-
-                  <circle
-                    cx="8"
-                    cy="5"
-                    r=".7"
-                    fill="currentColor"
-                    className="text-gray-400"
-                  />
-                </svg>
+                {/* SECONDARY */}
+                <button
+                  type="button"
+                  className="rounded-full border border-white/50 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#101827]"
+                >
+                  Get a ride
+                </button>
               </div>
 
-              <p className="text-sm leading-5 text-gray-400">
-                Available scheduling windows depend on your pickup,
-                destination and current market rules — shown after you enter
-                your trip.
+              {/* INFO */}
+              <div className="mt-6 flex max-w-[500px] items-start gap-2.5">
+                <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                  >
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="6"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                      className="text-gray-400"
+                    />
+
+                    <path
+                      d="M8 7v4"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                      strokeLinecap="round"
+                      className="text-gray-400"
+                    />
+
+                    <circle
+                      cx="8"
+                      cy="5"
+                      r=".7"
+                      fill="currentColor"
+                      className="text-gray-400"
+                    />
+                  </svg>
+                </div>
+
+                <p className="text-sm leading-5 text-gray-400">
+                  Available scheduling windows depend on your pickup,
+                  destination and current market rules — shown after you enter
+                  your trip.
+                </p>
+              </div>
+            </div>
+
+            {/* RIGHT CARD */}
+            <ScheduleCard />
+          </div>
+        </div>
+      </div>
+
+      {/* ===== MOBILE (Figma mobile frame, node 1911:1235 + 1911:1252) ===== */}
+      <div className="lg:hidden">
+        <div className="bg-[#12131c] px-5 pt-[27px] pb-[170px]">
+          <p className="font-['Inter'] text-[11px] font-bold tracking-[0.88px] text-[#7c9cff]">
+            RIDE · SCHEDULE A RIDE
+          </p>
+
+          <h1 className="mt-2 font-['Space_Grotesk'] text-[28px] leading-[32.2px] font-bold text-white">
+            Schedule a ride
+          </h1>
+
+          <div className="mt-2 h-[3px] w-11 rounded-sm bg-[#7c9cff]" />
+
+          <p className="mt-1.5 font-['Inter'] text-[13px] leading-[20.15px] text-[#a7a9b8]">
+            Plan a pickup for later today or a future date. Enter your trip and
+            we&apos;ll show you eligible ride options and pickup times once your
+            route is known.
+          </p>
+
+          <div className="mt-3 flex items-start gap-2">
+            <img
+              src="/images/schedule-ride/mobile-info-icon.svg"
+              alt=""
+              className="mt-0.5 size-3.5 shrink-0"
+            />
+            <p className="font-['Inter'] text-[11.5px] leading-[17.83px] text-[#8a8d99]">
+              Available scheduling windows depend on your pickup, destination
+              and current market rules — shown after you enter your trip.
+            </p>
+          </div>
+        </div>
+
+        <div className="-mt-[130px] px-5 pb-40">
+        <div className="rounded-[18px] border border-[rgba(18,19,28,0.1)] bg-white p-[18px] shadow-[0px_20px_44px_-16px_rgba(18,19,28,0.32)]">
+          <h2 className="font-['Space_Grotesk'] text-[15px] font-bold text-[#1a1b24]">
+            Plan your trip
+          </h2>
+          <p className="mt-0.5 font-['Inter'] text-[11.5px] leading-[17.83px] text-[#565a66]">
+            Manual entry is always available.
+          </p>
+
+          <div className="mt-3.5 rounded-xl border border-[rgba(18,19,28,0.1)] px-3.5 pt-3 pb-[21px]">
+            <div className="flex items-center gap-1.5">
+              <img
+                src="/images/schedule-ride/mobile-pickup-pin.svg"
+                alt=""
+                className="size-3.5"
+              />
+              <span className="font-['Inter'] text-[11px] font-bold tracking-[0.55px] text-[#565a66]">
+                PICKUP
+              </span>
+            </div>
+            <p className="mt-1 font-['Inter'] text-[15px] text-[#9a9ca6]">
+              Enter pickup location
+            </p>
+            <button
+              type="button"
+              className="mt-1 font-['Inter'] text-[12.5px] font-semibold text-[#2457ff]"
+            >
+              Use my location
+            </button>
+          </div>
+
+          <div className="mt-2.5 rounded-xl border border-[rgba(18,19,28,0.1)] px-3.5 py-3">
+            <div className="flex items-center gap-1.5">
+              <img
+                src="/images/schedule-ride/mobile-destination-pin.svg"
+                alt=""
+                className="size-3.5"
+              />
+              <span className="font-['Inter'] text-[11px] font-bold tracking-[0.55px] text-[#565a66]">
+                DESTINATION
+              </span>
+            </div>
+            <p className="mt-1 font-['Inter'] text-[15px] text-[#9a9ca6]">
+              Where to?
+            </p>
+          </div>
+
+          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+            <div className="rounded-xl border border-dashed border-[rgba(18,19,28,0.1)] bg-[#fafaf8] px-3.5 py-3">
+              <div className="flex items-center gap-1.5">
+                <img
+                  src="/images/schedule-ride/mobile-calendar-icon.svg"
+                  alt=""
+                  className="size-[13px]"
+                />
+                <span className="font-['Inter'] text-[11px] font-bold tracking-[0.55px] text-[#565a66]">
+                  DATE
+                </span>
+              </div>
+              <p className="mt-1 font-['Inter'] text-[15px] text-[#9a9ca6]">
+                Add trip first
+              </p>
+            </div>
+            <div className="rounded-xl border border-dashed border-[rgba(18,19,28,0.1)] bg-[#fafaf8] px-3.5 py-3">
+              <div className="flex items-center gap-1.5">
+                <img
+                  src="/images/schedule-ride/mobile-clock-icon.svg"
+                  alt=""
+                  className="size-[13px]"
+                />
+                <span className="font-['Inter'] text-[11px] font-bold tracking-[0.55px] text-[#565a66]">
+                  TIME
+                </span>
+              </div>
+              <p className="mt-1 font-['Inter'] text-[15px] text-[#9a9ca6]">
+                Add trip first
               </p>
             </div>
           </div>
 
-          {/* RIGHT CARD */}
-          <ScheduleCard />
+          <p className="mt-3 font-['Inter'] text-[11.5px] leading-[17.83px] text-[#8a8d99]">
+            Date and time open once your pickup and destination are
+            recognized.
+          </p>
+
+          <button
+            type="button"
+            className="mt-1 w-full rounded-full bg-[#2457ff] p-[15px] text-center font-['Inter'] text-[15px] font-bold text-white"
+          >
+            Check scheduled ride options
+          </button>
+
+          <p className="mt-3 text-center font-['Inter'] text-[12.5px] font-semibold text-[#2457ff]">
+            Need a ride right now? Get a ride instead
+          </p>
+        </div>
         </div>
       </div>
     </section>

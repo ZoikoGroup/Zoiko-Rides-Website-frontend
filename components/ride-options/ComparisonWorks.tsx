@@ -32,8 +32,10 @@ export default function ComparisonWorks() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white"
+      className="w-full overflow-hidden"
     >
+      {/* ===== DESKTOP (unchanged) ===== */}
+      <div className="hidden bg-white lg:block">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:px-16 xl:px-24">
         {/* SECTION HEADER */}
         <div
@@ -151,6 +153,70 @@ export default function ComparisonWorks() {
                 Currently available near your pickup. Estimated pickup and
                 price are based on your current trip and refresh automatically.
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      {/* ===== MOBILE (Figma mobile frame, node 1926:1277) ===== */}
+      <div className="flex flex-col gap-3 px-5 py-20 lg:hidden">
+        <p className="font-['Inter'] text-[11px] font-bold text-[#2451ff]">
+          HOW COMPARISON WORKS
+        </p>
+
+        <div className="flex flex-col gap-1.5">
+          <h2 className="font-['Inter'] text-xl font-extrabold leading-[25.6px] tracking-[-0.2px] text-[#0f1222]">
+            Two modes, never mixed up
+          </h2>
+          <p className="w-[324px] font-['Inter'] text-sm leading-[21.7px] text-[#5a6178]">
+            Before you enter a trip, this page explains ride families in
+            general terms. Once you add pickup and destination, it switches
+            to your actual eligible options — and never blurs the two.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-1 rounded-[14px] border border-[#e4e7f0] bg-white px-4 pt-[29px] pb-7">
+          <span className="w-fit rounded-md bg-[#f6f7fb] px-2 py-1 font-['Inter'] text-[10.5px] font-bold tracking-[0.315px] text-[#5a6178]">
+            INFORM — BEFORE TRIP DETAILS
+          </span>
+          <p className="pt-1.5 font-['Inter'] text-sm font-bold text-[#0f1222]">
+            General information
+          </p>
+          <div className="mt-1.5 flex items-center rounded-[10px] bg-[#f6f7fb] px-3 py-2.5">
+            <div className="flex w-[150px] flex-col gap-0.5">
+              <span className="font-['Inter'] text-[13px] font-bold text-[#0f1222]">
+                Standard
+              </span>
+              <span className="font-['Inter'] text-[11.5px] text-[#8a90a3]">
+                Typically fits up to 4 people
+              </span>
+            </div>
+          </div>
+          <p className="pt-1.5 font-['Inter'] text-xs leading-[18px] text-[#8a90a3]">
+            Enter trip details to check availability, pickup timing and
+            price.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-1 rounded-[14px] border border-[#e4e7f0] bg-white px-4 pt-[21px] pb-4">
+          <span className="flex w-fit items-center gap-1.5 rounded-md bg-[#e4f7ee] px-2 py-1">
+            <span className="size-1.5 rounded-[3px] bg-[#12875a]" />
+            <span className="font-['Inter'] text-[10.5px] font-bold tracking-[0.315px] text-[#12875a]">
+              LIVE — AFTER TRIP DETAILS
+            </span>
+          </span>
+          <p className="pt-1.5 font-['Inter'] text-sm font-bold text-[#0f1222]">
+            Standard
+          </p>
+          <div className="mt-1.5 flex items-center rounded-[10px] bg-[#f6f7fb] px-3 py-2.5">
+            <div className="flex w-[265px] flex-col gap-0.5">
+              <span className="font-['Inter'] text-[13px] font-bold text-[#0f1222]">
+                Currently available near your pickup
+              </span>
+              <span className="font-['Inter'] text-[11.5px] text-[#8a90a3]">
+                Estimated pickup and price refresh automatically
+              </span>
             </div>
           </div>
         </div>

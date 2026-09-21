@@ -52,8 +52,10 @@ export default function Accessibility() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-slate-50 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
+      className="w-full font-['Space_Grotesk']"
     >
+      {/* ===== DESKTOP (unchanged) ===== */}
+      <div className="hidden bg-slate-50 py-16 sm:py-20 lg:block lg:py-24">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-5 sm:px-8 lg:px-16 xl:px-24">
         {/* HEADER */}
         <div
@@ -205,7 +207,67 @@ export default function Accessibility() {
           </div>
         )}
       </div>
+      </div>
 
+      {/* ===== MOBILE (Figma mobile frame, node 1926:1515) ===== */}
+      <div className="flex flex-col gap-3 border-t border-[#eef0f6] px-5 py-20 lg:hidden">
+        <p className="font-['Inter'] text-[11px] font-bold text-[#2451ff]">
+          ACCESSIBILITY
+        </p>
+
+        <div className="flex flex-col gap-0.5">
+          <h2 className="font-['Inter'] text-xl font-extrabold leading-[25.6px] tracking-[-0.2px] text-[#0f1222]">
+            Tell us what you need — we&apos;ll match it
+          </h2>
+          <p className="pt-1 font-['Inter'] text-sm leading-[21.7px] text-[#5a6178]">
+            Add accessibility or assistance requirements before you select.
+            Only options that actually match stay eligible, through refresh
+            and into booking.
+          </p>
+        </div>
+
+        <div className="rounded-[14px] border border-[#e4e7f0] bg-white px-1.5 pt-2.5 pb-1">
+          {accessibilityOptions.map((option, index) => {
+            const isSelected = selectedOptions.includes(option);
+            return (
+              <button
+                key={option}
+                type="button"
+                onClick={() => toggleOption(option)}
+                className={`flex w-full items-center gap-3 px-2.5 py-3 text-left ${
+                  index !== accessibilityOptions.length - 1
+                    ? "border-b border-[#eef0f6]"
+                    : ""
+                }`}
+              >
+                <span
+                  className={`flex size-[19px] shrink-0 items-center justify-center rounded-[6px] border ${
+                    isSelected
+                      ? "border-[#2451ff] bg-[#2451ff]"
+                      : "border-[#e4e7f0]"
+                  }`}
+                >
+                  {isSelected && (
+                    <span className="font-['Inter'] text-xs font-extrabold text-white">
+                      ✓
+                    </span>
+                  )}
+                </span>
+                <span className="font-['Inter'] text-[13.5px] text-[#0f1222]">
+                  {option}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          className="w-full rounded-xl border border-[#2451ff] bg-white p-3 text-center font-['Inter'] text-sm font-bold text-[#2451ff]"
+        >
+          Add accessibility or assistance requirements
+        </button>
+      </div>
     </section>
   );
 }

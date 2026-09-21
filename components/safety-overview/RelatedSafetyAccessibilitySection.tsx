@@ -20,7 +20,7 @@ const relatedLinks = [
     title: "Community guidelines",
     description: "Approved behavior and conduct expectations.",
     cta: "Open Community guidelines →",
-    href: "/safety/community-guidelines",
+    href: "/community-guidelines",
   },
   {
     title: "Report an issue",

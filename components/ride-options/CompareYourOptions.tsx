@@ -75,8 +75,10 @@ export default function CompareYourOptions() {
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-slate-50 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
+      className="w-full font-['Space_Grotesk']"
     >
+      {/* ===== DESKTOP (unchanged) ===== */}
+      <div className="hidden bg-slate-50 py-16 sm:py-20 lg:block lg:py-24">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16 xl:px-24">
         {/* HEADER */}
         <div
@@ -253,6 +255,216 @@ export default function CompareYourOptions() {
             trip.
           </p>
         </div>
+      </div>
+      </div>
+
+      {/* ===== MOBILE (Figma mobile frame, node 1926:1311) ===== */}
+      <div className="flex flex-col gap-3.5 border-t border-[#eef0f6] bg-[#f5f4f1] py-20 lg:hidden">
+        <div className="flex flex-col gap-3 px-5">
+          <p className="font-['Inter'] text-[11px] font-bold text-[#2451ff]">
+            COMPARE YOUR OPTIONS
+          </p>
+          <div className="flex flex-col gap-1.5">
+            <h2 className="font-['Inter'] text-xl font-extrabold leading-[25.6px] tracking-[-0.2px] text-[#0f1222]">
+              Options eligible for this trip
+            </h2>
+            <p className="font-['Inter'] text-sm leading-[21.7px] text-[#5a6178]">
+              Only ride products currently eligible for your pickup and
+              destination are shown — aligned side by side so you can compare
+              without rereading.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-x-3.5 gap-y-2 pt-1">
+            <span className="flex items-center gap-1.5 font-['Inter'] text-[11.5px] font-semibold text-[#5a6178]">
+              <span className="size-1.75 rounded-[3.5px] bg-[#12875a]" />
+              Live
+            </span>
+            <span className="flex items-center gap-1.5 font-['Inter'] text-[11.5px] font-semibold text-[#5a6178]">
+              <span className="size-1.75 rounded-[3.5px] bg-[#6b7280]" />
+              Live — stale, refreshing
+            </span>
+          </div>
+        </div>
+
+        <div className="flex gap-3.5 overflow-x-auto px-5 py-1">
+          {/* STANDARD */}
+          <div className="flex w-[250px] shrink-0 flex-col overflow-hidden rounded-[14px] border-2 border-[#2451ff] bg-white shadow-[0px_0px_0px_3px_#eef2ff]">
+            <div className="h-[100px] w-full overflow-hidden">
+              <img
+                src="/images/ride-options/mobile-standard.jpg"
+                alt="Standard"
+                className="size-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col gap-2.5 p-3.5">
+              <div className="flex items-center justify-between">
+                <span className="font-['Inter'] text-[14.5px] font-extrabold text-[#0f1222]">
+                  Standard
+                </span>
+                <span className="flex items-center gap-1.5 rounded-full bg-[#e4f7ee] px-1.75 py-0.75">
+                  <span className="size-1.5 rounded-[3px] bg-[#12875a]" />
+                  <span className="font-['Inter'] text-[10px] font-bold text-[#12875a]">
+                    Live
+                  </span>
+                </span>
+              </div>
+              <p className="-mt-1.5 font-['Inter'] text-xs text-[#8a90a3]">
+                Everyday ride, up to 4 people
+              </p>
+              <div className="flex flex-col gap-0.5">
+                <p className="font-['Inter'] text-xs text-[#0f1222]">
+                  <span className="font-bold">4 seats</span>
+                  <span className="text-[#5a6178]"> · 1 bag</span>
+                </p>
+                <p className="font-['Inter'] text-xs text-[#5a6178]">
+                  {"Estimated pickup: "}
+                  <span className="font-bold text-[#0f1222]">4 min</span>
+                  {" · updated 12s ago"}
+                </p>
+              </div>
+              <div className="border-t border-dashed border-[#e4e7f0] pt-2.5">
+                <p className="font-['Inter'] text-lg font-extrabold text-[#0f1222]">
+                  $0.00
+                </p>
+                <p className="font-['Inter'] text-[10.5px] text-[#8a90a3]">
+                  Quote expires in 4:32
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  className="flex-1 rounded-[9px] border border-[#e4e7f0] bg-[#efefef] py-2.25 font-['Inter'] text-xs font-bold text-[#5a6178]"
+                >
+                  View details
+                </button>
+                <button
+                  type="button"
+                  className="flex-1 rounded-[9px] bg-[#12875a] py-2.25 font-['Inter'] text-xs font-bold text-white"
+                >
+                  Selected
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* COMFORT */}
+          <div className="flex w-[250px] shrink-0 flex-col overflow-hidden rounded-[14px] border border-[#e4e7f0] bg-white">
+            <div className="h-[100px] w-full overflow-hidden">
+              <img
+                src="/images/ride-options/mobile-comfort.jpg"
+                alt="Comfort"
+                className="size-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col gap-2.5 p-3.5">
+              <div className="flex items-center justify-between">
+                <span className="font-['Inter'] text-[14.5px] font-extrabold text-[#0f1222]">
+                  Comfort
+                </span>
+                <span className="flex items-center gap-1.5 rounded-full bg-[#e4f7ee] px-1.75 py-0.75">
+                  <span className="size-1.5 rounded-[3px] bg-[#12875a]" />
+                  <span className="font-['Inter'] text-[10px] font-bold text-[#12875a]">
+                    Live
+                  </span>
+                </span>
+              </div>
+              <p className="-mt-1.5 font-['Inter'] text-xs text-[#8a90a3]">
+                Newer vehicles, extra legroom
+              </p>
+              <div className="flex flex-col gap-0.5">
+                <p className="font-['Inter'] text-xs text-[#0f1222]">
+                  <span className="font-bold">4 seats</span>
+                  <span className="text-[#5a6178]"> · 2 bags</span>
+                </p>
+                <p className="font-['Inter'] text-xs text-[#5a6178]">
+                  {"Estimated pickup: "}
+                  <span className="font-bold text-[#0f1222]">6 min</span>
+                  {" · updated 12s ago"}
+                </p>
+              </div>
+              <div className="border-t border-dashed border-[#e4e7f0] pt-2.5">
+                <p className="font-['Inter'] text-lg font-extrabold text-[#0f1222]">
+                  $0.00
+                </p>
+                <p className="font-['Inter'] text-[10.5px] text-[#8a90a3]">
+                  Quote expires in 4:32
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  className="flex-1 rounded-[9px] border border-[#e4e7f0] bg-[#efefef] py-2.25 font-['Inter'] text-xs font-bold text-[#5a6178]"
+                >
+                  View details
+                </button>
+                <button
+                  type="button"
+                  className="flex-1 rounded-[9px] bg-[#2451ff] py-2.25 font-['Inter'] text-xs font-bold text-white"
+                >
+                  Select
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* XL */}
+          <div className="flex w-[250px] shrink-0 flex-col overflow-hidden rounded-[14px] border border-[#e4e7f0] bg-white">
+            <div className="h-[100px] w-full overflow-hidden">
+              <img
+                src="/images/ride-options/mobile-xl.jpg"
+                alt="XL"
+                className="size-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col gap-2.5 p-3.5">
+              <div className="flex items-center justify-between">
+                <span className="font-['Inter'] text-[14.5px] font-extrabold text-[#0f1222]">
+                  XL
+                </span>
+                <span className="rounded-full bg-[#f1f2f6] px-1.75 py-0.75 font-['Inter'] text-[10px] font-bold text-[#6b7280]">
+                  Refreshing
+                </span>
+              </div>
+              <p className="-mt-1.5 font-['Inter'] text-xs text-[#8a90a3]">
+                Extra room for groups or luggage
+              </p>
+              <div className="flex flex-col gap-0.5">
+                <p className="font-['Inter'] text-xs text-[#0f1222]">
+                  <span className="font-bold">6 seats</span>
+                  <span className="text-[#5a6178]"> · 4 bags</span>
+                </p>
+                <p className="font-['Inter'] text-xs leading-[normal] text-[#5a6178]">
+                  Pickup timing unavailable — refreshing
+                </p>
+              </div>
+              <div className="border-t border-dashed border-[#e4e7f0] pt-2.5">
+                <p className="font-['Inter'] text-sm font-extrabold text-[#8a90a3]">
+                  Refresh to see price
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  className="flex-1 rounded-[9px] border border-[#e4e7f0] bg-[#efefef] py-2.25 font-['Inter'] text-xs font-bold text-[#5a6178]"
+                >
+                  View details
+                </button>
+                <button
+                  type="button"
+                  className="flex-1 rounded-[9px] bg-[#6b7280]/60 py-2.25 font-['Inter'] text-xs font-bold text-white"
+                >
+                  Refreshing…
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p className="w-[350px] px-5 font-['Inter'] text-[11px] leading-[16.5px] text-[#8a90a3]">
+          Card content shown is sample product data for design preview —
+          actual price, pickup timing and availability are supplied live per
+          trip.
+        </p>
       </div>
     </section>
   );
