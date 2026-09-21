@@ -32,7 +32,7 @@ const OVERVIEW_CARDS = [
     title: "Accessibility statement",
     description: "Our accessibility commitments and current status.",
     active: false,
-    href: "/accessibility",
+    href: "/accessibility-statement",
   },
   {
     title: "Regulatory disclosures",

@@ -9,8 +9,8 @@ const LEGAL_NAV = [
   { label: "Privacy", href: "/privacy", active: true },
   { label: "Cookies", href: "/cookies", active: false },
   { label: "Cookie settings", href: "/cookie-settings", active: false },
-  { label: "Accessibility statement", href: "/accessibility", active: false },
-  { label: "Regulatory disclosures", href: "/legal/regulatory", active: false },
+  { label: "Accessibility statement", href: "/accessibility-statement", active: false },
+  { label: "Regulatory disclosures", href: "/regulatory-disclosures", active: false },
   { label: "Intellectual property", href: "/legal/intellectual-property", active: false },
 ];
 
