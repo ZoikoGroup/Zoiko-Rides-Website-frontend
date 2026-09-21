@@ -100,17 +100,18 @@ export function HelpDirectory() {
           Browse all help topics
         </h2>
         <p className="text-base font-normal leading-6 text-gray-600 font-['Inter']">
-          Select any topic for a quick summary of what it covers, then continue
-          if you need the full<br className="hidden sm:inline" /> detail.
+          Select any topic for a quick summary of what it covers, then continue if you need the full
+          <br />
+          detail.
         </p>
       </ScrollReveal>
 
-      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {columns.map((column, index) => {
           return (
             <ScrollReveal
               key={column.title}
-              delay={0.04 * (index % 4)}
+              delay={0.04 * (index % 3)}
               className={
                 column.highlight
                   ? "rounded-[20px] outline outline-1 outline-offset-[-1px] outline-orange-200 bg-stone-50 p-6"
@@ -150,7 +151,7 @@ export function HelpDirectory() {
                       <img
                         src="/images/help-centre/SVG (8).svg"
                         alt=""
-                        className="size-3.5 opacity-40 shrink-0"
+                        className="size-3.5 shrink-0"
                       />
                     </Link>
                   </li>

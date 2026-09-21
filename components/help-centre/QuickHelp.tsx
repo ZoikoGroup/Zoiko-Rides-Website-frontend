@@ -14,18 +14,19 @@ export function QuickHelp() {
   return (
     <section
       id="quick-help"
-      className="w-full bg-white px-6 py-16 sm:px-12 lg:px-36"
+      className="w-full bg-white px-6 py-[72px] sm:px-12 lg:px-36"
     >
-      <ScrollReveal className="mx-auto mb-7 flex max-w-[640px] flex-col gap-5 pt-[3px]">
-        <p className="text-xs font-bold uppercase leading-4 tracking-wide text-zinc-500 font-['Inter']">
-          QUICK HELP
-        </p>
-        <h2 className="text-3xl font-bold leading-10 text-zinc-900 font-['Space_Grotesk'] sm:text-4xl">
-          Payment &amp; pricing
-        </h2>
-      </ScrollReveal>
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
+        <ScrollReveal className="flex flex-col gap-[13px]">
+          <p className="text-xs font-bold uppercase leading-4 tracking-wide text-zinc-500 font-['Inter']">
+            QUICK HELP
+          </p>
+          <h2 className="text-4xl font-bold leading-10 text-zinc-900 font-['Space_Grotesk']">
+            Payment &amp; pricing
+          </h2>
+        </ScrollReveal>
 
-      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ label, iconSrc, href }, index) => (
           <ScrollReveal
             key={label}
@@ -46,17 +47,17 @@ export function QuickHelp() {
         ))}
       </div>
 
-      <div className="mx-auto mt-7 flex w-full max-w-[1440px] flex-wrap items-center gap-5">
-        <Link
-          href="/payments"
-          className="rounded-[999px] outline outline-1 outline-offset-[-1px] outline-zinc-900 px-6 py-3 text-base font-semibold text-zinc-900 font-['Inter'] transition-colors hover:bg-zinc-900 hover:text-white"
-        >
-          View payment help
-        </Link>
-        <p className="max-w-[520px] text-sm text-zinc-500 font-['Inter']">
-          This links to the dedicated Payments experience, which remains the
-          source of truth for charges and refunds.
-        </p>
+        <div className="mt-7 flex w-full flex-wrap items-center gap-5">
+          <Link
+            href="/payments"
+            className="rounded-[999px] outline outline-1 outline-offset-[-1px] outline-zinc-900 px-6 py-3 text-base font-semibold text-zinc-900 font-['Inter'] transition-colors hover:bg-zinc-900 hover:text-white"
+          >
+            View payment help
+          </Link>
+          <p className="text-sm text-zinc-500 font-['Inter']">
+            This links to the dedicated Payments experience, which remains the source of truth for charges and refunds.
+          </p>
+        </div>
       </div>
     </section>
   );

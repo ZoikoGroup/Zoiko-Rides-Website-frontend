@@ -33,6 +33,7 @@ export default function RideHelpPage() {
       <ReportIssueForm />
       <HelpCentreFaq />
       <StillStuckCta />
+      <div className="h-[10px] w-full bg-white" />
     </main>
   );
 }

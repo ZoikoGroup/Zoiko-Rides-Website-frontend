@@ -346,6 +346,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={scrollToTop}
+                  suppressHydrationWarning
                   className="text-center text-yellow-500 text-xs font-semibold font-sans hover:text-yellow-400 transition-colors cursor-pointer"
                 >
                   Back to top ↑

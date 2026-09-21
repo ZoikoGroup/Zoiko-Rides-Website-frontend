@@ -25,7 +25,7 @@ export function ReportIssueForm() {
       className="w-full bg-[#0C1323] px-6 py-20 sm:px-12 lg:px-36 bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage:
-          "url('/images/help-centre/Background - 2026-09-18T210016.037.png')",
+          "url('/images/help-centre/SUPPORT STATUS.png')",
       }}
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-8">
@@ -37,9 +37,10 @@ export function ReportIssueForm() {
             <h2 className="text-3xl font-bold leading-10 text-white font-['Space_Grotesk'] sm:text-4xl">
               Report an issue
             </h2>
-            <p className="text-base font-normal leading-6 text-neutral-300 font-['Inter']">
+            <p className="text-base font-normal leading-6 text-[#B7B9C8] font-['Inter']">
               Tell us what happened. You&apos;ll see a clear status the whole way through, with retry
-              <br className="hidden sm:inline" /> options if anything goes wrong.
+              <br />
+              options if anything goes wrong.
             </p>
           </div>
         </ScrollReveal>
@@ -61,6 +62,7 @@ export function ReportIssueForm() {
                   id="issue-topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
+                  suppressHydrationWarning
                   className="rounded-[10px] border border-stone-200 bg-white px-4 py-3 text-sm font-medium text-zinc-900 outline-none font-['Inter'] focus:border-blue-600"
                 >
                   {topics.map((t) => (
@@ -83,6 +85,7 @@ export function ReportIssueForm() {
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   placeholder="A few details help us route this correctly"
+                  suppressHydrationWarning
                   className="min-h-28 rounded-[10px] border border-stone-200 bg-white px-3.5 py-3 text-sm font-medium text-zinc-900 outline-none font-['Inter'] placeholder:text-neutral-500 focus:border-blue-600"
                 />
               </div>
@@ -90,6 +93,7 @@ export function ReportIssueForm() {
               <button
                 type="button"
                 onClick={() => setStatus("failed")}
+                suppressHydrationWarning
                 className="rounded-[999px] bg-blue-600 px-7 py-3.5 text-center text-base font-semibold text-white font-['Inter'] transition-colors hover:bg-blue-700"
               >
                 Submit report
@@ -110,6 +114,7 @@ export function ReportIssueForm() {
                 <button
                   type="button"
                   onClick={() => setStatus("form")}
+                  suppressHydrationWarning
                   className="rounded-[999px] bg-blue-600 px-7 py-3.5 text-base font-semibold text-white font-['Inter'] transition-colors hover:bg-blue-700"
                 >
                   Retry
@@ -117,6 +122,7 @@ export function ReportIssueForm() {
                 <button
                   type="button"
                   onClick={() => setStatus("unavailable")}
+                  suppressHydrationWarning
                   className="rounded-[999px] border border-stone-200 px-6 py-3 text-base font-semibold text-zinc-900 font-['Inter']"
                 >
                   Preview unavailable
@@ -137,6 +143,7 @@ export function ReportIssueForm() {
               <button
                 type="button"
                 onClick={() => setStatus("form")}
+                suppressHydrationWarning
                 className="self-start rounded-[999px] border border-stone-200 px-6 py-3 text-base font-semibold text-zinc-900 font-['Inter']"
               >
                 Back to form
@@ -151,6 +158,7 @@ export function ReportIssueForm() {
             <button
               type="button"
               onClick={() => setStatus("failed")}
+              suppressHydrationWarning
               className="text-sm font-semibold text-blue-600 underline font-['Inter']"
             >
               Failed
@@ -158,6 +166,7 @@ export function ReportIssueForm() {
             <button
               type="button"
               onClick={() => setStatus("unavailable")}
+              suppressHydrationWarning
               className="text-sm font-semibold text-blue-600 underline font-['Inter']"
             >
               Unavailable
@@ -165,6 +174,7 @@ export function ReportIssueForm() {
             <button
               type="button"
               onClick={() => setStatus("form")}
+              suppressHydrationWarning
               className="text-sm font-semibold text-blue-600 underline font-['Inter']"
             >
               Back to form

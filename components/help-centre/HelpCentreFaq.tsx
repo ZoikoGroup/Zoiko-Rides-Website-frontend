@@ -16,7 +16,8 @@ const faqs: {
     answer: (
       <>
         Use the approved trip-specific support flow. Sign in when ride or account context
-        <br className="hidden sm:inline" /> is required.
+        <br />
+        is required.
       </>
     ),
     linkLabel: "Get help with a ride →",
@@ -111,6 +112,7 @@ export function HelpCentreFaq() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   aria-expanded={isOpen}
+                  suppressHydrationWarning
                   className="flex w-full cursor-pointer items-center justify-between gap-4 px-1 py-7 text-left"
                 >
                   <span className="text-lg font-semibold text-zinc-900 font-['Space_Grotesk']">
@@ -155,3 +157,5 @@ export function HelpCentreFaq() {
     </section>
   );
 }
+
+export default HelpCentreFaq;
