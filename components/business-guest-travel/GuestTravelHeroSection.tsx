@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function GuestTravelHeroSection() {
   return (
     <section className="relative w-full overflow-hidden bg-[#0A1128] py-16 sm:py-20">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col items-center gap-16 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col items-center gap-16 px-6 sm:px-10 lg:px-16">
         {/* Top Hero: Split Content Left, Image Right */}
         <div className="flex w-full flex-col items-start justify-between gap-12 lg:flex-row lg:items-center lg:gap-14">
           <div className="flex flex-1 flex-col items-start gap-4 max-w-[626px]">
@@ -180,7 +181,7 @@ export default function GuestTravelHeroSection() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function AccessibilitySafetySupportSection() {
   return (
@@ -15,7 +16,7 @@ export default function AccessibilitySafetySupportSection() {
         />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="relative mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[850px] flex-col items-start gap-3">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-[#88A4C4]">
@@ -80,7 +81,7 @@ export default function AccessibilitySafetySupportSection() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

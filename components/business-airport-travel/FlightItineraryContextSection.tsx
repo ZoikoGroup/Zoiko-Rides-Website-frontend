@@ -1,5 +1,7 @@
 "use client";
 
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
+
 const statusItems = [
   {
     title: "Not used",
@@ -46,7 +48,7 @@ const statusItems = [
 export default function FlightItineraryContextSection() {
   return (
     <section className="w-full bg-[#F5F4F1] py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-8 px-6 sm:px-10 lg:px-16 xl:px-28">
+      <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col gap-8 px-6 sm:px-10 lg:px-16 xl:px-28">
         {/* Header Section */}
         <div className="flex max-w-[850px] flex-col items-start gap-3">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-tight text-blue-600">
@@ -87,7 +89,7 @@ export default function FlightItineraryContextSection() {
             We never claim universal real-time flight tracking — when a provider is unavailable or stale, pickup falls back to the booked requested time with explicit instructions.
           </p>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

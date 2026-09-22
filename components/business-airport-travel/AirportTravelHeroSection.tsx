@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function AirportTravelHeroSection() {
   return (
@@ -10,7 +11,7 @@ export default function AirportTravelHeroSection() {
       <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 -left-20 h-96 w-96 rounded-full bg-indigo-600/10 blur-3xl" />
 
-      <div className="relative mx-auto flex w-full max-w-[1360px] flex-col items-center justify-between gap-12 px-6 sm:px-10 lg:flex-row lg:gap-14 lg:px-16">
+      <ScrollReveal className="relative mx-auto flex w-full max-w-[1360px] flex-col items-center justify-between gap-12 px-6 sm:px-10 lg:flex-row lg:gap-14 lg:px-16">
         {/* Left Column: Heading & CTAs */}
         <div className="flex flex-1 flex-col items-start gap-5">
           <div className="inline-flex items-center">
@@ -96,7 +97,7 @@ export default function AirportTravelHeroSection() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

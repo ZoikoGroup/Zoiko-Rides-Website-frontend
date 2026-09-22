@@ -107,7 +107,7 @@ export function Header() {
               Sign in
             </Link>
             <Link
-              href="/ride"
+              href="/get-a-ride"
               onClick={() => setOpenMenu(null)}
               className="rounded-full bg-brand-blue px-5 py-2.5 font-sans text-[15px] font-semibold leading-none text-white shadow-sm shadow-brand-blue/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-blue/40 active:translate-y-0"
             >
@@ -147,7 +147,7 @@ export function Header() {
                 ))}
                 <div className="my-2 h-px bg-brand-navy/10" />
                 <Link
-                  href="/ride-help"
+                  href="/help-centre"
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-lg px-3 py-2.5 transition-colors hover:bg-brand-blue/5 ${NAV_TEXT} text-[#12131c]/70`}
                 >
@@ -161,7 +161,7 @@ export function Header() {
                   Sign in
                 </Link>
                 <Link
-                  href="/ride"
+                  href="/get-a-ride"
                   onClick={() => setMobileOpen(false)}
                   className="mt-2 rounded-full bg-brand-blue px-5 py-2.5 text-center text-[15px] font-semibold leading-none text-white"
                 >
