@@ -1,5 +1,7 @@
 "use client";
 
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
+
 const assuranceSteps = [
   { label: "Requested", active: false },
   { label: "Capacity pending", active: false },
@@ -17,7 +19,7 @@ export default function ScheduledAssuranceSection() {
       {/* Background Subtle Gradient & Glow */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0A1128] via-[#0E1B3D] to-[#0A1128] opacity-95" />
 
-      <div className="relative mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="relative mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[800px] flex-col items-start gap-3">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-indigo-300">
@@ -54,7 +56,7 @@ export default function ScheduledAssuranceSection() {
             &ldquo;Capacity pending&rdquo; is never shown as confirmed, and no named driver appears until the current authoritative assignment exists.
           </p>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

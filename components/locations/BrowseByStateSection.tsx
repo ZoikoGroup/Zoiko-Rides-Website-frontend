@@ -25,7 +25,7 @@ const STATE_DATA: Record<string, StateCity[]> = {
     {
       name: "Pune",
       state: "Maharashtra",
-      image: "/images/locations/Background (14).png",
+      image: "/images/locations/Background (9).png",
       servicesCount: "5 services available",
       badge: "Ride Available",
     },

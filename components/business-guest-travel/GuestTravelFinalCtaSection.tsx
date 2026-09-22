@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function GuestTravelFinalCtaSection() {
   return (
     <section className="w-full bg-white py-12 sm:py-16 md:py-20">
-      <div className="mx-auto w-full max-w-[1360px] px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="mx-auto w-full max-w-[1360px] px-6 sm:px-10 lg:px-16">
         {/* Rounded Card Banner */}
         <div className="relative overflow-hidden rounded-[28px] bg-[#0A1128] px-6 py-16 text-center sm:px-12 sm:py-20">
           {/* Background Image / Overlay */}
@@ -44,7 +45,7 @@ export default function GuestTravelFinalCtaSection() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

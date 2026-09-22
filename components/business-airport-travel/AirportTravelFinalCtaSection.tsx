@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function AirportTravelFinalCtaSection() {
   return (
     <section className="w-full bg-white pb-20 pt-8 sm:pb-28">
-      <div className="mx-auto max-w-[1100px] px-6 sm:px-10">
+      <ScrollReveal className="mx-auto max-w-[1100px] px-6 sm:px-10">
         <div className="relative overflow-hidden rounded-3xl bg-[#0A1128] px-8 py-16 text-center text-white shadow-2xl sm:px-16 md:py-20">
           {/* Subtle Ambient Light */}
           <div className="pointer-events-none absolute -right-16 -top-16 h-80 w-80 rounded-full bg-blue-600/15 blur-3xl" />
@@ -35,7 +36,7 @@ export default function AirportTravelFinalCtaSection() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

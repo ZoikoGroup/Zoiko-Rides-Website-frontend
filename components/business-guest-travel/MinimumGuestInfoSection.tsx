@@ -1,5 +1,7 @@
 "use client";
 
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
+
 const guestDataFields = [
   { label: "Guest name", requirement: "Required" },
   { label: "Approved contact", requirement: "Where configured" },
@@ -11,7 +13,7 @@ const guestDataFields = [
 export default function MinimumGuestInfoSection() {
   return (
     <section className="w-full bg-[#F8FAFC] py-16 sm:py-20 md:py-24">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[800px] flex-col items-start gap-3">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -57,7 +59,7 @@ export default function MinimumGuestInfoSection() {
             </p>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
