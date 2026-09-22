@@ -69,8 +69,10 @@ export default function FAQ() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
+      className="w-full overflow-hidden font-['Space_Grotesk']"
     >
+      {/* ===== DESKTOP (unchanged) ===== */}
+      <div className="hidden bg-white py-16 sm:py-20 lg:block lg:py-24">
       <div className="mx-auto flex w-full max-w-[1160px] flex-col px-5 sm:px-8 lg:px-10">
         {/* HEADER */}
         <div
@@ -201,6 +203,70 @@ export default function FAQ() {
               {link}
             </button>
           ))}
+        </div>
+      </div>
+      </div>
+
+      {/* ===== MOBILE (Figma mobile frames, nodes 1926:5694 + 1926:5607) ===== */}
+      <div className="flex flex-col gap-3 border-t border-[#eef0f6] bg-white px-5 py-[70px] lg:hidden">
+        <p className="font-['Inter'] text-[11px] font-bold text-[#2451ff]">
+          QUESTIONS
+        </p>
+        <h2 className="font-['Inter'] text-xl font-extrabold leading-[25.6px] tracking-[-0.2px] text-[#0f1222]">
+          Frequently asked
+        </h2>
+
+        <div className="border-t border-[#e4e7f0]">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div key={faq.question} className="border-b border-[#e4e7f0]">
+                <button
+                  type="button"
+                  onClick={() => toggleFAQ(index)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-6 py-4 text-left"
+                >
+                  <span className="font-['Inter'] text-sm font-bold leading-[19.6px] text-black">
+                    {faq.question}
+                  </span>
+                  <span
+                    className={`flex size-[22px] shrink-0 items-center justify-center rounded-full border border-[#e4e7f0] font-['Inter'] text-sm font-bold text-[#5a6178] transition-transform duration-300 ${
+                      isOpen ? "rotate-45" : ""
+                    }`}
+                  >
+                    +
+                  </span>
+                </button>
+                {isOpen && (
+                  <p className="max-w-[640px] pb-4 font-['Inter'] text-[13px] leading-6 text-[#5a6178]">
+                    {faq.answer}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div
+          className="mt-2 flex flex-col gap-[9.3px] rounded-[20px] px-5 pt-[25px] pb-[26px]"
+          style={{
+            backgroundImage:
+              "linear-gradient(159.5deg, rgb(24, 26, 44) 0.4%, rgb(48, 53, 97) 103%)",
+          }}
+        >
+          <h3 className="text-center font-['Inter'] text-[19px] font-extrabold tracking-[-0.19px] text-white">
+            Your ride, right when you need it.
+          </h3>
+          <p className="pb-2.5 text-center font-['Inter'] text-[13px] leading-[19.5px] text-[#dce4ff]">
+            Enter a trip above to see options currently offered near you.
+          </p>
+          <button
+            type="button"
+            className="w-full rounded-xl bg-white px-5 py-3.5 text-center font-['Inter'] text-sm font-extrabold text-[#1636b8]"
+          >
+            See ride options
+          </button>
         </div>
       </div>
     </section>

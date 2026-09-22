@@ -33,8 +33,10 @@ export default function RideOptions() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-slate-50 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
+      className="w-full overflow-hidden font-['Space_Grotesk']"
     >
+      {/* ===== DESKTOP (unchanged) ===== */}
+      <div className="hidden bg-slate-50 py-16 sm:py-20 lg:block lg:py-24">
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16 xl:px-24">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-20">
           {/* LEFT COLUMN */}
@@ -225,6 +227,110 @@ export default function RideOptions() {
                   <div className="ml-4 h-4 w-11 rounded bg-white/20 transition-transform duration-300 group-hover/ride:scale-105" />
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      {/* ===== MOBILE (Figma mobile frame, node 1926:1232) ===== */}
+      <div className="flex flex-col gap-2.5 bg-[#f5f4f1] px-5 py-[70px] lg:hidden">
+        <p className="font-['Inter'] text-[11px] font-bold text-[#2451ff]">
+          RIDE / RIDE OPTIONS
+        </p>
+
+        <div className="flex flex-col gap-2">
+          <h1 className="font-['Inter'] text-[28px] font-extrabold leading-[32.2px] tracking-[-0.28px] text-[#0f1222]">
+            Ride options
+          </h1>
+          <p className="font-['Inter'] text-sm leading-[21.7px] text-[#5a6178]">
+            Enter your pickup and destination to see what&apos;s currently
+            offered for your trip — with price, pickup timing and what each
+            option can carry, confirmed before you book.
+          </p>
+        </div>
+
+        <div className="flex w-fit items-center gap-1.5 rounded-full border border-[#e4e7f0] bg-[#f6f7fb] px-2.5 py-1.5">
+          <span className="flex size-3.5 items-center justify-center rounded-[7px] bg-[#2451ff] text-[9.5px] font-extrabold text-white">
+            i
+          </span>
+          <span className="font-['Inter'] text-[11.5px] font-semibold text-[#5a6178]">
+            Inform mode — no trip entered yet
+          </span>
+        </div>
+
+        <div className="rounded-[20px] border border-[#e4e7f0] bg-white p-1.5 pt-3 drop-shadow-[0px_1px_1px_rgba(15,18,34,0.04)]">
+          <div className="flex items-center gap-2.5 border-b border-[#eef0f6] p-3">
+            <span className="size-2 shrink-0 rounded-[4px] bg-[#8a90a3]" />
+            <span className="font-['Inter'] text-sm text-[#8a90a3]">
+              Enter pickup location
+            </span>
+          </div>
+          <div className="flex items-center gap-2.5 p-3">
+            <span className="size-2 shrink-0 rounded-[2px] bg-[#2451ff]" />
+            <span className="font-['Inter'] text-sm text-[#8a90a3]">
+              Where to?
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2.5">
+          <button
+            type="button"
+            className="w-full rounded-xl bg-[#2451ff] px-3.5 py-[18px] pb-3.5 text-center font-['Inter'] text-[14.5px] font-bold text-white"
+          >
+            See ride options
+          </button>
+          <button
+            type="button"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#e4e7f0] p-3"
+          >
+            <img
+              src="/images/ride-options/mobile-location-icon.svg"
+              alt=""
+              className="size-3.5"
+            />
+            <span className="font-['Inter'] text-sm font-semibold text-[#0f1222]">
+              Use current location
+            </span>
+          </button>
+        </div>
+
+        <p className="font-['Inter'] text-xs leading-[18px] text-[#8a90a3] italic">
+          Options, price and pickup timing are confirmed once you enter a
+          destination.
+        </p>
+
+        <div className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[20px] bg-[#0b1220]">
+          <img
+            src="/images/ride-options/mobile-hero-city.jpg"
+            alt=""
+            className="absolute inset-0 size-full object-cover opacity-50"
+          />
+          <div className="relative flex flex-col gap-2.5 bg-gradient-to-t from-[rgba(11,18,32,0.95)] from-[20%] to-[rgba(11,18,32,0.15)] p-7">
+            <span className="w-fit rounded-full bg-[#eef1f7] px-2.5 py-1 font-['Space_Grotesk'] text-xs font-semibold text-[#4b5468]">
+              INFORM MODE — no trip entered yet
+            </span>
+            <div className="flex items-center justify-between rounded-xl border border-white/[0.14] bg-white/[0.06] px-4 pt-5 pb-4">
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="h-2.5 w-[133px] rounded-[5px] bg-white/[0.16]" />
+                <div className="h-2.5 w-19 rounded-[5px] bg-white/[0.16]" />
+              </div>
+              <div className="h-4 w-11 rounded-[5px] bg-white/[0.16]" />
+            </div>
+            <div className="flex items-center justify-between rounded-xl border border-white/[0.14] bg-white/[0.06] p-4">
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="h-2.5 w-[114px] rounded-[5px] bg-white/[0.16]" />
+                <div className="h-2.5 w-[68px] rounded-[5px] bg-white/[0.16]" />
+              </div>
+              <div className="h-4 w-11 rounded-[5px] bg-white/[0.16]" />
+            </div>
+            <div className="flex items-center justify-between rounded-xl border border-white/[0.14] bg-white/[0.06] p-4">
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="h-2.5 w-[125px] rounded-[5px] bg-white/[0.16]" />
+                <div className="h-2.5 w-[61px] rounded-[5px] bg-white/[0.16]" />
+              </div>
+              <div className="h-4 w-11 rounded-[5px] bg-white/[0.16]" />
             </div>
           </div>
         </div>

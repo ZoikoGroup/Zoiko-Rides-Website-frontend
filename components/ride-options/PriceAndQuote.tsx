@@ -32,8 +32,10 @@ export default function PriceAndQuote() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
+      className="w-full overflow-hidden font-['Space_Grotesk']"
     >
+      {/* ===== DESKTOP (unchanged) ===== */}
+      <div className="hidden bg-white py-16 sm:py-20 lg:block lg:py-24">
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-5 sm:px-8 md:grid-cols-2 md:gap-12 lg:gap-16 lg:px-16 xl:px-24">
         {/* LEFT COLUMN */}
         <div
@@ -137,6 +139,74 @@ export default function PriceAndQuote() {
             Continue with current option
           </button>
         </div>
+      </div>
+      </div>
+
+      {/* ===== MOBILE (Figma mobile frame, node 1926:1426) ===== */}
+      <div className="flex flex-col gap-3 border-t border-[#eef0f6] px-5 py-20 lg:hidden">
+        <p className="font-['Inter'] text-[11px] font-bold text-[#2451ff]">
+          PRICE &amp; QUOTE
+        </p>
+
+        <div className="flex flex-col gap-1.5">
+          <h2 className="font-['Inter'] text-xl font-extrabold leading-[25.6px] tracking-[-0.2px] text-[#0f1222]">
+            What you see is what&apos;s current.
+          </h2>
+          <p className="font-['Inter'] text-sm leading-[21.7px] text-[#5a6178]">
+            Every price on this page comes from your live trip quote — never
+            estimated locally. Quotes are versioned and can expire, so we say
+            clearly when it&apos;s time to refresh.
+          </p>
+        </div>
+
+        <div className="rounded-[20px] border border-[#e4e7f0] bg-gradient-to-b from-[#fbfcff] to-[#f5f7ff] px-[18px] pt-[29px] pb-[23px]">
+          <div className="flex items-center gap-2.5">
+            <span className="size-1.5 rounded-[3px] bg-[#12875a]" />
+            <span className="font-['Inter'] text-[11.5px] font-bold text-[#12875a]">
+              Current quote
+            </span>
+          </div>
+          <p className="pt-2 font-['Inter'] text-[30px] font-extrabold tracking-[-0.6px] text-[#0f1222]">
+            $0.00
+          </p>
+          <p className="pb-3.5 font-['Inter'] text-xs text-[#8a90a3]">
+            Expires in 4:32 · refreshes automatically
+          </p>
+
+          <div className="flex flex-col gap-2.5 border-t border-[#e4e7f0] pt-3">
+            <div className="flex items-start justify-between gap-2">
+              <span className="font-['Inter'] text-[13px] text-[#5a6178]">
+                Passenger price
+              </span>
+              <span className="max-w-[175px] text-right font-['Inter'] text-[13px] font-semibold text-[#0f1222]">
+                Shown when quote returns a breakdown
+              </span>
+            </div>
+            <div className="flex items-start justify-between gap-2">
+              <span className="font-['Inter'] text-[13px] text-[#5a6178]">
+                Currency
+              </span>
+              <span className="text-right font-['Inter'] text-[13px] font-semibold text-[#0f1222]">
+                Set by your trip location
+              </span>
+            </div>
+            <div className="flex items-start justify-between gap-2">
+              <span className="font-['Inter'] text-[13px] text-[#5a6178]">
+                Quote status
+              </span>
+              <span className="text-right font-['Inter'] text-[13px] font-semibold text-[#12875a]">
+                Current
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          className="w-full rounded-xl bg-[#2451ff] p-3.5 text-center font-['Inter'] text-[14.5px] font-bold text-white"
+        >
+          Continue with current option
+        </button>
       </div>
     </section>
   );

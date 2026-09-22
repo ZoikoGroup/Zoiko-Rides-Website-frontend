@@ -50,8 +50,10 @@ export default function PlanningAhead() {
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-slate-50 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
+      className="w-full overflow-hidden font-['Space_Grotesk']"
     >
+      {/* ===== DESKTOP (unchanged) ===== */}
+      <div className="hidden bg-slate-50 py-16 sm:py-20 lg:block lg:py-24">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-5 sm:px-8 lg:px-16 xl:px-24">
         {/* HEADER */}
         <div
@@ -136,6 +138,76 @@ export default function PlanningAhead() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+      </div>
+
+      {/* ===== MOBILE (Figma mobile frame, node 1926:1627) ===== */}
+      <div className="flex flex-col gap-3 border-t border-[#eef0f6] px-5 py-20 lg:hidden">
+        <p className="font-['Inter'] text-[11px] font-bold text-[#2451ff]">
+          PLANNING AHEAD
+        </p>
+
+        <div className="flex flex-col gap-1.75">
+          <h2 className="font-['Inter'] text-xl font-extrabold leading-[25.6px] tracking-[-0.2px] text-[#0f1222]">
+            Not ready to ride right now?
+          </h2>
+          <p className="font-['Inter'] text-sm leading-[21.7px] text-[#5a6178]">
+            If your trip isn&apos;t right now, route it to the flow built for
+            it — we don&apos;t reuse an on-demand quote as scheduled pricing.
+          </p>
+        </div>
+
+        <div className="rounded-[20px] border border-[#e4e7f0] bg-white">
+          <div className="h-[140px] w-full overflow-hidden rounded-t-[20px]">
+            <img
+              src="/images/ride-options/mobile-schedule-ahead.jpg"
+              alt="Booking ahead of time"
+              className="size-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5 p-4">
+            <p className="font-['Inter'] text-[15px] font-extrabold text-[#0f1222]">
+              Booking ahead of time
+            </p>
+            <p className="pb-1.5 font-['Inter'] text-[12.5px] leading-[18.75px] text-[#5a6178]">
+              Set a pickup time in advance for flights, meetings, or anything
+              you&apos;d rather not leave to chance. Eligible options and
+              pricing are confirmed when you schedule.
+            </p>
+            <button
+              type="button"
+              className="w-full rounded-xl border border-[#2451ff] p-3 text-center font-['Inter'] text-sm font-bold text-[#2451ff]"
+            >
+              Schedule a ride
+            </button>
+          </div>
+        </div>
+
+        <div className="rounded-[20px] border border-[#e4e7f0] bg-white">
+          <div className="h-[140px] w-full overflow-hidden rounded-t-[20px]">
+            <img
+              src="/images/ride-options/mobile-airport-ahead.jpg"
+              alt="Picked up at the airport"
+              className="size-full object-cover"
+            />
+          </div>
+          <div className="flex flex-col gap-1.5 p-4">
+            <p className="font-['Inter'] text-[15px] font-extrabold text-[#0f1222]">
+              Picked up at the airport
+            </p>
+            <p className="pb-1.5 font-['Inter'] text-[12.5px] leading-[18.75px] text-[#5a6178]">
+              Airport pickup, drop-off zones and terminal rules follow your
+              airport&apos;s own requirements — set up your details there
+              rather than here.
+            </p>
+            <button
+              type="button"
+              className="w-full rounded-xl border border-[#2451ff] p-3 text-center font-['Inter'] text-sm font-bold text-[#2451ff]"
+            >
+              Airport rides
+            </button>
+          </div>
         </div>
       </div>
     </section>
