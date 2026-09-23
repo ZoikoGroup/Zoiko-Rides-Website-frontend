@@ -88,7 +88,7 @@ export default function GoodToKnow() {
           </h2>
 
           <p className="mt-4 max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
-            Rides are a live, real-world service — here's the normal
+            Rides are a live, real-world service — here&apos;s the normal
             variability you might see, explained calmly and in advance.
           </p>
         </div>

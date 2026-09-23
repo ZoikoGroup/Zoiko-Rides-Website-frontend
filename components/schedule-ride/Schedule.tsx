@@ -147,7 +147,7 @@ export default function Schedule() {
 
       {/* ===== MOBILE (Figma mobile frame, node 1911:1235 + 1911:1252) ===== */}
       <div className="lg:hidden">
-        <div className="bg-[#12131c] px-5 pt-[27px] pb-[170px]">
+        <div className="bg-[#12131c] px-5 pt-[27px] pb-[160px]">
           <p className="font-['Inter'] text-[11px] font-bold tracking-[0.88px] text-[#7c9cff]">
             RIDE · SCHEDULE A RIDE
           </p>
@@ -177,7 +177,7 @@ export default function Schedule() {
           </div>
         </div>
 
-        <div className="-mt-[130px] px-5 pb-40">
+        <div className="-mt-[110px] px-5 pb-40">
         <div className="rounded-[18px] border border-[rgba(18,19,28,0.1)] bg-white p-[18px] shadow-[0px_20px_44px_-16px_rgba(18,19,28,0.32)]">
           <h2 className="font-['Space_Grotesk'] text-[15px] font-bold text-[#1a1b24]">
             Plan your trip

@@ -115,7 +115,7 @@ export default function TaskGuide() {
 
           {/* Heading */}
           <h2 className="font-['Inter'] text-3xl font-bold leading-tight text-[#111827] sm:text-4xl sm:leading-10">
-            Find guidance by what you're trying to do.
+            Find guidance by what you&apos;re trying to do.
           </h2>
 
           {/* Description */}

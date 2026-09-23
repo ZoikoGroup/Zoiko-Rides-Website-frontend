@@ -89,7 +89,7 @@ export function LoadingScreen() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(false);
+      setTimeout(() => setVisible(false), 0);
       return;
     }
 
