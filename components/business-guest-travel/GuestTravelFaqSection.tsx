@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 interface FaqItem {
   question: string;
@@ -54,7 +55,7 @@ export default function GuestTravelFaqSection() {
 
   return (
     <section className="w-full bg-white py-16 sm:py-20 md:py-24">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col items-center gap-12 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col items-center gap-12 px-6 sm:px-10 lg:px-16">
         {/* Header - Centered */}
         <div className="flex flex-col items-center gap-3 text-center">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -110,7 +111,7 @@ export default function GuestTravelFaqSection() {
             );
           })}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

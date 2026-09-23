@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 export default function GetApp() {
@@ -9,7 +8,6 @@ export default function GetApp() {
 
   useEffect(() => {
     const element = sectionRef.current;
-
     if (!element) return;
 
     const observer = new IntersectionObserver(
@@ -19,136 +17,82 @@ export default function GetApp() {
           observer.unobserve(element);
         }
       },
-      {
-        threshold: 0.12,
-      }
+      { threshold: 0.12 }
     );
 
     observer.observe(element);
-
     return () => observer.disconnect();
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-white py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
+      className="w-full overflow-hidden bg-white py-16 font-['Space_Grotesk'] border-t border-stone-200 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 sm:gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10">
         {/* LEFT CONTENT */}
         <div
-          className={`
-            flex flex-col items-start gap-3.5
-            transition-all
-            duration-700
-            ease-out
-            ${
-              visible
-                ? "translate-x-0 opacity-100"
-                : "-translate-x-10 opacity-0"
-            }
-          `}
+          className={`flex flex-col items-start gap-2 sm:gap-3.5 transition-all duration-700 ease-out ${
+            visible ? "translate-x-0 opacity-100" : "-translate-x-10 opacity-0"
+          }`}
         >
-          <p className="text-xs font-semibold leading-5 tracking-tight text-blue-600">
-            GET THE APP
+          <p className="text-xs font-semibold leading-5 tracking-tight text-blue-600 uppercase">
+            Get the app
           </p>
 
-          <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-4xl">
-            The web experience
-            <br />
-            carries over — the app just
-            <br />
-            keeps it moving
+          <h2 className="max-w-xl text-2xl sm:text-4xl font-bold leading-tight tracking-tight text-zinc-900">
+            The web experience carries over — the app just keeps it moving
           </h2>
 
-          <p className="max-w-xl text-sm leading-6 text-zinc-600 sm:text-base">
-            Plan and book right here in the browser. If you switch to
-            the Zoiko app, your quote, guidance and assignment are
-            re-checked fresh — never carried over as stale data.
+          <p className="max-w-xl text-xs sm:text-base leading-5 sm:leading-6 text-zinc-600 font-['Inter']">
+            Plan and book right here in the browser. If you switch to the Zoiko
+            app, your quote, guidance and assignment are re-checked fresh — never
+            carried over as stale data.
           </p>
         </div>
 
         {/* RIGHT APP CARD */}
         <div
-          className={`
-            flex w-full flex-col items-center rounded-2xl
-            border border-stone-200
-            bg-white
-            p-5
-            transition-all
-            duration-700
-            ease-out
-            hover:border-stone-300
-            hover:shadow-lg
-            ${
-              visible
-                ? "translate-x-0 opacity-100"
-                : "translate-x-10 opacity-0"
-            }
-          `}
-          style={{
-            transitionDelay: "180ms",
-          }}
+          className={`flex w-full max-w-sm mx-auto lg:mx-0 lg:ml-auto flex-col items-center rounded-[20px] border border-stone-200 bg-stone-50 sm:bg-white p-6 sm:p-7 transition-all duration-700 ease-out hover:border-stone-300 hover:shadow-lg shadow-sm ${
+            visible ? "translate-x-0 opacity-100" : "translate-x-10 opacity-0"
+          }`}
+          style={{ transitionDelay: "180ms" }}
         >
-          {/* QR Code */}
-          <div className="relative h-28 w-28 overflow-hidden rounded-lg bg-zinc-900">
-            <Image
-              src="/images/airport-rides/qr-code.png"
-              alt="Scan QR code to continue in the Zoiko app"
-              fill
-              sizes="112px"
-              className="object-cover"
-            />
-          </div>
-
           {/* Scan Text */}
-          <p className="mt-3.5 text-center text-xs leading-5 text-zinc-500">
+          <p className="text-center text-sm font-semibold text-zinc-900 font-['Space_Grotesk']">
             Scan to continue in the app
           </p>
 
-          {/* Store Buttons */}
-          <div className="pt-4">
-            <div className="flex flex-wrap justify-center gap-2.5">
-              <a
-                href="#"
-                className="
-                  rounded-lg
-                  bg-zinc-900
-                  px-3.5
-                  py-2
-                  text-xs
-                  font-normal
-                  leading-4
-                  text-white
-                  transition-all
-                  duration-300
-                  hover:-translate-y-0.5
-                  hover:bg-zinc-800
-                "
-              >
-                App Store
-              </a>
+          {/* QR Code Container with SVG.svg */}
+          <div className="my-4 flex size-24 items-center justify-center rounded-2xl bg-white border border-stone-200 shadow-sm">
+            <img
+              src="/images/airport-rides/SVG.svg"
+              alt="Scan QR code to continue in the Zoiko app"
+              className="size-14 object-contain"
+            />
+          </div>
 
-              <a
-                href="#"
-                className="
-                  rounded-lg
-                  bg-zinc-900
-                  px-3.5
-                  py-2
-                  text-xs
-                  font-normal
-                  leading-4
-                  text-white
-                  transition-all
-                  duration-300
-                  hover:-translate-y-0.5
-                  hover:bg-zinc-800
-                "
-              >
-                Google Play
-              </a>
-            </div>
+          {/* Store Buttons */}
+          <div className="flex flex-wrap justify-center gap-2.5">
+            <a
+              href="#"
+              className="flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-800"
+            >
+              <svg className="size-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.85.94-2.93-.91.04-2.02.61-2.67 1.38-.58.67-1.09 1.77-.95 2.82 1.02.08 2.05-.51 2.68-1.27Z" />
+              </svg>
+              <span>App Store</span>
+            </a>
+
+            <a
+              href="#"
+              className="flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-800"
+            >
+              <svg className="size-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M3.609 1.814 13.792 12 3.61 22.186a2.02 2.02 0 0 1-.61-.318V2.132c.18-.12.387-.23.61-.318zm11.233 11.234 2.235-2.235-8.918-5.15 6.683 7.385zm2.235-4.096L19.5 10.35a1.99 1.99 0 0 1 0 3.3l-2.423 1.398-2.57-2.57 2.57-2.526zm-4.47 5.957 6.683 7.385-8.918-5.15 2.235-2.235z" />
+              </svg>
+              <span>Google Play</span>
+            </a>
           </div>
         </div>
       </div>

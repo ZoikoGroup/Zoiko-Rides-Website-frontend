@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function PickupAndAccessibilitySection() {
   return (
     <section className="w-full bg-white py-16 sm:py-20 md:py-24">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-12 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col gap-12 px-6 sm:px-10 lg:px-16">
         {/* Top Split: Image on Left, Text on Right */}
         <div className="flex w-full flex-col items-center justify-between gap-10 lg:flex-row lg:gap-14">
           <div className="relative h-72 w-full max-w-[500px] flex-1 overflow-hidden rounded-2xl shadow-md sm:h-84 lg:h-96">
@@ -76,7 +77,7 @@ export default function PickupAndAccessibilitySection() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

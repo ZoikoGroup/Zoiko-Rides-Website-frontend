@@ -21,6 +21,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             git clean -fd
+            rm -rf node_modules
             npm ci
             npm run build
             pm2 restart zoiko-rides

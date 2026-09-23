@@ -16,10 +16,10 @@ import {
 
 export default function Page() {
   return (
-    <main>
+    <main className="w-full min-h-screen bg-stone-100 overflow-x-hidden">
       <Airport />
-      <Status />
       <Steps />
+      <Status />
       <Flight />
       <Readiness />
       <PickupGuide />

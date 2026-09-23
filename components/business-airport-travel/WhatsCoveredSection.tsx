@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const comparisonRows = [
   {
@@ -38,7 +39,7 @@ const comparisonRows = [
 export default function WhatsCoveredSection() {
   return (
     <section id="whats-covered" className="w-full bg-white py-16 sm:py-20 md:py-24">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col items-center gap-14 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col items-center gap-14 px-6 sm:px-10 lg:px-16">
         {/* Top Split: Text on Left, Image on Right */}
         <div className="flex w-full flex-col items-center justify-between gap-10 lg:flex-row lg:gap-14">
           <div className="flex flex-1 flex-col items-start gap-4">
@@ -97,7 +98,7 @@ export default function WhatsCoveredSection() {
             ))}
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

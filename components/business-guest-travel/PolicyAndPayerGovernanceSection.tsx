@@ -1,5 +1,7 @@
 "use client";
 
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
+
 const stepperItems = [
   {
     step: "1",
@@ -43,7 +45,7 @@ const stepperItems = [
 export default function PolicyAndPayerGovernanceSection() {
   return (
     <section className="w-full bg-white py-16 sm:py-20">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[900px] flex-col items-start gap-3">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -113,7 +115,7 @@ export default function PolicyAndPayerGovernanceSection() {
             A policy block always shows a plain-English reason and a safe next step — never confidential rule logic. The guest is never assumed to be the payer; cost attribution is set by your organization&apos;s configuration.
           </p>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

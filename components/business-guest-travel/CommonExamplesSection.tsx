@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const commonExamples = [
   {
@@ -38,7 +39,7 @@ const commonExamples = [
 export default function CommonExamplesSection() {
   return (
     <section className="w-full bg-[#F8FAFC] py-16 sm:py-20 md:py-24">
-      <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
+      <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[880px] flex-col items-start gap-3">
           <span className="font-['Space_Grotesk'] text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -100,7 +101,7 @@ export default function CommonExamplesSection() {
             Guest travel is distinct from Employee travel and Airport travel — each has its own policy and page.
           </p>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
