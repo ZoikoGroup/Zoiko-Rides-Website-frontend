@@ -273,7 +273,7 @@ export default function TripStatus() {
 
               <p className="mt-1 max-w-2xl text-sm leading-5 text-zinc-600">
                 Your booking and pickup time are unchanged. Let us know
-                if you'd like your driver to head over now instead.
+                if you&apos;d like your driver to head over now instead.
               </p>
             </div>
           </div>

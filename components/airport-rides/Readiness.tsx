@@ -190,7 +190,7 @@ export default function Readiness() {
           </p>
 
           <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Landing isn't the same as ready for pickup
+            Landing isn&apos;t the same as ready for pickup
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base sm:leading-8">
@@ -284,8 +284,8 @@ export default function Readiness() {
                 </span>
 
                 <p className="text-sm leading-6 text-amber-100/80">
-                  A landed flight doesn't start a waiting clock or
-                  mark you ready automatically — that's always your
+                  A landed flight doesn&apos;t start a waiting clock or
+                  mark you ready automatically — that&apos;s always your
                   action.
                 </p>
               </div>

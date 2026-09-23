@@ -204,15 +204,15 @@ export default function Accessibility() {
 
             <p className="max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
               Where supported, you can declare assistance requirements — like
-              wheelchair access or a service animal — and we'll match them
+              wheelchair access or a service animal — and we&apos;ll match them
               against real vehicle, driver and fleet capability, not a single
               checkbox.
             </p>
 
             <p className="mt-6 max-w-[620px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
               You can also set communication preferences for how your driver
-              reaches you. What's actually available depends on your trip and
-              market — we'll always show you clearly what's supported before
+              reaches you. What&apos;s actually available depends on your trip and
+              market — we&apos;ll always show you clearly what&apos;s supported before
               you book.
             </p>
 

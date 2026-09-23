@@ -101,7 +101,7 @@ export default function SearchGuide() {
           {/* Description */}
           <p className="max-w-[770px] font-['Inter'] text-sm font-normal leading-6 text-[#475569] sm:text-base">
             Search only looks through public, indexed resources — never your
-            organization's private or account data.
+            organization&apos;s private or account data.
           </p>
         </div>
 

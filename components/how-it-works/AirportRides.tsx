@@ -72,7 +72,7 @@ export default function AirportRides() {
 
             <p className="mt-3 max-w-[480px] text-sm font-normal leading-6 text-zinc-600 sm:text-base">
               Airport trips follow this exact lifecycle — with terminal,
-              flight and timing context layered in where it's supported.
+              flight and timing context layered in where it&apos;s supported.
               Availability varies by airport.
             </p>
 

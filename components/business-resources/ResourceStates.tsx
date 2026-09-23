@@ -135,7 +135,7 @@ export default function ResourceStates() {
           {/* Description */}
           <p className="max-w-[915px] font-['Inter'] text-sm font-normal leading-6 text-[#475569] sm:text-base">
             The same component carries current, limited, stale and unavailable
-            states so admins always know what they're looking at.
+            states so admins always know what they&apos;re looking at.
           </p>
         </div>
 
