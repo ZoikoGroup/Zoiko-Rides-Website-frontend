@@ -14,7 +14,7 @@ export function QuickHelp() {
   return (
     <section
       id="quick-help"
-      className="w-full bg-white px-6 py-[72px] sm:px-12 lg:px-36"
+      className="w-full bg-white px-6 py-[72px] sm:px-12 lg:px-16 xl:px-36"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         <ScrollReveal className="flex flex-col gap-[13px]">

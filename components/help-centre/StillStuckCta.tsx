@@ -9,7 +9,7 @@ export function StillStuckCta() {
         backgroundImage: "url('/images/help-centre/Section - 13 STILL NEED A HAND.png')",
       }}
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-6 sm:px-12 lg:flex-row lg:justify-between lg:px-36">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-12 px-6 sm:px-12 lg:flex-row lg:justify-between lg:px-16 xl:px-36">
         <ScrollReveal className="flex w-full max-w-[632px] flex-col gap-5 pt-[3px] lg:w-[632px]">
           <p className="text-xs font-bold uppercase leading-4 tracking-wide text-indigo-300 font-['Inter']">
             STILL STUCK?
@@ -20,7 +20,7 @@ export function StillStuckCta() {
             </h2>
             <p className="max-w-[460px] text-base leading-6 text-[#B9BAC5] font-['Inter']">
               If you can&apos;t find the answer you need, continue to the
-              <br />
+              {" "}<br className="hidden xl:inline" />
               appropriate support option below.
             </p>
           </div>

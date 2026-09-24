@@ -18,7 +18,7 @@ export function HelpCentreHero() {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#0C1323] px-6 pt-20 pb-16 sm:px-12 lg:px-36 bg-cover bg-center bg-no-repeat"
+      className="relative w-full overflow-hidden bg-[#0C1323] px-6 pt-20 pb-16 sm:px-12 lg:px-16 xl:px-36 bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage:
           "url('/images/help-centre/Section - 02 HERO + SEARCH.png')",

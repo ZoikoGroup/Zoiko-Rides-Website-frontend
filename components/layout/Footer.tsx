@@ -108,7 +108,7 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "HELP & SUPPORT",
     links: [
-      { label: "Help center", href: "/help-center" },
+      { label: "Help center", href: "/help-centre" },
       { label: "Rider support", href: "/rider-support" },
       { label: "Driver support", href: "/help/driver-support" },
       { label: "Lost item", href: "/lost-item" },
