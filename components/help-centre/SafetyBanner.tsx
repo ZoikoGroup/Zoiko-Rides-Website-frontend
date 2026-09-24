@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 export function SafetyBanner() {
   return (
-    <section className="w-full bg-zinc-900 px-6 sm:px-12 lg:px-36">
+    <section className="w-full bg-zinc-900 px-6 sm:px-12 lg:px-16 xl:px-36">
       <div className="flex flex-wrap items-center justify-between gap-6 border-y border-white/10 py-8">
         <div className="flex min-w-[280px] items-center gap-4">
           <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-orange-500/20">

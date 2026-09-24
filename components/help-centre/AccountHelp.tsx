@@ -7,7 +7,7 @@ const cards = [
     description: (
       <>
         Reset your password or recover access to your
-        <br />
+        {" "}<br className="hidden xl:inline" />
         account.
       </>
     ),
@@ -25,7 +25,7 @@ const cards = [
     description: (
       <>
         Update your profile, contact details and
-        <br />
+        {" "}<br className="hidden xl:inline" />
         preferences.
       </>
     ),
@@ -42,7 +42,7 @@ const cards = [
     description: (
       <>
         Troubleshoot crashes, loading issues and
-        <br />
+        {" "}<br className="hidden xl:inline" />
         outdated versions.
       </>
     ),
@@ -60,7 +60,7 @@ export function AccountHelp() {
   return (
     <section
       id="account-help"
-      className="w-full bg-white px-6 py-[72px] sm:px-12 lg:px-36"
+      className="w-full bg-white px-6 py-[72px] sm:px-12 lg:px-16 xl:px-36"
     >
       <div className="mx-auto flex w-full max-w-[890px] flex-col gap-8">
         <ScrollReveal className="flex flex-col gap-[13px]">

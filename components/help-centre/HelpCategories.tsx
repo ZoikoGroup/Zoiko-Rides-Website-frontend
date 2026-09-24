@@ -7,7 +7,7 @@ const categories = [
     description: (
       <>
         Ride issues, receipts, scheduling and general
-        <br />
+        {" "}<br className="hidden xl:inline" />
         trip questions.
       </>
     ),
@@ -25,7 +25,7 @@ const categories = [
     description: (
       <>
         Payment methods, charges, refunds and
-        <br />
+        {" "}<br className="hidden xl:inline" />
         receipts.
       </>
     ),
@@ -37,7 +37,7 @@ const categories = [
     description: (
       <>
         Report and try to recover something left in a
-        <br />
+        {" "}<br className="hidden xl:inline" />
         ride.
       </>
     ),
@@ -49,7 +49,7 @@ const categories = [
     description: (
       <>
         Accessible ride options and requesting
-        <br />
+        {" "}<br className="hidden xl:inline" />
         assistance.
       </>
     ),
@@ -61,7 +61,7 @@ const categories = [
     description: (
       <>
         Sign-in, account settings and app
-        <br />
+        {" "}<br className="hidden xl:inline" />
         troubleshooting.
       </>
     ),
@@ -72,7 +72,7 @@ const categories = [
 
 export function HelpCategories() {
   return (
-    <section className="w-full bg-stone-100 px-6 py-[72px] sm:px-12 lg:px-36">
+    <section className="w-full bg-stone-100 px-6 py-[72px] sm:px-12 lg:px-16 xl:px-36">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8">
         <ScrollReveal className="flex flex-col gap-[13px]">
           <p className="text-xs font-bold uppercase leading-4 tracking-wide text-zinc-500 font-['Inter']">

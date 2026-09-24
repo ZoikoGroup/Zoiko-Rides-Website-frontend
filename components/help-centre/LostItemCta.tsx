@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function LostItemCta() {
   return (
-    <section className="w-full px-6 sm:px-12 lg:px-36 py-16 bg-stone-100">
+    <section className="w-full px-6 sm:px-12 lg:px-16 xl:px-36 py-16 bg-stone-100">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-start items-start">
         <div className="w-full px-10 py-9 bg-indigo-50 rounded-[20px] flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 flex-wrap">
           <div className="min-w-0 lg:min-w-[480px] flex flex-col justify-start items-start gap-2">

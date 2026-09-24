@@ -11,7 +11,7 @@ export function TripHelp() {
   return (
     <section
       id="trip-help"
-      className="w-full bg-white px-6 py-16 sm:px-12 lg:px-36"
+      className="w-full bg-white px-6 py-16 sm:px-12 lg:px-16 xl:px-36"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 lg:flex-row lg:items-center lg:gap-14">
         <ScrollReveal className="flex flex-1 flex-col gap-5 pt-[3px]">

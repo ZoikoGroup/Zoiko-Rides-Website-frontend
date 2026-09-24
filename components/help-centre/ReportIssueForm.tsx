@@ -22,7 +22,7 @@ export function ReportIssueForm() {
   return (
     <section
       id="report-issue"
-      className="w-full bg-[#0C1323] px-6 py-20 sm:px-12 lg:px-36 bg-cover bg-center bg-no-repeat"
+      className="w-full bg-[#0C1323] px-6 py-20 sm:px-12 lg:px-16 xl:px-36 bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage:
           "url('/images/help-centre/SUPPORT STATUS.png')",
@@ -39,7 +39,7 @@ export function ReportIssueForm() {
             </h2>
             <p className="text-base font-normal leading-6 text-[#B7B9C8] font-['Inter']">
               Tell us what happened. You&apos;ll see a clear status the whole way through, with retry
-              <br />
+              {" "}<br className="hidden xl:inline" />
               options if anything goes wrong.
             </p>
           </div>
