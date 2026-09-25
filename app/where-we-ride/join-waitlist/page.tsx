@@ -9,9 +9,9 @@ import {
 } from "@/components/where-we-ride-join-waitlist";
 
 export const metadata: Metadata = {
-  title: "Join Waitlist | Zoiko Rides",
+  title: "Join the Ride Waitlist and Get Updates | Zoiko Rides",
   description:
-    "Tell us the area you are interested in and how we may contact you about relevant Zoiko Rides availability.",
+    "Join the Zoiko Rides waitlist and stay informed about ride availability, upcoming service launches, and updates when rides become available in your area.",
 };
 
 export default function JoinWaitlistPage() {

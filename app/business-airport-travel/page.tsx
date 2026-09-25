@@ -13,9 +13,9 @@ import {
 } from "@/components/business-airport-travel";
 
 export const metadata: Metadata = {
-  title: "Airport Travel for Business | Zoiko Rides",
+  title: "Business Airport Travel Planning | Zoiko Rides",
   description:
-    "Plan business airport rides with timing, traveler needs, and fulfillment risk in view. Seamless scheduled assurance, consented flight context, and enterprise policy controls.",
+    "Plan business airport travel with Zoiko Rides using scheduled timing, capacity assurance, flight context, pickup guidance, and disruption support for teams.",
 };
 
 export default function BusinessAirportTravelPage() {

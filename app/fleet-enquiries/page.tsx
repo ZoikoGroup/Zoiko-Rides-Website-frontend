@@ -9,9 +9,9 @@ import {
 } from "@/components/fleet-enquiries";
 
 export const metadata: Metadata = {
-  title: "Partnership Enquiry | Zoiko Rides",
+  title: "Fleet Partner Enquiries and Support | Zoiko Rides",
   description:
-    "Start your partnership enquiry with Zoiko Rides. Tell us about your operation and we'll review your fit and guide you to the right path.",
+    "Partner with Zoiko Rides as a fleet operator or transport partner. Submit a fleet enquiry to explore partnership, integration, and mobility opportunities.",
 };
 
 export default function FleetEnquiriesPage() {

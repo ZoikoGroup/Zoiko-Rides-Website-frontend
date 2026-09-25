@@ -13,9 +13,9 @@ import {
 } from "@/components/create-business-account";
 
 export const metadata: Metadata = {
-  title: "Create Business Account | Zoiko Rides for Business",
+  title: "Create Your Business Account | Zoiko Rides",
   description:
-    "Set up organization-managed travel for your team. Arrange rides, apply travel controls, and manage business costs.",
+    "Create your Zoiko Rides business account and simplify business travel. Set up your account to manage rides, bookings, and business travel needs.",
 };
 
 export default function CreateBusinessAccountPage() {

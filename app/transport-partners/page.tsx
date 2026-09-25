@@ -13,9 +13,9 @@ import {
 } from "@/components/transport-partners";
 
 export const metadata: Metadata = {
-  title: "Transport Partners | Zoiko Rides",
+  title: "Become a Transport Partner | Zoiko Rides",
   description:
-    "Build supply with a partner-first platform. Bring your transport operation to Zoiko Rides. Choose how to integrate, scale with governed quality, and grow on a trusted platform.",
+    "Join Zoiko Rides as a transport partner and explore fleet opportunities, technology integration, onboarding, compliance, and reliable mobility solutions.",
 };
 
 export default function TransportPartnersPage() {

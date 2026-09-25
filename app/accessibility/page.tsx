@@ -15,9 +15,9 @@ import {
 } from "@/components/accessibility";
 
 export const metadata: Metadata = {
-  title: "Accessibility | Zoiko Rides",
+  title: "Accessibility Services and Support | Zoiko Rides",
   description:
-    "Accessibility designed into the ride, not bolted on. Set your needs once, get matched against verified vehicle capability, and get the truth when a match isn't available yet.",
+    "Learn about Zoiko Rides accessibility options, support services, and ride features designed to help make transportation more accessible for riders.",
 };
 
 export default function AccessibilityPage() {

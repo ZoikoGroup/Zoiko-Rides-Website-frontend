@@ -16,9 +16,9 @@ import {
 } from "@/components/fleet-operators";
 
 export const metadata: Metadata = {
-  title: "Fleet Operators | Zoiko Rides",
+  title: "Fleet Operator Partnerships | Zoiko Rides",
   description:
-    "Connect your fleet to a governed mobility network. Qualified fleet operators may participate through approved API federation, connector integration, or a Zoiko-managed operating path.",
+    "Join Zoiko Rides as a qualified fleet operator. Explore API federation, connector integration, onboarding, vehicle eligibility, and service standards.",
 };
 
 export default function FleetOperatorsPage() {

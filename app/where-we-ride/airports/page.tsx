@@ -12,8 +12,9 @@ import {
 } from "@/components/where-we-ride-airports";
 
 export const metadata: Metadata = {
-  title: "Airport Rides | Zoiko Rides",
-  description: "Airport rides, with clear guidance before you travel.",
+  title: "Airport Rides and Travel Guidance | Zoiko Rides",
+  description:
+    "Find airport rides with Zoiko Rides, review pickup and drop-off guidance, scheduling, flight information, accessibility support, and airport fees.",
 };
 
 export default function AirportsPage() {

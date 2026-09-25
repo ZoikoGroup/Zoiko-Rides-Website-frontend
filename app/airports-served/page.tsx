@@ -13,9 +13,9 @@ import {
 } from "@/components/airports-served";
 
 export const metadata: Metadata = {
-  title: "Airports Served | Zoiko Rides",
+  title: "Airports Served & Coverage | Zoiko Rides",
   description:
-    "Search the published directory to check whether Zoiko Rides airport service is currently available within the listed scope for your airport.",
+    "Check airports served by Zoiko Rides and search the directory by airport name, city or code to view current service availability, coverage and scope.",
 };
 
 export default function AirportsServedPage() {

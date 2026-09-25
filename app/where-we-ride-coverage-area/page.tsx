@@ -13,9 +13,9 @@ import {
 } from "@/components/where-we-ride-coverage-area";
 
 export const metadata: Metadata = {
-  title: "Coverage Area | Zoiko Rides",
+  title: "Coverage Areas and Service Zones | Zoiko Rides",
   description:
-    "See where Zoiko Rides is currently available. Check your location against published operating zones and explore our current service areas.",
+    "Check Zoiko Rides coverage areas, explore available service zones, and see where ride services are currently available in your area and nearby locations.",
 };
 
 export default function WhereWeRideCoverageAreaPage() {

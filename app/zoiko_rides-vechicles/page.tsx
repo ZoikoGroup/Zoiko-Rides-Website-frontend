@@ -14,9 +14,9 @@ import {
 } from "@/components/zoiko_rides-vechicles";
 
 export const metadata: Metadata = {
-  title: "Vehicle Requirements | Zoiko Rides",
+  title: "Rideshare Vehicle Requirements | Zoiko Rides",
   description:
-    "See which vehicles can qualify for Zoiko Rides. Learn about vehicle registration, insurance, inspection, and safety standards across markets.",
+    "Explore rideshare vehicle requirements with Zoiko Rides, including registration, insurance, inspections, safety, capacity, and ride product eligibility.",
 };
 
 export default function VehiclesPage() {

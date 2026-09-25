@@ -13,9 +13,9 @@ import {
 } from "@/components/cookie-settings";
 
 export const metadata: Metadata = {
-  title: "Cookie Settings | Zoiko Rides",
+  title: "Manage Cookie Settings and Preferences | Zoiko Rides",
   description:
-    "Review and manage your optional cookies and privacy preferences purpose by purpose on Zoiko Rides.",
+    "Manage cookie preferences on Zoiko Rides, control consent settings, choose which cookies to allow, and update your choices whenever you need.",
 };
 
 export default function CookieSettingsPage() {

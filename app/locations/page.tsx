@@ -17,9 +17,9 @@ import {
 } from "@/components/locations";
 
 export const metadata: Metadata = {
-  title: "Locations & Service Areas | Zoiko Rides",
+  title: "Zoiko Rides Locations | Find Your Service Area",
   description:
-    "Find Zoiko Rides in your city. Explore operational cities, airport transfer routes, ride options, and expansion locations across India.",
+    "Find Zoiko Rides locations and service areas. Check where rides are available, explore supported cities and locations, and plan your journey with confidence.",
 };
 
 export default function LocationsPage() {

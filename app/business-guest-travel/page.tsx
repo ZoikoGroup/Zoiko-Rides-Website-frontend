@@ -13,9 +13,9 @@ import {
 } from "@/components/business-guest-travel";
 
 export const metadata: Metadata = {
-  title: "Guest Travel for Business | Zoiko Rides",
+  title: "Business Guest Ride Services | Zoiko Rides",
   description:
-    "Arrange rides for guests without requiring them to install the app. Policy-governed, organization-arranged booking with real-time status and transparent billing.",
+    "Arrange guest ride services with Zoiko Rides for clients, candidates, and visitors, with convenient business transportation, booking, and support options.",
 };
 
 export default function BusinessGuestTravelPage() {

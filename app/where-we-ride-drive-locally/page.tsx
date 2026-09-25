@@ -12,9 +12,9 @@ import {
 } from "@/components/where-we-ride-drive-locally";
 
 export const metadata: Metadata = {
-  title: "Where We Ride: Drive Locally | Zoiko Rides",
+  title: "Driver Requirements and Local Availability | Zoiko Rides",
   description:
-    "See where you can drive with Zoiko Rides, what you need to start, driver requirements, earnings breakdown, and how to apply.",
+    "Check where you can drive with Zoiko Rides, review local driver requirements, and follow approved onboarding when applications are open in your area.",
 };
 
 export default function DriveLocallyPage() {

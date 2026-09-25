@@ -13,9 +13,9 @@ import {
 } from "@/components/business-talk-to-sales";
 
 export const metadata: Metadata = {
-  title: "Talk to Sales | Zoiko Rides for Business",
+  title: "Talk to Our Business Mobility Sales Team | Zoiko Rides",
   description:
-    "Tell us what your organization needs from business mobility. A quick conversation with our corporate mobility team to set up policy controls, employee & guest rides, or airport travel.",
+    "Start a conversation with Zoiko Rides about business mobility. Share a small amount of context so our sales team can connect you with the right person today.",
 };
 
 export default function BusinessTalkToSalesPage() {

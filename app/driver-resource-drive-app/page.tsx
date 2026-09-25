@@ -13,9 +13,9 @@ import {
 } from "@/components/driver-resource-drive-app";
 
 export const metadata: Metadata = {
-  title: "Driver App | Driver Resources | Zoiko Rides",
+  title: "Driver App Resources | Zoiko Rides",
   description:
-    "Explore the Zoiko Rides Driver App. Manage availability, review upfront ride offers, navigate seamlessly, track earnings and payouts, and access 24/7 driver safety controls.",
+    "Use the Zoiko Rides Driver app to manage readiness, availability, ride offers, trips, earnings, payouts, safety and account status in one place.",
 };
 
 export default function DriverResourceDriverAppPage() {

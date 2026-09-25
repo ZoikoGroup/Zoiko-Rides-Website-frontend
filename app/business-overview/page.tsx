@@ -15,9 +15,9 @@ import {
 } from "@/components/business-overview";
 
 export const metadata: Metadata = {
-  title: "Business Overview | Zoiko Rides for Business",
+  title: "Business Ride Services for Teams | Zoiko",
   description:
-    "Manage travel for your whole team with organization-level ride tools for booking, guests, scheduling, travel controls, billing and administration.",
+    "Zoiko Rides offers business ride services for employee and guest travel, with scheduled rides, travel controls, cost management, billing, and reports too.",
 };
 
 export default function BusinessOverviewPage() {
