@@ -12,9 +12,9 @@ import {
 } from "@/components/contact";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Zoiko Rides",
+  title: "Contact Us for Help and Support | Zoiko Rides",
   description:
-    "Find the right way to get help with Zoiko Rides. Connect with specialist support, submit a message, or browse answers.",
+    "Need help from Zoiko Rides? Find support for rides, accounts, payments, lost items, driver questions, and more through specialist support paths.",
 };
 
 export default function ContactPage() {

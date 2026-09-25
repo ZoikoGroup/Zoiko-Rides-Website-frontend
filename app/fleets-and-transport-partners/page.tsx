@@ -17,9 +17,9 @@ import {
 } from "@/components/fleets-and-transport-partners";
 
 export const metadata: Metadata = {
-  title: "Fleets & Transport Partners | Zoiko Rides",
+  title: "Fleet & Transport Partners | Zoiko Rides",
   description:
-    "Bring your fleet into a governed mobility network. Qualified fleet operators and transport partners can work with Zoiko through approved integration or managed operating models.",
+    "Discover fleet and transport partners with Zoiko Rides. Explore partnership opportunities, onboarding, integration, compliance, service quality, and support.",
 };
 
 export default function FleetsAndTransportPartnersPage() {

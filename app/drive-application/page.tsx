@@ -9,9 +9,9 @@ import {
 } from "@/components/drive-application";
 
 export const metadata: Metadata = {
-  title: "Apply to Drive | Zoiko Rides",
+  title: "Driver Application Process | Zoiko Rides",
   description:
-    "Start or track your driver application with Zoiko Rides. Clear 4-phase onboarding, verification requirements, live application progress, and data protection.",
+    "Start or continue your Zoiko Rides driver application. Review requirements, complete verification, submit documents and track your application status.",
 };
 
 export default function DriveApplicationPage() {

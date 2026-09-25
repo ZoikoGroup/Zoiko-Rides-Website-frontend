@@ -13,9 +13,9 @@ import {
 } from "@/components/safety";
 
 export const metadata: Metadata = {
-  title: "Safety & Trust | Zoiko Rides",
+  title: "Safety Features and Support for Every Ride | Zoiko Rides",
   description:
-    "Your safety is our priority on every ride. Learn about our driver verification, live ride monitoring, and 24/7 safety support.",
+    "Discover how Zoiko Rides builds lasting trust with driver verification, identity checks, live ride monitoring, and 24/7 safety support throughout every ride.",
 };
 
 export default function SafetyPage() {

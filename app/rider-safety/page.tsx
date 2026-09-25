@@ -14,9 +14,9 @@ import {
 } from "@/components/rider-safety";
 
 export const metadata: Metadata = {
-  title: "Rider Safety & Support | Zoiko Rides",
+  title: "Rider Safety Features and Support | Zoiko Rides",
   description:
-    "Safety support for every stage of your ride. Urgent safety guidance, live trip context, scoped sharing, WCAG 2.2 AA accessibility, and human-governed incident resolution.",
+    "Discover rider safety at Zoiko Rides, including safety features, support resources, and information to help riders feel informed and supported on every trip.",
 };
 
 export default function RiderSafetyPage() {

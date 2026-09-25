@@ -16,9 +16,9 @@ import {
 } from "@/components/driver-safety";
 
 export const metadata: Metadata = {
-  title: "Driver Safety | Zoiko Rides",
+  title: "Driver Safety Information and Support | Zoiko Rides",
   description:
-    "Safety tools and clear process for drivers — before, during and after every trip. Live-trip safety controls, priority SOS trigger, preserved evidence, and human review.",
+    "Learn about Zoiko Rides driver safety features, support tools, and resources designed to help drivers stay informed and prepared on the road.",
 };
 
 export default function DriverSafetyPage() {

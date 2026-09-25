@@ -21,7 +21,7 @@ const COLUMNS: FooterColumn[] = [
     title: "RIDE",
     links: [
       { label: "Get a ride", href: "/ride" },
-      { label: "How it works", href: "/ride/how-it-works" },
+      { label: "How it works", href: "/how-it-works" },
       { label: "Download app", href: "/download-app" },
       { label: "Fare & quote guide", href: "/ride-fare-quote-guide" },
       { label: "Rider support", href: "/rider-support" },
@@ -30,23 +30,23 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "RIDE OPTIONS",
     links: [
-      { label: "Live market products", href: "/ride/options" },
+      { label: "Live market products", href: "/live-market-products" },
       { label: "Compare ride options", href: "/compare-ride-options" },
     ],
   },
   {
     title: "SCHEDULE & AIRPORTS",
     links: [
-      { label: "Schedule a ride", href: "/ride/schedule" },
+      { label: "Schedule a ride", href: "/schedule-ride" },
       { label: "Airport rides", href: "/airport-rides" },
-      { label: "Pickup guide", href: "/ride/airport/pickup-guide" },
+      { label: "Pickup guide", href: "/pickup-guide" },
       { label: "Airports served", href: "/airports-served" },
     ],
   },
   {
     title: "DRIVE",
     links: [
-      { label: "Start driving", href: "/drive" },
+      { label: "Start driving", href: "/start-driving" },
       { label: "How driving works", href: "/drive-how-driving-works" },
       { label: "Application", href: "/drive-application" },
       { label: "Requirements", href: "/driver-requirements" },
@@ -79,18 +79,18 @@ const COLUMNS: FooterColumn[] = [
       { label: "Employee travel", href: "/business-employee-travel" },
       { label: "Guest travel", href: "/business-guest-travel" },
       { label: "Airport travel", href: "/business-airport-travel" },
-      { label: "Support", href: "/business/support" },
+      { label: "Support", href: "/business-support" },
       { label: "Talk to sales", href: "/business-talk-to-sales" },
     ],
   },
   {
     title: "SAFETY & ACCESSIBILITY",
     links: [
-      { label: "Safety overview", href: "/safety" },
+      { label: "Safety overview", href: "/safety-overview" },
       { label: "Rider safety", href: "/rider-safety" },
       { label: "Driver safety", href: "/driver-safety" },
       { label: "Accessibility", href: "/accessibility" },
-      { label: "Community guidelines", href: "/safety/community-guidelines" },
+      { label: "Community guidelines", href: "/community-guidelines" },
       { label: "Report an issue", href: "/report-an-issue" },
     ],
   },
@@ -100,7 +100,7 @@ const COLUMNS: FooterColumn[] = [
       { label: "Launch market", href: "/where-we-ride-launch-market" },
       { label: "Coverage area", href: "/where-we-ride-coverage-area" },
       { label: "Airports", href: "/where-we-ride/airports" },
-      { label: "Ride locally", href: "/locations/ride" },
+      { label: "Ride locally", href: "/where-we-ride-ride-locally" },
       { label: "Drive locally", href: "/where-we-ride-drive-locally" },
       { label: "Join waitlist", href: "/where-we-ride/join-waitlist" },
     ],
@@ -135,7 +135,7 @@ const COLUMNS: FooterColumn[] = [
       { label: "Cookie settings", href: "/cookie-settings" },
       { label: "Accessibility statement", href: "/accessibility-statement" },
       { label: "Regulatory disclosures", href: "/regulatory-disclosures" },
-      { label: "Intellectual property", href: "/legal/intellectual-property" },
+      { label: "Intellectual property", href: "/zoiko-intellectual-property" },
     ],
   },
 ];
@@ -156,8 +156,8 @@ const BOTTOM_LINKS = [
   { label: "Cookie settings", href: "/cookie-settings" },
   { label: "Accessibility statement", href: "/accessibility-statement" },
   { label: "Regulatory disclosures", href: "/regulatory-disclosures" },
-  { label: "Community Guidelines", href: "/safety/community-guidelines" },
-  { label: "Intellectual Property", href: "/legal/intellectual-property" },
+  { label: "Community Guidelines", href: "/community-guidelines" },
+  { label: "Intellectual Property", href: "/zoiko-intellectual-property" },
 ];
 
 function AppleIcon(props: React.SVGProps<SVGSVGElement>) {

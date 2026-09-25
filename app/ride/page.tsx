@@ -15,9 +15,9 @@ import {
 } from "@/components/ride";
 
 export const metadata: Metadata = {
-  title: "Ride with Zoiko Rides | Zoiko Rides",
+  title: "Ride Booking Service | Zoiko Rides",
   description:
-    "Request a ride now or plan ahead where available, with clear pricing, safety context and trip status.",
+    "Looking for easy ride booking? Zoiko Rides lets you request trips, review ride options and pricing, schedule rides and manage your journey with confidence.",
 };
 
 export default function Page() {

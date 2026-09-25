@@ -14,9 +14,9 @@ import {
 } from "@/components/drive";
 
 export const metadata: Metadata = {
-  title: "Drive with Zoiko Rides | Zoiko Rides",
+  title: "Rideshare Driver | Drive with Zoiko Rides",
   description:
-    "See what's required to drive in your market, how earnings and payouts work, and how to get from application to your first ride.",
+    "Start driving as a rideshare driver with Zoiko Rides. Explore the application process, vehicle requirements, earnings, payouts and steps to get ready.",
 };
 
 export default function Page() {

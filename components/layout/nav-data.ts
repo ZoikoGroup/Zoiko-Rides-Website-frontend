@@ -95,7 +95,7 @@ export const NAV_ITEMS: NavItem[] = [
             {
               label: "How it works",
               description: "See the full trip flow, from request to arrival.",
-              href: "/ride/how-it-works",
+              href: "/how-it-works",
               Icon: Compass,
             },
             {

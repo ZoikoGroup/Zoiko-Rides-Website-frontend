@@ -14,9 +14,9 @@ import {
 } from "@/components/business-employee-travel";
 
 export const metadata: Metadata = {
-  title: "Employee Travel | Zoiko Rides for Business",
+  title: "Business Employee Travel Services | Zoiko Rides",
   description:
-    "Make work travel easier for employees and the organization. Governed policy, traveler roles, cost attribution, and evidence-first journey records.",
+    "Manage employee travel with Zoiko Rides, offering business rides, policy controls, booking options, and support for team transportation needs today.",
 };
 
 export default function BusinessEmployeeTravelPage() {

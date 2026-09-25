@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "Compare Ride Options | Zoiko Rides",
   description:
-    "Compare live ride options for your exact trip. Check real-time pricing, vehicle capacity, pickup ETA, and accessibility capabilities.",
+    "Compare ride options with Zoiko Rides. Explore ride types, features, pricing and service details to find the option that fits your journey.",
 };
 
 export default function CompareRideOptionsPage() {

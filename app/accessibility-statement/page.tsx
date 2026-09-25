@@ -15,9 +15,9 @@ import {
 } from "@/components/accessibility-statement";
 
 export const metadata: Metadata = {
-  title: "Accessibility Statement | Zoiko Rides",
+  title: "Accessibility Statement and Support | Zoiko Rides",
   description:
-    "This statement explains our current approach to digital accessibility and ride-related assistance, what's been verified so far, known limitations, and how to report a barrier.",
+    "Read the Zoiko Rides accessibility statement to learn about accessibility efforts, inclusive website design, ongoing improvements, and support for users.",
 };
 
 export default function AccessibilityStatementPage() {

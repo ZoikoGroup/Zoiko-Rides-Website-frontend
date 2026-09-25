@@ -8,9 +8,9 @@ import {
 } from "@/components/drive-how-driving-works";
 
 export const metadata: Metadata = {
-  title: "How Driving Works | Zoiko Rides",
+  title: "How Driving Works with Zoiko Rides",
   description:
-    "From checking if you qualify through your first ride and beyond, understand the complete 8-step Zoiko Rides driver journey, safety protocols, earnings, and payouts.",
+    "Learn how driving works with Zoiko Rides, from checking eligibility and completing onboarding to taking your first ride and understanding each step.",
 };
 
 export default function DriveHowDrivingWorksPage() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   AccessBar,
   Accessibility,
@@ -11,6 +12,12 @@ import {
   RiderSupport,
   SafetyAlert,
 } from "@/components/rider-support";
+
+export const metadata: Metadata = {
+  title: "Rider Support and Help Center | Zoiko Rides",
+  description:
+    "Find rider support for Zoiko Rides, including trip issues, bookings, accounts, payments, lost items, and other questions about your ride or account.",
+};
 
 export default function Page() {
   return (

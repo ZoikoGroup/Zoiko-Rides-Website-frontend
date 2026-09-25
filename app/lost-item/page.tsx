@@ -13,9 +13,9 @@ import {
 } from "@/components/lost-item";
 
 export const metadata: Metadata = {
-  title: "Lost Item Report | Zoiko Rides",
+  title: "Lost Item Help and Recovery Guide | Zoiko Rides",
   description:
-    "Report an item left during a Zoiko Rides trip. Fast, secure lost and found resolution routed through our specialist support team.",
+    "Lost an item during a Zoiko Rides journey? Report it through our support process and learn how to submit your request for help with recovery and next steps.",
 };
 
 export default function LostItemPage() {

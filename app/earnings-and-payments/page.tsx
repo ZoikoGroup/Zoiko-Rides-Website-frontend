@@ -17,9 +17,9 @@ import {
 } from "@/components/earnings-and-payments";
 
 export const metadata: Metadata = {
-  title: "Driver Earnings, Tips & Payouts | Zoiko Rides",
+  title: "Driver Earnings & Payments | Zoiko Rides",
   description:
-    "See how driver earnings, tips and payouts work at Zoiko Rides. Understand trip calculations, payout timelines, and earnings statements.",
+    "Learn how Zoiko Rides driver earnings and payments work, including payouts, balances, deductions, payment timing, and account information.",
 };
 
 export default function EarningsAndPaymentsPage() {

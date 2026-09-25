@@ -15,9 +15,9 @@ import {
 } from "@/components/driver-resources-account";
 
 export const metadata: Metadata = {
-  title: "Driver Account & Verification | Zoiko Rides",
+  title: "Driver Account & Resources | Zoiko Rides",
   description:
-    "Understand your Zoiko Rides driver account, verification steps, compliance status, vehicle readiness, restrictions, and data rights.",
+    "Access guidance for your Zoiko Rides driver account, including verification, profile updates, licence requirements, vehicle readiness, and privacy rights.",
 };
 
 export default function DriverResourcesAccountPage() {

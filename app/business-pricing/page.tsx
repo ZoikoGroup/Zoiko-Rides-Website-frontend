@@ -13,9 +13,9 @@ import {
 } from "@/components/business-pricing";
 
 export const metadata: Metadata = {
-  title: "Business Pricing | Zoiko Rides for Business",
+  title: "Business Pricing & Costs | Zoiko Rides",
   description:
-    "Review current Business pricing information and what's included. Exact ride charges, taxes, fees, availability and contract terms for your organization.",
+    "Explore Zoiko Rides Business pricing, including ride charges, fees, taxes, billing, and agreement terms that may vary by trip, market, and organization.",
 };
 
 export default function BusinessPricingPage() {

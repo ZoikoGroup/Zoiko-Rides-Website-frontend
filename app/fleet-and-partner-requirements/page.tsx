@@ -10,9 +10,9 @@ import {
 } from "@/components/fleet-and-partner-requirements";
 
 export const metadata: Metadata = {
-  title: "Partnership Requirements | Zoiko Rides",
+  title: "Fleet and Partner Requirements | Zoiko Rides",
   description:
-    "Understand what's needed to become a Zoiko Rides fleet or transport partner. Requirements vary by market, jurisdiction and participation model.",
+    "Discover the fleet and partner requirements for working with Zoiko Rides, covering vehicles, drivers, licensing, insurance, and operational standards.",
 };
 
 export default function FleetAndPartnerRequirementsPage() {

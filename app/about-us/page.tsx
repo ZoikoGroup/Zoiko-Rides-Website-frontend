@@ -17,8 +17,9 @@ import {
 } from "@/components/about";
 
 export const metadata: Metadata = {
-  title: "About Zoiko Rides",
-  description: "Building mobility people can count on.",
+  title: "About Zoiko Rides | Our Story & Mission",
+  description:
+    "Learn about Zoiko Rides, our mission, values, and commitment to safe, reliable, and convenient ride services designed to make every journey better.",
 };
 
 export default function AboutUsPage() {

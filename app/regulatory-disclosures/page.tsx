@@ -15,9 +15,9 @@ import {
 } from "@/components/regulatory-disclosures";
 
 export const metadata: Metadata = {
-  title: "Regulatory Disclosures | Zoiko Rides",
+  title: "Regulatory Disclosures and Information | Zoiko Rides",
   description:
-    "Approved regulatory, commercial-role and market-specific disclosures that apply to Zoiko Rides — shown for the public context you select.",
+    "Find regulatory and compliance information from Zoiko Rides, including legal notices, regulatory requirements, policies, disclosures, and relevant details.",
 };
 
 export default function RegulatoryDisclosuresPage() {

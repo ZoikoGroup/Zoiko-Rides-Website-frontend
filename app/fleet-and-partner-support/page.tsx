@@ -10,9 +10,9 @@ import {
 } from "@/components/fleet-and-partner-support";
 
 export const metadata: Metadata = {
-  title: "Fleet & Partner Support | Zoiko Rides",
+  title: "Fleet & Transport Partner Support | Zoiko Rides",
   description:
-    "Find operational, technical, account, compliance, settlement, and quality support for your fleet or transport partnership with Zoiko Rides.",
+    "Get fleet and transport partner support from Zoiko Rides for operational, technical, access, compliance, settlement, quality, incident, and account-related issues.",
 };
 
 export default function FleetAndPartnerSupportPage() {
