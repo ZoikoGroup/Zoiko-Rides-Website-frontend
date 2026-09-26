@@ -52,7 +52,7 @@ export default function ReadyWhenYouAre() {
 
               {/* Schedule a ride */}
               <Link
-                href="/schedule-a-ride"
+                href="/schedule-ride"
                 className="w-56 rounded-[999px] px-6 py-3.5 text-center text-sm font-semibold leading-6 text-white outline outline-1 outline-offset-[-1px] outline-white/50 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:outline-white sm:text-base"
               >
                 Schedule a ride
@@ -61,7 +61,7 @@ export default function ReadyWhenYouAre() {
 
             {/* Download App */}
             <Link
-              href="#download-app"
+              href="/download-app"
               className="mt-5 text-sm font-normal leading-5 tracking-tight text-slate-300 transition-colors duration-300 hover:text-white"
             >
               Download the app

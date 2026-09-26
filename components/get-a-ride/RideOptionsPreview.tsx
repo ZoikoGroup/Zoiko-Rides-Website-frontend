@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 
@@ -167,12 +168,12 @@ export default function RideOptionsPreview() {
           }}
           className="mt-10 flex justify-center"
         >
-          <button
-            type="button"
+          <Link
+            href="/ride-options"
             className="rounded-full px-6 py-3.5 text-base font-semibold text-zinc-900 outline outline-1 outline-zinc-900 transition-all duration-300 hover:bg-zinc-900 hover:text-white hover:shadow-md"
           >
             See all ride options
-          </button>
+          </Link>
         </motion.div>
       </div>
     </section>

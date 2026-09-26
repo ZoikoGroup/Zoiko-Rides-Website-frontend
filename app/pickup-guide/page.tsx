@@ -12,9 +12,9 @@ import {
 } from "@/components/pickup-guide";
 
 export const metadata: Metadata = {
-  title: "Airport Pickup Guide | Zoiko Rides",
+  title: "How to Find Your Ride Easily | Zoiko Rides",
   description:
-    "Find the right airport pickup point with current, source-backed guidance for your terminal, arrival or departure.",
+    "Learn how to find your Zoiko Rides pickup location, identify your driver and vehicle, and enjoy a smooth pickup experience from start to finish.",
 };
 
 export default function PickupGuidePage() {

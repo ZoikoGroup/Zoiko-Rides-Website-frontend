@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 
 const individualFeatures = [
   "Apply with your own vehicle",
@@ -128,12 +129,12 @@ export default function DriverType() {
             </div>
 
             {/* Button */}
-            <button
-              type="button"
-              className="mt-6 rounded-2xl bg-[#245DFF] px-8 py-4 font-inter text-base font-bold text-white shadow-[0_12px_24px_rgba(36,93,255,0.15)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#1748D1] hover:shadow-[0_16px_30px_rgba(36,93,255,0.22)] active:translate-y-0"
+            <Link
+              href="/start-driving"
+              className="mt-6 inline-block rounded-2xl bg-[#245DFF] px-8 py-4 text-center font-inter text-base font-bold text-white shadow-[0_12px_24px_rgba(36,93,255,0.15)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#1748D1] hover:shadow-[0_16px_30px_rgba(36,93,255,0.22)] active:translate-y-0"
             >
               Start Driving Now
-            </button>
+            </Link>
           </div>
 
           {/* =======================================================
@@ -156,12 +157,12 @@ export default function DriverType() {
             </div>
 
             {/* Button */}
-            <button
-              type="button"
-              className="mt-6 rounded-2xl border-2 border-[#245DFF] bg-white px-8 py-[14px] font-inter text-base font-bold text-[#245DFF] transition-all duration-300 hover:-translate-y-1 hover:bg-[#245DFF] hover:text-white hover:shadow-[0_12px_24px_rgba(36,93,255,0.15)] active:translate-y-0"
+            <Link
+              href="/fleets-and-transport-partners"
+              className="mt-6 inline-block rounded-2xl border-2 border-[#245DFF] bg-white px-8 py-[14px] text-center font-inter text-base font-bold text-[#245DFF] transition-all duration-300 hover:-translate-y-1 hover:bg-[#245DFF] hover:text-white hover:shadow-[0_12px_24px_rgba(36,93,255,0.15)] active:translate-y-0"
             >
               Explore Fleet Partners
-            </button>
+            </Link>
           </div>
         </div>
       </div>

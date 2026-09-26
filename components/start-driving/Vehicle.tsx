@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 
 const vehicles = [
@@ -90,22 +91,26 @@ export default function Vehicle() {
                     ease: "easeOut",
                   },
                 }}
-                className="group flex w-full items-center justify-between gap-5 rounded-2xl border border-[#E5E7EB] bg-[#F8F8F8] p-5 transition-all duration-300 hover:bg-white hover:shadow-md sm:p-6"
               >
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <h3 className="text-base font-semibold leading-6 text-[#0B2341]">
-                    {vehicle.title}
-                  </h3>
+                <Link
+                  href="/vehicle-requirements"
+                  className="group flex w-full items-center justify-between gap-5 rounded-2xl border border-[#E5E7EB] bg-[#F8F8F8] p-5 transition-all duration-300 hover:bg-white hover:shadow-md sm:p-6"
+                >
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <h3 className="text-base font-semibold leading-6 text-[#0B2341]">
+                      {vehicle.title}
+                    </h3>
 
-                  <p className="text-xs font-normal leading-5 text-[#667085]">
-                    {vehicle.description}
-                  </p>
-                </div>
+                    <p className="text-xs font-normal leading-5 text-[#667085]">
+                      {vehicle.description}
+                    </p>
+                  </div>
 
-                {/* Arrow */}
-                <span className="shrink-0 text-lg leading-7 text-[#245DFF] transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
+                  {/* Arrow */}
+                  <span className="shrink-0 text-lg leading-7 text-[#245DFF] transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
               </motion.div>
             ))}
           </motion.div>

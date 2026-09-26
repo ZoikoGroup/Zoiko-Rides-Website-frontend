@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
@@ -113,12 +114,12 @@ export default function Accessibility() {
             </div>
 
             {/* BUTTON */}
-            <button
-              type="button"
+            <Link
+              href="/accessibility"
               className="rounded-full border border-gray-900 px-5 py-2.5 text-sm font-semibold leading-5 text-gray-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-900 hover:text-white hover:shadow-md active:translate-y-0 active:scale-95 motion-reduce:transform-none"
             >
               Add accessibility or assistance requirements
-            </button>
+            </Link>
           </div>
 
           {/* RIGHT COLUMN */}
@@ -261,12 +262,12 @@ export default function Accessibility() {
           })}
         </div>
 
-        <button
-          type="button"
+        <Link
+          href="/accessibility"
           className="w-full rounded-xl border border-[#2451ff] bg-white p-3 text-center font-['Inter'] text-sm font-bold text-[#2451ff]"
         >
           Add accessibility or assistance requirements
-        </button>
+        </Link>
       </div>
     </section>
   );

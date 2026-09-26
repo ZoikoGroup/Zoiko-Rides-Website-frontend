@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const solutions = [
   {
@@ -10,6 +11,7 @@ const solutions = [
       "Support employee- or administrator-arranged rides through governed Business booking and role capabilities.",
     note: "Availability and who can book depend on your organization setup.",
     link: "Explore →",
+    href: "/business-employee-travel",
   },
   {
     id: "S2",
@@ -18,6 +20,7 @@ const solutions = [
       "Arrange travel for people outside your organization account where guest booking is supported.",
     note: "Guest flow and availability vary by market/product.",
     link: "Explore →",
+    href: "/business-guest-travel",
   },
   {
     id: "S3",
@@ -26,6 +29,7 @@ const solutions = [
       "Plan future or repeated travel when supported by the Business scheduling/capacity model.",
     note: "Scheduling and fulfillment terms depend on market, product and agreement.",
     link: "Explore →",
+    href: "/schedule-ride",
   },
   {
     id: "S4",
@@ -34,6 +38,7 @@ const solutions = [
       "Govern who can arrange travel and how organization rules apply.",
     note: "Controls and self-service availability vary by configuration and maturity.",
     link: "Explore →",
+    href: "/business-overview",
   },
   {
     id: "S5",
@@ -42,6 +47,7 @@ const solutions = [
       "Connect business travel to approved billing entities, allocation structures, statements and reporting.",
     note: "Commercial terms and self-service availability vary.",
     link: "Explore →",
+    href: "/business-pricing",
   },
   {
     id: "S6",
@@ -50,6 +56,7 @@ const solutions = [
       "Give authorized teams appropriate journey context and access to the right support path.",
     note: "Visibility is role-scoped; safety and support use separate governed channels.",
     link: "Explore →",
+    href: "/business-support",
   },
   {
     id: "S7",
@@ -58,6 +65,7 @@ const solutions = [
       "Use the setup finder above, or review How it works and Business overview for a broader orientation before choosing a path.",
     note: "",
     link: "Use the setup finder →",
+    href: "#setup",
   },
 ];
 
@@ -146,12 +154,12 @@ export default function SolutionMap() {
                 )}
 
                 {/* Link */}
-                <button
-                  type="button"
-                  className="mt-5 text-xs font-bold leading-5 text-blue-600 transition-all duration-200 group-hover:translate-x-1"
+                <Link
+                  href={solution.href}
+                  className="mt-5 inline-block text-xs font-bold leading-5 text-blue-600 transition-all duration-200 group-hover:translate-x-1"
                 >
                   {solution.link}
-                </button>
+                </Link>
               </div>
             </article>
           ))}

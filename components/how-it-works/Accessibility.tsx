@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const features = [
   {
@@ -217,12 +218,12 @@ export default function Accessibility() {
             </p>
 
             <div className="mt-7">
-              <button
-                type="button"
-                className="rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0 sm:text-base"
+              <Link
+                href="/ride-options"
+                className="inline-block rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0 sm:text-base"
               >
                 Ride options
-              </button>
+              </Link>
             </div>
           </div>
 

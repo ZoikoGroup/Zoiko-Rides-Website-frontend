@@ -15,9 +15,9 @@ import {
 } from "@/components/report-an-issue";
 
 export const metadata: Metadata = {
-  title: "Report an Issue and Get Support | Zoiko Rides",
+  title: "Report a Ride Safety Issue | Zoiko Rides",
   description:
-    "Need help with a ride? Report your issue to Zoiko Rides and provide details so the support team can review your concern and assist you.",
+    "Report a ride safety issue to Zoiko Rides. Share details about your concern or incident, so our support team can review the situation and assist you.",
 };
 
 export default function ReportAnIssuePage() {

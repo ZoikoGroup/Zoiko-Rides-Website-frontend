@@ -32,7 +32,7 @@ export function DriverFleetPaymentsSection() {
 
             <div className="mt-8 border-t border-gray-100 pt-6">
               <Link
-                href="/drive"
+                href="/start-driving"
                 className="inline-block w-full rounded-2xl bg-brand-blue py-3.5 text-center text-base font-bold  text-white shadow-[0px_12px_24px_0px_rgba(36,93,255,0.15)] transition-all hover:bg-blue-600 hover:shadow-xl"
               >
                 Start Driving

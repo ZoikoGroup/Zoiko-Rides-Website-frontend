@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 function ClockIcon() {
   return (
@@ -207,12 +208,12 @@ export default function JourneySupport() {
 
               {/* Safety Link */}
               {card.link && (
-                <button
-                  type="button"
-                  className="mt-2 text-sm font-bold leading-5 text-blue-400 transition-all duration-200 hover:translate-x-1 hover:text-blue-300"
+                <Link
+                  href="/safety"
+                  className="mt-2 inline-block text-sm font-bold leading-5 text-blue-400 transition-all duration-200 hover:translate-x-1 hover:text-blue-300"
                 >
                   {card.link}
-                </button>
+                </Link>
               )}
             </article>
           ))}
@@ -226,12 +227,12 @@ export default function JourneySupport() {
               : "translate-y-5 opacity-0"
           }`}
         >
-          <button
-            type="button"
-            className="rounded-full bg-orange-500/15 px-6 py-3.5 text-base font-bold text-orange-300 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-500/25 hover:shadow-lg"
+          <Link
+            href="/business-support"
+            className="inline-block rounded-full bg-orange-500/15 px-6 py-3.5 text-base font-bold text-orange-300 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-500/25 hover:shadow-lg"
           >
             Business Support
-          </button>
+          </Link>
         </div>
       </div>
     </section>

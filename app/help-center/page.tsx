@@ -14,9 +14,9 @@ import {
 } from "@/components/help-centre";
 
 export const metadata: Metadata = {
-  title: "Help Centre | Zoiko Rides",
+  title: "Zoiko Rides Help Centre | Ride Support and Help",
   description:
-    "Find answers about rides, payments, lost items, accounts, accessibility and more.",
+    "Find answers and support in the Zoiko Rides Help Centre. Get help with rides, bookings, payments, accounts, safety, drivers, and common ride questions.",
 };
 
 export default function RideHelpPage() {

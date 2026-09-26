@@ -15,9 +15,9 @@ import {
 } from "@/components/payments";
 
 export const metadata: Metadata = {
-  title: "Payments & Pricing | Zoiko Rides",
+  title: "Ride Payments and Pricing Guide | Zoiko Rides",
   description:
-    "Payment methods, ride charges, refunds, receipts and payment problems — all in one place.",
+    "Learn about Zoiko Rides payment methods, ride charges, refunds, receipts, pending payments, failed transactions, and solutions to common payment problems.",
 };
 
 export default function PaymentsPage() {

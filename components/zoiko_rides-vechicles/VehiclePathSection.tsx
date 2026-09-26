@@ -6,13 +6,13 @@ const PATHS = [
     title: "I Own My Vehicle",
     description: "Use your personally owned car for the Zoiko platform",
     cta: "Start Driving →",
-    href: "/drive",
+    href: "/drive-application",
   },
   {
     title: "Authorized or Leased Vehicle",
     description: "Use a vehicle you're authorized to drive or have leased",
     cta: "Learn More →",
-    href: "/drive/requirements",
+    href: "/driver-requirements",
   },
   {
     title: "Fleet-Provided Vehicle",
@@ -24,7 +24,7 @@ const PATHS = [
     title: "I Don't Have a Vehicle Yet",
     description: "Learn about vehicle acquisition and financing options",
     cta: "Explore Options →",
-    href: "/drive/requirements",
+    href: "/driver-requirements",
   },
 ];
 

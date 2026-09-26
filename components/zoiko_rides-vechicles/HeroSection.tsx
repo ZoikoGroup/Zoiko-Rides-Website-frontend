@@ -45,7 +45,7 @@ export function HeroSection() {
                   Check Vehicle Requirements
                 </a>
                 <Link
-                  href="/drive"
+                  href="/start-driving"
                   className="rounded-2xl border-2 border-brand-blue bg-white px-8 py-3.5 text-base font-bold font-sans text-brand-blue transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50"
                 >
                   Start Driving
@@ -54,7 +54,7 @@ export function HeroSection() {
 
               <div className="mt-5">
                 <Link
-                  href="/drive/partner-sign-in"
+                  href="/driver-resources-account"
                   className="text-sm font-medium font-sans text-white transition-colors hover:text-white/90 hover:underline"
                 >
                   Already started your application? Driver Sign In →

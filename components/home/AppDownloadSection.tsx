@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { AppStoreBadge, GooglePlayBadge } from "@/components/shared/StoreBadges";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
@@ -24,8 +25,12 @@ export function AppDownloadSection() {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <AppStoreBadge />
-              <GooglePlayBadge />
+              <Link href="/download-app" className="inline-block">
+                <AppStoreBadge />
+              </Link>
+              <Link href="/download-app" className="inline-block">
+                <GooglePlayBadge />
+              </Link>
             </div>
           </div>
 

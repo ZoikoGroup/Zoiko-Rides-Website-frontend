@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export default function Airport() {
@@ -27,6 +28,7 @@ export default function Airport() {
 
   return (
     <section
+      id="airport-booking"
       ref={sectionRef}
       className={`relative overflow-hidden font-['Space_Grotesk'] transition-all duration-1000 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
@@ -249,12 +251,12 @@ function BookingCard({
           </svg>
         </button>
 
-        <button
-          type="button"
+        <Link
+          href="/schedule-ride"
           className="flex items-center justify-center rounded-full border border-zinc-900 px-5 py-3.5 text-sm font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white active:scale-[0.99]"
         >
           Schedule a ride
-        </button>
+        </Link>
       </div>
 
       {/* Information */}

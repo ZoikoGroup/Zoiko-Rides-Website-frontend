@@ -30,7 +30,7 @@ export function DriverComparisonSection() {
 
             <div className="mt-8">
               <Link
-                href="/drive"
+                href="/start-driving"
                 className="inline-block w-full rounded-2xl bg-brand-blue py-4 text-center text-base font-bold text-white shadow-lg shadow-brand-blue/25 transition-all hover:bg-blue-600 hover:shadow-xl"
               >
                 Start Driving

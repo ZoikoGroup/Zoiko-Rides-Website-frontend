@@ -67,7 +67,7 @@ export default function Fleet() {
             className="mt-4"
           >
             <Link
-              href="#"
+              href="/fleets-and-transport-partners"
               className="inline-flex items-center justify-center rounded-2xl bg-[#245DFF] px-8 py-4 text-base font-bold text-white shadow-[0px_12px_24px_0px_rgba(36,93,255,0.15)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0px_16px_30px_0px_rgba(36,93,255,0.22)]"
             >
               Explore Fleet Partners

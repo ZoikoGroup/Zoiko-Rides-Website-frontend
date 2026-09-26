@@ -112,14 +112,14 @@ export default function DriverX() {
             className="flex w-full flex-wrap items-center justify-center gap-4"
           >
             <Link
-              href="#"
+              href="/driver-resource-drive-app"
               className="inline-flex items-center justify-center rounded-2xl bg-[#245DFF] px-8 py-4 text-base font-bold text-white shadow-[0px_12px_24px_0px_rgba(36,93,255,0.15)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0px_16px_30px_0px_rgba(36,93,255,0.22)]"
             >
               Continue in DriverX
             </Link>
 
             <Link
-              href="#"
+              href="/download-app"
               className="inline-flex items-center justify-center rounded-2xl border-2 border-[#245DFF] bg-white px-8 py-4 text-base font-bold text-[#245DFF] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F7F8FA]"
             >
               Download App

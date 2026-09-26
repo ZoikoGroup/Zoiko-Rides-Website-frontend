@@ -18,7 +18,7 @@ const NEXT_CARDS = [
     title: "Solutions",
     descriptionLine1: "Find the setup that fits your",
     descriptionLine2: "organization's use case.",
-    href: "/business/solutions",
+    href: "/business-solutions",
   },
   {
     badge: "GET STARTED",
@@ -26,7 +26,7 @@ const NEXT_CARDS = [
     title: "How it works",
     descriptionLine1: "The business journey from",
     descriptionLine2: "booking to invoicing.",
-    href: "/business/how-it-works",
+    href: "/how-it-works",
   },
   {
     badge: "RESOURCES",
@@ -42,7 +42,7 @@ const NEXT_CARDS = [
     title: "Support",
     descriptionLine1: "Business admin help and",
     descriptionLine2: "non-emergency assistance.",
-    href: "/business/support",
+    href: "/business-support",
   },
 ];
 

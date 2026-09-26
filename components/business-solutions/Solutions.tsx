@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 export default function Solutions() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -61,28 +62,28 @@ export default function Solutions() {
 
             {/* ACTION BUTTONS */}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <button
-                type="button"
-                className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg"
+              <Link
+                href="#setup"
+                className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg inline-flex items-center justify-center"
               >
                 Find your setup
-              </button>
+              </Link>
 
-              <button
-                type="button"
-                className="rounded-full border border-white/50 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#101827]"
+              <Link
+                href="/create-business-account"
+                className="rounded-full border border-white/50 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#101827] inline-flex items-center justify-center"
               >
                 Create Business Account
-              </button>
+              </Link>
             </div>
 
             {/* SIGN IN */}
-            <button
-              type="button"
-              className="mt-5 rounded-full py-3.5 pr-2 text-left text-base font-semibold text-blue-500 transition-all duration-300 hover:translate-x-1 hover:text-blue-400"
+            <Link
+              href="/business/sign-in"
+              className="mt-5 inline-block rounded-full py-3.5 pr-2 text-left text-base font-semibold text-blue-500 transition-all duration-300 hover:translate-x-1 hover:text-blue-400"
             >
               Already using Zoiko for Business? Business sign in →
-            </button>
+            </Link>
           </div>
 
           {/* RIGHT IMAGE */}

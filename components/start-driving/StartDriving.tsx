@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function StartDriving() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -97,23 +99,23 @@ export default function StartDriving() {
                   : "translate-y-5 opacity-0"
               }`}
             >
-              <button
-                type="button"
-                className="group rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(36,93,255,0.4)] transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-[0_18px_30px_-10px_rgba(36,93,255,0.5)] sm:px-8 sm:text-base"
+              <Link
+                href="/drive-application"
+                className="group inline-flex items-center justify-center rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(36,93,255,0.4)] transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-[0_18px_30px_-10px_rgba(36,93,255,0.5)] sm:px-8 sm:text-base"
               >
                 <span>Start Driving</span>
 
                 <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
-              </button>
+              </Link>
 
-              <button
-                type="button"
-                className="rounded-full border border-white/80 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-zinc-900 sm:px-8 sm:text-base"
+              <Link
+                href="/driver-requirements"
+                className="inline-flex items-center justify-center rounded-full border border-white/80 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-zinc-900 sm:px-8 sm:text-base"
               >
                 Driver Requirements
-              </button>
+              </Link>
             </div>
 
             {/* Benefits */}
@@ -171,6 +173,7 @@ function Benefit({ text }: { text: string }) {
 ===================================================== */
 
 function AreaCheckCard() {
+  const router = useRouter();
   const [city, setCity] = useState("");
 
   const isAvailable = city.trim().length > 0;
@@ -178,7 +181,7 @@ function AreaCheckCard() {
   const handleContinue = () => {
     if (!isAvailable) return;
 
-    console.log("Selected city:", city);
+    router.push("/drive-application");
   };
 
   return (

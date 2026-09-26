@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 export default function StartingPoint() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -81,20 +82,20 @@ export default function StartingPoint() {
             }`}
           >
             {/* Create Business Account */}
-            <a
+            <Link
               href="/create-business-account"
               className="rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:px-6 sm:py-3 sm:text-sm"
             >
               Create Business Account
-            </a>
+            </Link>
 
             {/* Business Sign In */}
-            <a
-              href="/business-sign-in"
+            <Link
+              href="/business/sign-in"
               className="rounded-full border border-white/50 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 sm:px-6 sm:py-3 sm:text-sm"
             >
               Business sign in
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -56,7 +56,7 @@ export function HeroSection() {
                   Check Partnership Availability
                 </a>
                 <Link
-                  href="/contact"
+                  href="/fleet-enquiries"
                   className="rounded-2xl border-2 border-brand-blue bg-white px-8 py-4 text-base font-bold text-brand-blue transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50"
                 >
                   Talk to Partnerships

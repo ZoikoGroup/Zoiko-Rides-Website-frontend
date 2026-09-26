@@ -47,7 +47,7 @@ export function ScheduledTravelSection() {
 
               <div className="pt-2">
                 <Link
-                  href="/business/how-it-works"
+                  href="/how-it-works"
                   className="px-6 py-3.5 bg-transparent hover:bg-slate-200 text-[#0B1528] rounded-[999px] outline outline-1 outline-offset-[-1px] outline-[#0B1528] text-base font-semibold font-heading inline-flex justify-center items-center transition-colors"
                 >
                   See How it works

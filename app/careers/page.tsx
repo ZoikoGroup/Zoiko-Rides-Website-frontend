@@ -11,9 +11,9 @@ import {
 } from "@/components/company-careers";
 
 export const metadata: Metadata = {
-  title: "Careers | Zoiko Rides",
+  title: "Careers at Zoiko Rides | Join Our Growing Team",
   description:
-    "Explore current, source-approved opportunities to work on the technology and operations behind Zoiko Rides.",
+    "Explore career opportunities at Zoiko Rides. Discover open roles, join a growing team, and build your career while helping shape the future of mobility.",
 };
 
 export default function CompanyCareersPage() {

@@ -93,7 +93,7 @@ const columns = [
 
 const allLinks = columns.flatMap((column) => column.links);
 const hrefFor = (label: string) =>
-  allLinks.find((link) => link.label === label)?.href ?? "/help-centre";
+  allLinks.find((link) => link.label === label)?.href ?? "/help-center";
 const iconFor = (category: string) =>
   columns.find((column) => column.title === category)?.iconSrc;
 

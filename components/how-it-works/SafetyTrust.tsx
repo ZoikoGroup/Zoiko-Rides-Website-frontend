@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const cards = [
   {
@@ -12,6 +13,7 @@ const cards = [
       "Clearly separate from non-emergency support",
     ],
     button: "Emergency help",
+    href: "/safety",
     type: "emergency",
   },
   {
@@ -23,6 +25,7 @@ const cards = [
       "Masked contact between rider and driver",
     ],
     button: "Help & support",
+    href: "/help-center",
     type: "privacy",
   },
 ];
@@ -228,16 +231,16 @@ export default function SafetyTrust() {
 
                   {/* Button */}
                   <div className="mt-6">
-                    <button
-                      type="button"
-                      className={`rounded-full px-6 py-3.5 text-sm leading-6 transition-all duration-300 active:translate-y-0 sm:text-base ${
+                    <Link
+                      href={card.href}
+                      className={`inline-block rounded-full px-6 py-3.5 text-sm leading-6 transition-all duration-300 active:translate-y-0 sm:text-base ${
                         emergency
                           ? "bg-yellow-500 font-bold text-orange-950 hover:-translate-y-1 hover:bg-yellow-400 hover:shadow-lg hover:shadow-yellow-500/20"
                           : "border border-white/50 font-semibold text-white hover:-translate-y-1 hover:border-white hover:bg-white/10"
                       }`}
                     >
                       {card.button}
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </article>
