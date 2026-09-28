@@ -56,10 +56,10 @@ const COLUMNS: FooterColumn[] = [
     title: "DRIVER RESOURCES",
     links: [
       { label: "Driver app", href: "/driver-resource-drive-app" },
-      { label: "Safety", href: "/driver-resources-safety" },
+      { label: "Safety", href: "/zoiko-driver-safety" },
       { label: "Earnings & payments", href: "/earnings-and-payments" },
       { label: "Account", href: "/driver-resources-account" },
-      { label: "Support", href: "/drive/support" },
+      { label: "Support", href: "/driver-support" },
     ],
   },
   {

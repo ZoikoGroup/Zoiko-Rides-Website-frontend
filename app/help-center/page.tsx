@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import {
   HelpCentreHero,
   SafetyBanner,
-  HelpCategories,
-  TripHelp,
-  HelpDirectory,
-  QuickHelp,
-  LostItemCta,
-  AccountHelp,
-  ReportIssueForm,
-  HelpCentreFaq,
-  StillStuckCta,
+  // HelpCategories,
+  // TripHelp,
+  // HelpDirectory,
+  // QuickHelp,
+  // LostItemCta,
+  // AccountHelp,
+  // ReportIssueForm,
+  // HelpCentreFaq,
+  // StillStuckCta,
+  FivePlacesToStart,
+  SignedInBuffer,
+  AnswerFirstArticle,
+  HelpOrchestratesSection,
+  WhatEachTopicCanDo,
+  HelpAnswered,
 } from "@/components/help-centre";
 
 export const metadata: Metadata = {
@@ -24,7 +30,7 @@ export default function RideHelpPage() {
     <main>
       <HelpCentreHero />
       <SafetyBanner />
-      <HelpCategories />
+      {/* <HelpCategories />
       <TripHelp />
       <HelpDirectory />
       <QuickHelp />
@@ -32,7 +38,13 @@ export default function RideHelpPage() {
       <AccountHelp />
       <ReportIssueForm />
       <HelpCentreFaq />
-      <StillStuckCta />
+      <StillStuckCta /> */}
+      <FivePlacesToStart />
+      <SignedInBuffer />
+      <AnswerFirstArticle />
+      <HelpOrchestratesSection />
+      <WhatEachTopicCanDo />
+      <HelpAnswered />
       <div className="h-[10px] w-full bg-white" />
     </main>
   );
