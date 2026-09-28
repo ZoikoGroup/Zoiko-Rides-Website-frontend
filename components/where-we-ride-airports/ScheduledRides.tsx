@@ -24,7 +24,7 @@ export function ScheduledRides() {
                 <p className="text-slate-500 text-sm font-inter leading-relaxed max-w-3xl">
                   Book your airport ride in advance for guaranteed availability.
                 </p>
-                <Link href="#" className="text-brand-blue text-sm font-semibold font-inter hover:underline inline-flex items-center gap-1">
+                <Link href="/schedule-ride" className="text-brand-blue text-sm font-semibold font-inter hover:underline inline-flex items-center gap-1">
                   Schedule a ride
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none">
                     <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -45,7 +45,7 @@ export function ScheduledRides() {
                 <p className="text-slate-500 text-sm font-inter leading-relaxed max-w-3xl">
                   Optionally connect your flight information for real-time ride coordination.
                 </p>
-                <Link href="#" className="text-brand-blue text-sm font-semibold font-inter hover:underline inline-flex items-center gap-1">
+                <Link href="/airport-rides" className="text-brand-blue text-sm font-semibold font-inter hover:underline inline-flex items-center gap-1">
                   Learn more
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none">
                     <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -66,7 +66,7 @@ export function ScheduledRides() {
                 <p className="text-slate-500 text-sm font-inter leading-relaxed max-w-3xl">
                   System optimizes pickup timing based on flight arrival or departure window.
                 </p>
-                <Link href="#" className="text-brand-blue text-sm font-semibold font-inter hover:underline inline-flex items-center gap-1">
+                <Link href="/how-it-works" className="text-brand-blue text-sm font-semibold font-inter hover:underline inline-flex items-center gap-1">
                   How it works
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="none">
                     <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

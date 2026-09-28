@@ -30,7 +30,7 @@ export function AccessibilitySection() {
                 and assistance available. Drivers trained in <br className="hidden xl:inline" />
                 mobility support procedures.
               </p>
-              <Link href="#" className="text-brand-blue text-base font-semibold font-['Inter'] hover:underline mt-auto inline-flex items-center gap-1">
+              <Link href="/accessibility" className="text-brand-blue text-base font-semibold font-['Inter'] hover:underline mt-auto inline-flex items-center gap-1">
                 Request accessible vehicle
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -48,7 +48,7 @@ export function AccessibilitySection() {
                 Let your driver know about your service <br className="hidden xl:inline" />
                 animal when requesting a ride.
               </p>
-              <Link href="#" className="text-brand-blue text-base font-semibold font-['Inter'] hover:underline mt-auto inline-flex items-center gap-1">
+              <Link href="/accessibility" className="text-brand-blue text-base font-semibold font-['Inter'] hover:underline mt-auto inline-flex items-center gap-1">
                 Learn about service animals
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -66,7 +66,7 @@ export function AccessibilitySection() {
                 airport navigation? Contact our support <br className="hidden xl:inline" />
                 team for specific requests.
               </p>
-              <Link href="#" className="text-brand-blue text-base font-semibold font-['Inter'] hover:underline mt-auto inline-flex items-center gap-1">
+              <Link href="/rider-support" className="text-brand-blue text-base font-semibold font-['Inter'] hover:underline mt-auto inline-flex items-center gap-1">
                 Contact support
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

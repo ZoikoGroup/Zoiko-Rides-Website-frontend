@@ -55,7 +55,7 @@ export default function FinalCtaSection() {
                 Get a ride
               </Link>
               <Link
-                href="#"
+                href="/safety"
                 className="inline-flex items-center justify-center rounded-full border border-white/50 px-[26px] py-[15px] font-['Space_Grotesk'] text-[15px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:translate-y-0"
               >
                 Explore Safety

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
@@ -16,18 +17,18 @@ export default function FinalCtaSection() {
             area.
           </p>
           <div className="flex w-full flex-col items-center gap-6">
-            <button
-              type="button"
-              className="min-h-11 w-full rounded-lg bg-[#2563eb] p-6 font-['Space_Grotesk'] text-base font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+            <Link
+              href="/get-a-ride"
+              className="text-center min-h-11 w-full rounded-lg bg-[#2563eb] p-6 font-['Space_Grotesk'] text-base font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
             >
               Start a local ride
-            </button>
-            <button
-              type="button"
-              className="min-h-11 w-full rounded-lg border-2 border-[#2563eb] p-6 font-['Space_Grotesk'] text-base font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb]/5"
+            </Link>
+            <Link
+              href="#coverage-checker"
+              className="text-center min-h-11 w-full rounded-lg border-2 border-[#2563eb] p-6 font-['Space_Grotesk'] text-base font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb]/5"
             >
               Check coverage
-            </button>
+            </Link>
           </div>
         </div>
       </ScrollReveal>
@@ -55,18 +56,18 @@ export default function FinalCtaSection() {
             </p>
 
             <div className="flex w-full flex-wrap items-start justify-center gap-4 pt-1">
-              <button
-                type="button"
-                className="min-w-[200px] rounded-lg bg-[#2563ff] px-8 py-[19px] font-['Inter'] text-lg font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+              <Link
+                href="/get-a-ride"
+                className="text-center min-w-[200px] rounded-lg bg-[#2563ff] px-8 py-[19px] font-['Inter'] text-lg font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
               >
                 Start a local ride
-              </button>
-              <button
-                type="button"
-                className="min-w-[200px] rounded-lg border-2 border-white px-8 py-[13px] font-['Inter'] text-lg font-semibold text-white transition-colors hover:bg-white/10"
+              </Link>
+              <Link
+                href="#coverage-checker"
+                className="text-center min-w-[200px] rounded-lg border-2 border-white px-8 py-[13px] font-['Inter'] text-lg font-semibold text-white transition-colors hover:bg-white/10"
               >
                 Check coverage
-              </button>
+              </Link>
             </div>
           </div>
         </div>

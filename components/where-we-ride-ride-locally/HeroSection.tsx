@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
@@ -19,24 +20,24 @@ export default function HeroSection() {
             price and live availability are confirmed in the ride flow.
           </p>
           <div className="flex w-full flex-col items-stretch gap-6">
-            <button
-              type="button"
-              className="min-h-11 w-full rounded-lg bg-[#2563eb] p-6 font-['Space_Grotesk'] text-base font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+            <Link
+              href="/get-a-ride"
+              className="text-center min-h-11 w-full rounded-lg bg-[#2563eb] p-6 font-['Space_Grotesk'] text-base font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
             >
               Start a local ride
-            </button>
-            <button
-              type="button"
-              className="min-h-11 w-full rounded-lg border-2 border-[#2563eb] p-6 font-['Space_Grotesk'] text-base font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb]/5"
+            </Link>
+            <Link
+              href="#coverage-checker"
+              className="text-center min-h-11 w-full rounded-lg border-2 border-[#2563eb] p-6 font-['Space_Grotesk'] text-base font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb]/5"
             >
               Check coverage
-            </button>
+            </Link>
           </div>
           <div className="w-full rounded-lg bg-[#f3f4f6] p-6 font-['Inter'] text-[15.2px] leading-[24.32px] text-[#111827]">
             <span className="font-bold">Published coverage is not a guarantee</span>{" "}
             of a vehicle, ETA, fare or fulfillment.
           </div>
-          <a
+          <Link
             href="/airports-served"
             className="flex items-center gap-2 font-['Inter'] text-[15.2px] font-medium text-[#2563eb]"
           >
@@ -48,7 +49,7 @@ export default function HeroSection() {
               unoptimized
             />
             Going to or from an airport? View Airports
-          </a>
+          </Link>
         </div>
 
         <div className="relative h-[250px] w-full shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[#f3f4f6] to-[#f9fafb]">
@@ -74,18 +75,18 @@ export default function HeroSection() {
             price and live availability are confirmed in the ride flow.
           </p>
           <div className="flex flex-wrap items-start gap-4 pt-2">
-            <button
-              type="button"
-              className="min-h-11 rounded-lg bg-[#2563eb] px-12 py-[26px] font-['Space_Grotesk'] text-base font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+            <Link
+              href="/get-a-ride"
+              className="text-center min-h-11 rounded-lg bg-[#2563eb] px-12 py-[26px] font-['Space_Grotesk'] text-base font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
             >
               Start a local ride
-            </button>
-            <button
-              type="button"
-              className="min-h-11 rounded-lg border-2 border-[#2563eb] px-12 py-6 font-['Space_Grotesk'] text-base font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb]/5"
+            </Link>
+            <Link
+              href="#coverage-checker"
+              className="text-center min-h-11 rounded-lg border-2 border-[#2563eb] px-12 py-6 font-['Space_Grotesk'] text-base font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb]/5"
             >
               Check coverage
-            </button>
+            </Link>
           </div>
         </div>
 

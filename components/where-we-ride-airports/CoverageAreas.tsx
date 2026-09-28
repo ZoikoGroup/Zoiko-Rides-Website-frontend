@@ -43,7 +43,7 @@ export function CoverageAreas() {
           
           <div className="pt-6 border-t border-[#D1D3D8]">
             <p className="text-[#666666] text-sm font-inter leading-relaxed">
-              Check our <Link href="/where-we-ride/coverage-area" className="text-[#4A5FD9] font-semibold hover:underline">Coverage Area</Link> page to see all geographic service zones and airport availability in your region.
+              Check our <Link href="/where-we-ride-coverage-area" className="text-[#4A5FD9] font-semibold hover:underline">Coverage Area</Link> page to see all geographic service zones and airport availability in your region.
             </p>
           </div>
         </ScrollReveal>
