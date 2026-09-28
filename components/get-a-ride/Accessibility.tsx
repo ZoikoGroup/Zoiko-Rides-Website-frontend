@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 
@@ -97,12 +98,12 @@ export default function Accessibility() {
             </p>
 
             {/* Button */}
-            <button
-              type="button"
+            <Link
+              href="/accessibility"
               className="inline-flex rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:text-base"
             >
               Add assistance requirements
-            </button>
+            </Link>
           </div>
         </motion.div>
 

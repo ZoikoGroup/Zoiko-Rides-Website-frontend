@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export default function GetARide() {
@@ -30,6 +31,7 @@ export default function GetARide() {
 
   return (
     <section
+      id="get-a-ride"
       ref={sectionRef}
       className="relative w-full overflow-hidden bg-transparent font-['Space_Grotesk']"
     >
@@ -238,19 +240,19 @@ function RideBookingCard() {
 
         {/* Secondary Buttons */}
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <button
-            type="button"
-            className="rounded-full border border-zinc-900 px-6 py-3.5 font-['Inter'] text-base font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white"
+          <Link
+            href="/schedule-ride"
+            className="flex items-center justify-center rounded-full border border-zinc-900 px-6 py-3.5 text-center font-['Inter'] text-base font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white"
           >
             Schedule a ride
-          </button>
+          </Link>
 
-          <button
-            type="button"
-            className="rounded-full border border-zinc-900 px-6 py-3.5 font-['Inter'] text-base font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white"
+          <Link
+            href="/ride-options"
+            className="flex items-center justify-center rounded-full border border-zinc-900 px-6 py-3.5 text-center font-['Inter'] text-base font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white"
           >
             See ride options
-          </button>
+          </Link>
         </div>
       </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 export default function AirportRides() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -76,12 +77,12 @@ export default function AirportRides() {
               Availability varies by airport.
             </p>
 
-            <button
-              type="button"
-              className="mt-6 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold leading-6 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0 sm:text-base"
+            <Link
+              href="/airport-rides"
+              className="mt-6 inline-block rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold leading-6 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0 sm:text-base"
             >
               Airport rides
-            </button>
+            </Link>
           </div>
         </div>
       </div>

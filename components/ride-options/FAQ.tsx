@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const faqs = [
@@ -26,11 +27,11 @@ const faqs = [
 ];
 
 const quickLinks = [
-  "Get a ride",
-  "Schedule a ride",
-  "Airport rides",
-  "How it works",
-  "Download the app",
+  { label: "Get a ride", href: "/get-a-ride" },
+  { label: "Schedule a ride", href: "/schedule-ride" },
+  { label: "Airport rides", href: "/airport-rides" },
+  { label: "How it works", href: "/how-it-works" },
+  { label: "Download the app", href: "/download-app" },
 ];
 
 export default function FAQ() {
@@ -175,12 +176,12 @@ export default function FAQ() {
             </p>
           </div>
 
-          <button
-            type="button"
+          <Link
+            href="#compare-options"
             className="w-fit shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-bold leading-5 text-gray-800 transition-all duration-300 hover:-translate-y-1 hover:bg-slate-100 hover:shadow-lg active:translate-y-0 active:scale-95 motion-reduce:transform-none"
           >
             See ride options
-          </button>
+          </Link>
         </div>
 
         {/* QUICK LINKS */}
@@ -192,16 +193,16 @@ export default function FAQ() {
           }`}
         >
           {quickLinks.map((link, index) => (
-            <button
-              key={link}
-              type="button"
+            <Link
+              key={link.label}
+              href={link.href}
               className="rounded-full border border-slate-200 px-4 py-2.5 text-sm font-semibold leading-5 text-gray-900 transition-all duration-300 hover:-translate-y-0.5 hover:border-gray-900 hover:bg-slate-50 hover:shadow-sm active:translate-y-0 active:scale-95 motion-reduce:transform-none"
               style={{
                 transitionDelay: isVisible ? `${index * 60}ms` : "0ms",
               }}
             >
-              {link}
-            </button>
+              {link.label}
+            </Link>
           ))}
         </div>
       </div>
@@ -261,12 +262,12 @@ export default function FAQ() {
           <p className="pb-2.5 text-center font-['Inter'] text-[13px] leading-[19.5px] text-[#dce4ff]">
             Enter a trip above to see options currently offered near you.
           </p>
-          <button
-            type="button"
+          <Link
+            href="#compare-options"
             className="w-full rounded-xl bg-white px-5 py-3.5 text-center font-['Inter'] text-sm font-extrabold text-[#1636b8]"
           >
             See ride options
-          </button>
+          </Link>
         </div>
       </div>
     </section>

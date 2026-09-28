@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
@@ -104,12 +105,12 @@ export default function RideOptions() {
 
               {/* BUTTONS */}
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <button
-                  type="button"
+                <Link
+                  href="#compare-options"
                   className="rounded-full bg-blue-600 px-5 py-3 text-center text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg active:translate-y-0 active:scale-[0.98] motion-reduce:transform-none"
                 >
                   See ride options
-                </button>
+                </Link>
 
                 <button
                   type="button"
@@ -275,12 +276,12 @@ export default function RideOptions() {
         </div>
 
         <div className="flex flex-col gap-2.5">
-          <button
-            type="button"
+          <Link
+            href="#compare-options"
             className="w-full rounded-xl bg-[#2451ff] px-3.5 py-[18px] pb-3.5 text-center font-['Inter'] text-[14.5px] font-bold text-white"
           >
             See ride options
-          </button>
+          </Link>
           <button
             type="button"
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#e4e7f0] p-3"

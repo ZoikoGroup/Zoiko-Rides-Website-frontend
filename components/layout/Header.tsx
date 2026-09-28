@@ -91,13 +91,13 @@ export function Header() {
           </nav>
 
           <div className="hidden items-center gap-5 lg:flex">
-            <Link
-              href="/help-centre"
-              onClick={() => setOpenMenu(null)}
-              className={`${NAV_TEXT} text-[#12131c]/70`}
-            >
-              Help
-            </Link>
+             <Link
+    href="/help-center"
+    onClick={() => setOpenMenu(null)}
+    className={`${NAV_TEXT} text-[#12131c]/70`}
+  >
+    Help
+  </Link>
             <Link
               href="/sign-in"
               onClick={() => setOpenMenu(null)}
@@ -146,7 +146,7 @@ export function Header() {
                 ))}
                 <div className="my-2 h-px bg-brand-navy/10" />
                 <Link
-                  href="/help-centre"
+                  href="/help-center"
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-lg px-3 py-2.5 transition-colors hover:bg-brand-blue/5 ${NAV_TEXT} text-[#12131c]/70`}
                 >

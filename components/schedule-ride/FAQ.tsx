@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const faqs = [
@@ -167,19 +168,19 @@ export default function FAQ() {
               </p>
 
               <div className="flex w-full flex-col items-center justify-center gap-3 pt-3 sm:w-auto sm:flex-row sm:flex-wrap">
-                <button
-                  type="button"
-                  className="min-h-11 w-full rounded-full bg-blue-600 px-6 py-3 text-base font-semibold leading-6 text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg active:translate-y-0 sm:w-auto"
+                <Link
+                  href="#schedule-ride"
+                  className="min-h-11 w-full rounded-full bg-blue-600 px-6 py-3 text-center text-base font-semibold leading-6 text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg active:translate-y-0 sm:w-auto"
                 >
                   Schedule a ride
-                </button>
+                </Link>
 
-                <button
-                  type="button"
-                  className="min-h-11 w-full rounded-full border border-white/50 px-6 py-3 text-base font-semibold leading-6 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0 sm:w-auto"
+                <Link
+                  href="/get-a-ride"
+                  className="min-h-11 w-full rounded-full border border-white/50 px-6 py-3 text-center text-base font-semibold leading-6 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0 sm:w-auto"
                 >
                   Get a ride
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -261,18 +262,18 @@ export default function FAQ() {
             </p>
 
             <div className="flex w-full flex-col items-center gap-3 pt-3">
-              <button
-                type="button"
+              <Link
+                href="#schedule-ride"
                 className="min-h-11 w-full rounded-full bg-[#2457ff] py-3.5 text-center font-['Inter'] text-sm font-bold text-white"
               >
                 Schedule a ride
-              </button>
-              <button
-                type="button"
+              </Link>
+              <Link
+                href="/get-a-ride"
                 className="min-h-11 w-full rounded-full border border-[rgba(255,255,255,0.5)] py-3.5 text-center font-['Inter'] text-sm font-bold text-white"
               >
                 Get a ride
-              </button>
+              </Link>
             </div>
           </div>
         </div>

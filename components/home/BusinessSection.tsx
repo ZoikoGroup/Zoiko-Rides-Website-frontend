@@ -26,7 +26,7 @@ export function BusinessSection() {
                 book rides — where Zoiko for Business is offered.
               </p>
               <Link
-                href="/business"
+                href="/business-overview"
                 className="mt-6 inline-block rounded-full bg-brand-blue px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-brand-blue/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-blue/40"
               >
                 Set up Zoiko for Business

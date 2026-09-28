@@ -20,10 +20,10 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "RIDE",
     links: [
-      { label: "Get a ride", href: "/ride" },
+      { label: "Get a ride", href: "/get-a-ride" },
       { label: "How it works", href: "/how-it-works" },
       { label: "Download app", href: "/download-app" },
-      { label: "Fare & quote guide", href: "/ride-fare-quote-guide" },
+      { label: "Fare & quote guide", href: "/rides-fare-quote-guide" },
       { label: "Rider support", href: "/rider-support" },
     ],
   },
@@ -89,7 +89,7 @@ const COLUMNS: FooterColumn[] = [
       { label: "Safety overview", href: "/safety-overview" },
       { label: "Rider safety", href: "/rider-safety" },
       { label: "Driver safety", href: "/driver-safety" },
-      { label: "Accessibility", href: "/accessibility" },
+      { label: "Accessibility", href: "/accessibility" },  
       { label: "Community guidelines", href: "/community-guidelines" },
       { label: "Report an issue", href: "/report-an-issue" },
     ],
@@ -100,7 +100,7 @@ const COLUMNS: FooterColumn[] = [
       { label: "Launch market", href: "/where-we-ride-launch-market" },
       { label: "Coverage area", href: "/where-we-ride-coverage-area" },
       { label: "Airports", href: "/where-we-ride/airports" },
-      { label: "Ride locally", href: "/where-we-ride-ride-locally" },
+      { label: "Ride locally", href: "/ride-locally" },
       { label: "Drive locally", href: "/where-we-ride-drive-locally" },
       { label: "Join waitlist", href: "/where-we-ride/join-waitlist" },
     ],
@@ -108,7 +108,7 @@ const COLUMNS: FooterColumn[] = [
   {
     title: "HELP & SUPPORT",
     links: [
-      { label: "Help center", href: "/help-centre" },
+      { label: "Help center", href: "/help-center" },
       { label: "Rider support", href: "/rider-support" },
       { label: "Driver support", href: "/help/driver-support" },
       { label: "Lost item", href: "/lost-item" },
@@ -150,9 +150,9 @@ const SOCIALS = [
 ];
 
 const BOTTOM_LINKS = [
-  { label: "Terms", href: "/terms" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Cookies", href: "/cookies" },
+  { label: "Terms", href: "/terms-of-service" },
+  { label: "Privacy", href: "/privacy-policy" },
+  { label: "Cookies", href: "/cookie-policy" },
   { label: "Cookie settings", href: "/cookie-settings" },
   { label: "Accessibility statement", href: "/accessibility-statement" },
   { label: "Regulatory disclosures", href: "/regulatory-disclosures" },

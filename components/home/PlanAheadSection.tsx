@@ -10,7 +10,7 @@ const CARDS = [
     description:
       "Set your pickup time in advance — for early flights, late meetings, or anything you'd rather not leave to chance.",
     cta: "Schedule a ride",
-    href: "/ride/schedule",
+    href: "/schedule-ride",
   },
   {
     image: "/images/home/plan-airport.png",
@@ -19,7 +19,7 @@ const CARDS = [
     description:
       "Get matched with drivers familiar with terminal pickup points, so meeting your ride is straightforward on both ends.",
     cta: "Set up an airport ride",
-    href: "/ride/airport",
+    href: "/airport-rides",
   },
 ];
 

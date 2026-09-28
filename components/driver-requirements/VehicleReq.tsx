@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 
 const vehicles = [
   {
@@ -83,9 +84,10 @@ export default function VehicleReq() {
         {/* RIGHT VEHICLE CARDS */}
         <div className="flex w-full flex-col gap-5 lg:flex-1">
           {vehicles.map((vehicle, index) => (
-            <div
+            <Link
               key={vehicle.title}
-              className="vehicle-reveal group relative min-h-[128px] translate-y-10 overflow-hidden rounded-2xl bg-[#102A43] opacity-0 transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,0,0,0.14)]"
+              href="/vehicle-requirements"
+              className="vehicle-reveal group relative block min-h-[128px] translate-y-10 overflow-hidden rounded-2xl bg-[#102A43] opacity-0 transition-all duration-700 ease-out hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,0,0,0.14)]"
               style={{
                 transitionDelay: `${150 + index * 120}ms`,
               }}
@@ -119,7 +121,7 @@ export default function VehicleReq() {
                   </span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

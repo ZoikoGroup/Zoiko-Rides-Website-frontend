@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export default function Schedule() {
@@ -30,6 +31,7 @@ export default function Schedule() {
 
   return (
     <section
+      id="schedule-ride"
       ref={sectionRef}
       className={`relative overflow-hidden font-['Space_Grotesk'] transition-all duration-1000 ease-out ${
         visible
@@ -87,12 +89,12 @@ export default function Schedule() {
                 </button>
 
                 {/* SECONDARY */}
-                <button
-                  type="button"
+                <Link
+                  href="/get-a-ride"
                   className="rounded-full border border-white/50 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#101827]"
                 >
                   Get a ride
-                </button>
+                </Link>
               </div>
 
               {/* INFO */}
@@ -269,9 +271,12 @@ export default function Schedule() {
             Check scheduled ride options
           </button>
 
-          <p className="mt-3 text-center font-['Inter'] text-[12.5px] font-semibold text-[#2457ff]">
+          <Link
+            href="/get-a-ride"
+            className="mt-3 block text-center font-['Inter'] text-[12.5px] font-semibold text-[#2457ff] hover:underline"
+          >
             Need a ride right now? Get a ride instead
-          </p>
+          </Link>
         </div>
         </div>
       </div>
@@ -438,12 +443,12 @@ function ScheduleCard() {
           Need a ride right now?{" "}
         </span>
 
-        <button
-          type="button"
+        <Link
+          href="/get-a-ride"
           className="font-semibold text-blue-600 transition-colors hover:text-blue-800"
         >
           Get a ride instead
-        </button>
+        </Link>
       </div>
     </div>
   );

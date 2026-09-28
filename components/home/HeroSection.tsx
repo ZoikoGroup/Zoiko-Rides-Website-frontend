@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   Calendar,
@@ -140,13 +141,13 @@ export function HeroSection() {
               </div>
 
               <div className="flex items-center p-3 lg:pl-0">
-                <button
-                  type="button"
+                <Link
+                  href={tab === "schedule" ? "/schedule-ride" : "/ride-options"}
                   className="flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-blue px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-blue/40"
                 >
                   See ride options
                   <ArrowRight className="h-4 w-4" />
-                </button>
+                </Link>
               </div>
             </div>
           </div>

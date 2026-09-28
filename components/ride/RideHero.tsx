@@ -105,7 +105,7 @@ export default function RideHero() {
                 href={timing === "now" ? "/get-a-ride" : "/schedule-ride"}
                 className="flex w-full items-center justify-center rounded-full bg-[#2457ff] px-6 py-3.5 font-['Inter'] text-base font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1c46d6] hover:shadow-lg"
               >
-                Get a ride
+                {timing === "now" ? "Get a ride" : "Schedule a ride"}
               </Link>
             </div>
 

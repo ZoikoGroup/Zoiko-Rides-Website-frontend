@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 
 export default function ContinueApp() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -147,11 +148,14 @@ export default function ContinueApp() {
           "
         >
           {/* Driver Sign In */}
-          <button
-            type="button"
+          <Link
+            href="/driver-resources-account"
             className="
               relative
+              inline-flex
               w-full
+              items-center
+              justify-center
               overflow-hidden
               rounded-2xl
               bg-[#245DFF]
@@ -193,14 +197,17 @@ export default function ContinueApp() {
             <span className="relative z-10">
               Driver Sign In
             </span>
-          </button>
+          </Link>
 
           {/* Continue Application */}
-          <button
-            type="button"
+          <Link
+            href="/drive-application"
             className="
               relative
+              inline-flex
               w-full
+              items-center
+              justify-center
               overflow-hidden
               rounded-2xl
               border-2
@@ -245,7 +252,7 @@ export default function ContinueApp() {
             <span className="relative z-10">
               Continue Application
             </span>
-          </button>
+          </Link>
         </div>
       </div>
     </section>

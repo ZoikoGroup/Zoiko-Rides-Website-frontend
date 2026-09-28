@@ -7,27 +7,27 @@ const PARTNERSHIP_TYPES = [
   {
     title: "Fleet Operators",
     description: "Traditional fleet operators with multiple vehicles and drivers",
-    href: "/contact",
+    href: "/fleet-operators",
   },
   {
     title: "Dispatch-Enabled Operators",
     description: "Organizations with existing dispatch and booking systems",
-    href: "/contact",
+    href: "/transport-partners",
   },
   {
     title: "Managed Fleet Partners",
     description: "Partners using Zoiko managed tools and infrastructure",
-    href: "/contact",
+    href: "/fleet-operators",
   },
   {
     title: "Accessibility & Specialist Transport",
     description: "Accessibility and specialized transportation operators",
-    href: "/contact",
+    href: "/accessibility",
   },
   {
     title: "Scheduled & Airport Transport",
     description: "Scheduled routes, corporate, and airport transportation",
-    href: "/contact",
+    href: "/airport-rides",
   },
 ];
 

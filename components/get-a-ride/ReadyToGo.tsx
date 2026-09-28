@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 
 const reveal: Variants = {
@@ -90,24 +91,24 @@ export default function ReadyToGo() {
             className="flex items-center justify-center gap-3.5 pt-5"
           >
             {/* CHECK RIDE AVAILABILITY */}
-            <button
-              type="button"
+            <Link
+              href="#get-a-ride"
               className="flex items-center justify-center rounded-[999px] bg-blue-600 px-6 py-3.5 font-['Inter'] text-base font-bold text-white outline outline-1 outline-offset-[-1px] outline-black/0 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-[0_8px_20px_rgba(37,99,235,0.35)] active:translate-y-0"
             >
               <span className="text-center">
                 Check ride availability
               </span>
-            </button>
+            </Link>
 
             {/* SCHEDULE A RIDE */}
-            <button
-              type="button"
+            <Link
+              href="/schedule-ride"
               className="flex items-center justify-center rounded-[999px] px-6 py-3.5 font-['Inter'] text-base font-bold text-white outline outline-1 outline-offset-[-1px] outline-white/50 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 hover:outline-white hover:shadow-[0_8px_20px_rgba(255,255,255,0.12)] active:translate-y-0"
             >
               <span className="text-center">
                 Schedule a ride
               </span>
-            </button>
+            </Link>
           </motion.div>
         </div>
       </div>

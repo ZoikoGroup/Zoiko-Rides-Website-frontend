@@ -16,13 +16,13 @@ export function ContinueDriverXSection() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/drive/partner-sign-in"
+              href="/driver-resource-drive-app"
               className="rounded-2xl bg-brand-blue px-8 py-3.5 text-base font-bold font-heading text-white shadow-[0px_12px_24px_0px_rgba(36,93,255,0.15)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-600 hover:shadow-xl"
             >
               Continue in DriverX
             </Link>
             <Link
-              href="/drive/partner-sign-in"
+              href="/driver-resources-account"
               className="rounded-2xl border-2 border-brand-blue bg-white px-8 py-3.5 text-base font-bold font-heading text-brand-blue transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50"
             >
               Driver Sign In

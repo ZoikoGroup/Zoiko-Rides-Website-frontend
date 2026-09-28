@@ -71,6 +71,7 @@ export default function ReqGlance() {
 
   return (
     <section
+      id="req-glance"
       ref={sectionRef}
       className="w-full bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-16 xl:px-36"
     >

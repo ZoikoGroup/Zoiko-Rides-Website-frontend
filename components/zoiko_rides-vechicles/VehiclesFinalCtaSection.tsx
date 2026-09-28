@@ -28,7 +28,7 @@ export function VehiclesFinalCtaSection() {
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/drive"
+              href="/start-driving"
               className="rounded-2xl bg-brand-blue px-8 py-3.5 text-base font-bold font-sans text-white shadow-[0px_12px_24px_0px_rgba(36,93,255,0.15)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-600 hover:shadow-xl"
             >
               Start Driving
@@ -43,7 +43,7 @@ export function VehiclesFinalCtaSection() {
 
           <div className="mt-3">
             <Link
-              href="/drive/partner-sign-in"
+              href="/driver-resources-account"
               className="text-sm font-medium font-sans text-white transition-colors hover:text-white/90 hover:underline"
             >
               Already started? Driver Sign In →

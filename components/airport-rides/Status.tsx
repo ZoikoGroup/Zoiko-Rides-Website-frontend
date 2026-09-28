@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const statusCards = [
@@ -131,18 +132,18 @@ export default function Status() {
 
           {/* Action buttons */}
           <div className="flex flex-row gap-2.5 sm:w-auto lg:shrink-0">
-            <button
-              type="button"
+            <Link
+              href="#airport-booking"
               className="rounded-full border border-zinc-900 px-5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-zinc-900 transition-all duration-300 hover:bg-zinc-900 hover:text-white"
             >
               Edit airport
-            </button>
-            <button
-              type="button"
+            </Link>
+            <Link
+              href="#airport-booking"
               className="rounded-full bg-blue-600 px-5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-blue-700"
             >
               Check availability
-            </button>
+            </Link>
           </div>
         </div>
 

@@ -15,9 +15,9 @@ import {
 } from "@/components/where-we-ride-ride-locally";
 
 export const metadata: Metadata = {
-  title: "Ride Locally | Zoiko Rides",
+  title: "Driver Requirements and Local Availability | Zoiko Rides",
   description:
-    "Start a local ride or check whether your pickup and destination are within a currently published service area. Ride options, price and live availability are confirmed in the ride flow.",
+"Check where you can drive with Zoiko Rides, review local driver requirements, and follow approved onboarding when applications are open in your area."
 };
 
 export default function WhereWeRideRideLocallyPage() {

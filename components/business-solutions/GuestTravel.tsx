@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 export default function GuestTravel() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -116,19 +117,19 @@ export default function GuestTravel() {
 
           {/* Buttons */}
           <div className="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row sm:flex-wrap">
-            <button
-              type="button"
+            <Link
+              href="/create-business-account"
               className="rounded-full bg-blue-600 px-6 py-3.5 text-center text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:text-base"
             >
               Create Business Account
-            </button>
+            </Link>
 
-            <button
-              type="button"
+            <Link
+              href="/how-it-works"
               className="rounded-full border border-blue-900 px-6 py-3.5 text-center text-sm font-semibold text-blue-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 sm:text-base"
             >
               How it works
-            </button>
+            </Link>
           </div>
         </div>
       </div>

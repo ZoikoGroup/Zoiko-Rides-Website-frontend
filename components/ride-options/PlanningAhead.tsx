@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
@@ -9,6 +10,7 @@ const planningOptions = [
     description:
       "Set a pickup time in advance for flights, meetings, or anything you'd rather not leave to chance. Eligible options and pricing are confirmed when you schedule.",
     button: "Schedule a ride",
+    href: "/schedule-ride",
     image: "/images/ride-options/schedule-ride.png",
   },
   {
@@ -16,6 +18,7 @@ const planningOptions = [
     description:
       "Airport pickup, drop-off zones and terminal rules follow your airport's own requirements — set up your details there rather than here.",
     button: "Airport rides",
+    href: "/airport-rides",
     image: "/images/ride-options/airport-ride.png",
   },
 ];
@@ -129,12 +132,12 @@ export default function PlanningAhead() {
                   {item.description}
                 </p>
 
-                <button
-                  type="button"
+                <Link
+                  href={item.href}
                   className="mt-1 rounded-full border border-gray-900 px-5 py-2.5 text-sm font-semibold leading-5 text-gray-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-900 hover:text-white hover:shadow-md active:translate-y-0 active:scale-95 motion-reduce:transform-none"
                 >
                   {item.button}
-                </button>
+                </Link>
               </div>
             </div>
           ))}
@@ -175,12 +178,12 @@ export default function PlanningAhead() {
               you&apos;d rather not leave to chance. Eligible options and
               pricing are confirmed when you schedule.
             </p>
-            <button
-              type="button"
+            <Link
+              href="/schedule-ride"
               className="w-full rounded-xl border border-[#2451ff] p-3 text-center font-['Inter'] text-sm font-bold text-[#2451ff]"
             >
               Schedule a ride
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -201,12 +204,12 @@ export default function PlanningAhead() {
               airport&apos;s own requirements — set up your details there
               rather than here.
             </p>
-            <button
-              type="button"
+            <Link
+              href="/airport-rides"
               className="w-full rounded-xl border border-[#2451ff] p-3 text-center font-['Inter'] text-sm font-bold text-[#2451ff]"
             >
               Airport rides
-            </button>
+            </Link>
           </div>
         </div>
       </div>

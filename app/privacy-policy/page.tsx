@@ -14,9 +14,9 @@ import {
 } from "@/components/privacy";
 
 export const metadata: Metadata = {
-  title: "Privacy Notice | Zoiko Rides",
+  title: "Privacy Policy and Data Protection | Zoiko Rides",
   description:
-    "Understand how Zoiko Rides handles personal data, what we collect, why, who it's shared with, and your privacy rights and choices.",
+    "Read the Zoiko Rides privacy policy to understand personal data collection, use, sharing, security, retention, and the privacy rights available to users.",
 };
 
 export default function PrivacyPage() {

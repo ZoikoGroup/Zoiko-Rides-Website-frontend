@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const requirements = [
@@ -98,12 +99,12 @@ export default function Accessibility() {
                 </div>
 
                 {/* Button */}
-                <button
-                  type="button"
-                  className="mt-7 rounded-full border border-neutral-900 px-6 py-3.5 text-base font-semibold leading-6 text-neutral-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-900 hover:text-white hover:shadow-md active:translate-y-0"
+                <Link
+                  href="/accessibility"
+                  className="mt-7 inline-block rounded-full border border-neutral-900 px-6 py-3.5 text-base font-semibold leading-6 text-neutral-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-900 hover:text-white hover:shadow-md active:translate-y-0"
                 >
                   Add assistance requirements
-                </button>
+                </Link>
 
                 {/* Note */}
                 <p className="mt-4 text-xs font-normal leading-5 text-zinc-400">
@@ -161,12 +162,12 @@ export default function Accessibility() {
             ))}
           </div>
 
-          <button
-            type="button"
+          <Link
+            href="/accessibility"
             className="w-full rounded-full border border-[#1b1d2a] p-[15px] text-center font-['Inter'] text-[15px] font-bold text-[#1a1b24]"
           >
             Add assistance requirements
-          </button>
+          </Link>
 
           <p className="font-['Inter'] text-[11px] leading-[17px] text-[#8a8d99]">
             Availability of accessible vehicles varies by market and current

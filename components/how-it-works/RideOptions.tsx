@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const rideOptions = [
   {
@@ -9,6 +10,7 @@ const rideOptions = [
       "For when you need a ride right away, based on what's currently available near you.",
     image: "/images/how-it-works/request-now.png",
     button: "Get a ride",
+    href: "/get-a-ride",
     highlighted: true,
     icon: "now",
     points: [
@@ -23,6 +25,7 @@ const rideOptions = [
       "Future planning with capacity held for your trip — not just an on-demand request with a delay timer.",
     image: "/images/how-it-works/schedule-ahead.png",
     button: "Schedule a ride",
+    href: "/schedule-ride",
     highlighted: false,
     icon: "schedule",
     points: [
@@ -160,15 +163,16 @@ export default function RideOptions() {
               </ul>
 
               {/* Button */}
-              <button
-                className={`mt-6 w-full rounded-full px-6 py-3.5 text-sm font-semibold leading-6 transition-all duration-300 active:translate-y-0 sm:text-base ${
+              <Link
+                href={option.href}
+                className={`mt-6 block w-full rounded-full px-6 py-3.5 text-center text-sm font-semibold leading-6 transition-all duration-300 active:translate-y-0 sm:text-base ${
                   option.highlighted
                     ? "bg-blue-600 text-white hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25"
                     : "border border-zinc-900 text-zinc-900 hover:-translate-y-1 hover:bg-zinc-900 hover:text-white"
                 }`}
               >
                 {option.button}
-              </button>
+              </Link>
             </article>
           ))}
         </div>

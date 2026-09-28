@@ -8,9 +8,9 @@ import {
 } from "@/components/newsroom";
 
 export const metadata: Metadata = {
-  title: "Newsroom | Zoiko Rides",
+  title: "Latest News and Updates | Zoiko Rides",
   description:
-    "Official updates from Zoiko Rides. Read source-approved company and product announcements, corrections, and media statements.",
+    "Stay up to date with the latest Zoiko Rides news, company announcements, business updates, and developments in modern transportation.",
 };
 
 export default function NewsroomPage() {

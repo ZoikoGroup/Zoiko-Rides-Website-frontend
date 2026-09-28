@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const milestones = [
   {
@@ -215,9 +216,12 @@ export default function Milestones() {
               : "translate-y-6 opacity-0"
           }`}
         >
-          <button className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold leading-6 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0">
+          <Link
+            href="/get-a-ride"
+            className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold leading-6 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0"
+          >
             Get a ride
-          </button>
+          </Link>
         </div>
       </div>
     </section>

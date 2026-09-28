@@ -12,9 +12,9 @@ import {
 } from "@/components/live-market-products";
 
 export const metadata: Metadata = {
-  title: "Live Market Products & Ride Options | Zoiko Rides",
+  title: "Live Ride Products and Options | Zoiko Rides",
   description:
-    "Explore ride product families enabled for Riverside Metro. Review product capacity, positioning, accessibility and compare options for your trip.",
+    "Explore Zoiko Rides live market products, including Standard, Comfort, XL, Premium, Accessible, and scheduled ride options available in your market.",
 };
 
 export default function LiveMarketProductsPage() {

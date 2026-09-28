@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { CircleAlert } from "lucide-react";
 
@@ -33,24 +34,28 @@ const cards = [
     description:
       "Check where Zoiko operates and what's coming next.",
     link: "View Locations →",
+    href: "/locations",
   },
   {
     title: "No ride available right now",
     description:
       "Retry shortly, edit your trip, or plan ahead instead.",
     link: "Schedule a ride →",
+    href: "/schedule-ride",
   },
   {
     title: "Availability check is slow",
     description:
       "We'll say so plainly rather than show stale results.",
     link: "Retry check →",
+    href: "#get-a-ride",
   },
   {
     title: "Prefer the app?",
     description:
       "Continue on mobile any time — the web path stays open too.",
     link: "Download the app →",
+    href: "/download-app",
   },
 ];
 
@@ -123,12 +128,12 @@ export default function YoureNeverStuck() {
                   {card.description}
                 </p>
 
-                <a
-                  href="#"
+                <Link
+                  href={card.href}
                   className="mt-2 text-xs font-semibold leading-5 text-blue-600 transition-colors hover:text-blue-800"
                 >
                   {card.link}
-                </a>
+                </Link>
               </div>
             </motion.div>
           ))}

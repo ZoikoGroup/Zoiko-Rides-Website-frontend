@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 export default function HowItWorks() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -67,24 +68,24 @@ export default function HowItWorks() {
 
           {/* Buttons */}
           <div className="mt-8 flex flex-wrap gap-3.5">
-            <button
-              type="button"
+            <Link
+              href="/get-a-ride"
               className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-600/25 active:translate-y-0"
             >
               Get a ride
-            </button>
+            </Link>
 
-            <button
-              type="button"
+            <Link
+              href="/schedule-ride"
               className="rounded-full border border-white/50 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/10 hover:shadow-lg hover:shadow-white/5 active:translate-y-0"
             >
               Schedule a ride
-            </button>
+            </Link>
           </div>
 
           {/* Link */}
-          <button
-            type="button"
+          <Link
+            href="/compare-ride-options"
             className="group mt-7 inline-flex items-center rounded-full py-3 text-base font-semibold text-blue-500 transition-all duration-300 hover:text-blue-400"
           >
             Compare ride options
@@ -92,7 +93,7 @@ export default function HowItWorks() {
             <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1.5">
               →
             </span>
-          </button>
+          </Link>
         </div>
 
         {/* Image */}

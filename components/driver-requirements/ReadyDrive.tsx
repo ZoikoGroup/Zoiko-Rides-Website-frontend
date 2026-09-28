@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 
 export default function ReadyDrive() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -155,12 +156,15 @@ export default function ReadyDrive() {
           "
         >
           {/* Check Requirements */}
-          <button
-            type="button"
+          <Link
+            href="#req-glance"
             className="
               group/primary
               relative
+              inline-flex
               w-full
+              items-center
+              justify-center
               overflow-hidden
               rounded-2xl
               bg-[#245DFF]
@@ -202,15 +206,18 @@ export default function ReadyDrive() {
             <span className="relative z-10">
               Check Requirements
             </span>
-          </button>
+          </Link>
 
           {/* Start Driving */}
-          <button
-            type="button"
+          <Link
+            href="/start-driving"
             className="
               group/secondary
               relative
+              inline-flex
               w-full
+              items-center
+              justify-center
               overflow-hidden
               rounded-2xl
               border-2
@@ -255,7 +262,7 @@ export default function ReadyDrive() {
             <span className="relative z-10">
               Start Driving
             </span>
-          </button>
+          </Link>
         </div>
 
         {/* Sign In */}
@@ -272,10 +279,11 @@ export default function ReadyDrive() {
             group-[.is-visible]:opacity-100
           "
         >
-          <button
-            type="button"
+          <Link
+            href="/driver-resources-account"
             className="
               group/signin
+              inline-block
               text-center
               text-sm
               font-medium
@@ -302,7 +310,7 @@ export default function ReadyDrive() {
             >
               Already have an account? Driver Sign In →
             </span>
-          </button>
+          </Link>
         </div>
       </div>
     </section>

@@ -16,9 +16,9 @@ import {
 } from "@/components/zoiko-intellectual-property";
 
 export const metadata: Metadata = {
-  title: "Intellectual Property & Brand Guidelines | Zoiko Rides",
+  title: "Intellectual Property Rights and Policy | Zoiko Rides",
   description:
-    "Comprehensive guidelines for using Zoiko Rides brand assets, legal notices, and intellectual property information.",
+    "Learn about Zoiko Rides intellectual property rights, including trademarks, branding, content ownership, permitted use, protections, and legal guidelines.",
 };
 
 export default function ZoikoIntellectualPropertyPage() {

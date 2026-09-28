@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+ import type { Metadata } from "next";
 import {
   HeroSection,
   UrgentSafetyStripSection,
@@ -17,9 +17,9 @@ import {
 } from "@/components/community-guidelines";
 
 export const metadata: Metadata = {
-  title: "Community Guidelines | Zoiko Rides",
+  title: "Community Guidelines and Safety | Zoiko Rides",
   description:
-    "The standards everyone on Zoiko rides and drives by. What's expected of riders, drivers, guests, fleets and business users — how reports get reviewed, how appeals work, and where urgent safety and everyday support each belong.",
+    "Read the Zoiko Rides Community Guidelines for riders and drivers, covering respectful conduct, safety, prohibited behavior, reporting, and account standards.",
 };
 
 export default function CommunityGuidelinesPage() {

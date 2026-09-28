@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const cards = [
@@ -13,6 +14,7 @@ const cards = [
       </>
     ),
     link: "Go to Airport rides →",
+    href: "/airport-rides",
     icon: "airplane",
   },
   {
@@ -25,6 +27,7 @@ const cards = [
       </>
     ),
     link: "See Safety details →",
+    href: "/safety",
     icon: "shield",
   },
   {
@@ -37,6 +40,7 @@ const cards = [
       </>
     ),
     link: "Get the app →",
+    href: "/download-app",
     icon: "mobile",
   },
 ];
@@ -69,6 +73,7 @@ export default function PlanAhead() {
       description:
         "Scheduling a pickup at or from an airport? Use Airport rides for terminal points, waiting area rules and meet-and-greet details specific to that location.",
       link: "Go to Airport rides",
+      href: "/airport-rides",
       icon: "/images/schedule-ride/mobile-airport-icon.svg",
     },
     {
@@ -76,6 +81,7 @@ export default function PlanAhead() {
       description:
         "Driver verification, live trip sharing, in-trip emergency assistance and 24/7 support apply to every scheduled ride the same way they do to any Zoiko trip.",
       link: "See Safety details",
+      href: "/safety",
       icon: "/images/schedule-ride/mobile-safety-icon.svg",
     },
     {
@@ -83,6 +89,7 @@ export default function PlanAhead() {
       description:
         "Start planning here on the web — your pickup and destination carry over automatically if you continue in the app, without exposing trip details in the handoff.",
       link: "Get the app",
+      href: "/download-app",
       icon: "/images/schedule-ride/mobile-devices-icon.svg",
     },
   ];
@@ -152,12 +159,12 @@ export default function PlanAhead() {
                 </div>
 
                 {/* Link */}
-                <button
-                  type="button"
+                <Link
+                  href={card.href}
                   className="mt-auto pt-6 text-left text-base font-normal leading-6 text-blue-300 transition-all duration-300 hover:translate-x-1 hover:text-blue-200"
                 >
                   {card.link}
-                </button>
+                </Link>
               </div>
             ))}
           </div>
@@ -195,7 +202,10 @@ export default function PlanAhead() {
               <p className="font-['Inter'] text-xs leading-[18.6px] text-[#a7a9b8]">
                 {card.description}
               </p>
-              <div className="mt-1 flex items-center gap-1.5">
+              <Link
+                href={card.href}
+                className="mt-1 flex items-center gap-1.5 transition-transform duration-200 hover:translate-x-1"
+              >
                 <span className="font-['Inter'] text-xs font-bold text-[#7d94ff]">
                   {card.link}
                 </span>
@@ -204,7 +214,7 @@ export default function PlanAhead() {
                   alt=""
                   className="size-3"
                 />
-              </div>
+              </Link>
             </div>
           ))}
         </div>

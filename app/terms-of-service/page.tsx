@@ -15,9 +15,9 @@ import {
 } from "@/components/terms";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Zoiko Rides",
+  title: "Terms of Service & Conditions | Zoiko Rides",
   description:
-    "Read the current, source-approved terms and conditions that apply to Zoiko Rides services, accounts, bookings, payments, and legal policies.",
+    "Read the current Zoiko Rides Terms of Service covering bookings, payments, cancellations, accounts, service availability, safety and rider responsibilities.",
 };
 
 export default function TermsAliasPage() {

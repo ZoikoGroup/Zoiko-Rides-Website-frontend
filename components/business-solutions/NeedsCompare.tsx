@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const rows = [
   {
@@ -243,12 +244,12 @@ export default function NeedsCompare() {
               Create a business account to start setting up your organization.
             </p>
 
-            <button
-              type="button"
-              className="mt-3 w-full rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md"
+            <Link
+              href="/create-business-account"
+              className="mt-3 w-full rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md text-center inline-block"
             >
               Create Business Account
-            </button>
+            </Link>
           </div>
 
           {/* Existing Account */}
@@ -267,12 +268,12 @@ export default function NeedsCompare() {
               Sign in to your existing Zoiko for Business account.
             </p>
 
-            <button
-              type="button"
-              className="mt-3 w-full rounded-full border border-blue-900 px-6 py-3.5 text-base font-semibold text-blue-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50"
+            <Link
+              href="/business/sign-in"
+              className="mt-3 w-full rounded-full border border-blue-900 px-6 py-3.5 text-base font-semibold text-blue-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 text-center inline-block"
             >
               Business sign in
-            </button>
+            </Link>
           </div>
         </div>
       </div>

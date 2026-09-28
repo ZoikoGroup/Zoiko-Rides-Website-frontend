@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 
 const statusCards = [
@@ -130,20 +131,20 @@ export default function Availability() {
           <div className="flex w-full flex-col gap-2.5 sm:flex-row lg:w-auto">
 
             {/* Edit Trip */}
-            <button
-              type="button"
+            <Link
+              href="#get-a-ride"
               className="w-full rounded-full border border-zinc-900 px-6 py-3.5 text-center text-base font-semibold text-zinc-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white sm:w-auto"
             >
               Edit trip
-            </button>
+            </Link>
 
             {/* Check Availability */}
-            <button
-              type="button"
+            <Link
+              href="#get-a-ride"
               className="w-full rounded-full bg-blue-600 px-6 py-3.5 text-center text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:w-auto"
             >
               Check ride availability
-            </button>
+            </Link>
           </div>
         </motion.div>
 

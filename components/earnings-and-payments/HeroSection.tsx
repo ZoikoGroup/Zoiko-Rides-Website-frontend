@@ -48,13 +48,13 @@ export function HeroSection() {
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
-                  href="/drive"
+                  href="/start-driving"
                   className="rounded-2xl bg-brand-blue px-8 py-3.5 text-base font-bold  text-white shadow-[0px_12px_24px_0px_rgba(36,93,255,0.15)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-600 hover:shadow-xl"
                 >
                   Start Driving
                 </Link>
                 <Link
-                  href="/drive/partner-sign-in"
+                  href="/driver-resources-account"
                   className="rounded-2xl border-2 border-brand-blue bg-white px-8 py-3.5 text-base font-bold text-brand-blue transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50"
                 >
                   Driver Sign In

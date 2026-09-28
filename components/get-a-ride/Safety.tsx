@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import {
   ShieldCheck,
@@ -162,12 +163,12 @@ export default function Safety() {
           </div>
 
           {/* BUTTON */}
-          <button
-            type="button"
+          <Link
+            href="/safety"
             className="w-fit shrink-0 rounded-full bg-yellow-500 px-6 py-3.5 text-sm font-bold text-orange-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-yellow-400 hover:shadow-lg sm:text-base"
           >
             Emergency help
-          </button>
+          </Link>
         </motion.div>
       </div>
     </section>

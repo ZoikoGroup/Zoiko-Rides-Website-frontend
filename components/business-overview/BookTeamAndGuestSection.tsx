@@ -42,7 +42,7 @@ export function BookTeamAndGuestSection() {
                 {/* Action Button */}
                 <div className="pt-2">
                   <Link
-                    href="/business/contact-sales"
+                    href="/create-business-account"
                     className="px-6 py-3.5 bg-[#245DFF] hover:bg-blue-600 active:bg-blue-700 text-white rounded-[999px] text-base font-semibold font-heading inline-flex justify-center items-center transition-colors shadow-xs"
                   >
                     Create Business Account
@@ -113,7 +113,7 @@ export function BookTeamAndGuestSection() {
                 {/* Action Button */}
                 <div className="pt-2">
                   <Link
-                    href="/business/contact-sales"
+                    href="/create-business-account"
                     className="px-6 py-3.5 bg-[#245DFF] hover:bg-blue-600 active:bg-blue-700 text-white rounded-[999px] text-base font-semibold font-heading inline-flex justify-center items-center transition-colors shadow-xs"
                   >
                     Create Business Account

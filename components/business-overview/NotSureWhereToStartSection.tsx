@@ -61,7 +61,7 @@ export function NotSureWhereToStartSection() {
             {/* Right Button */}
             <div className="shrink-0 w-full sm:w-auto">
               <Link
-                href="/business/solutions"
+                href="/business-solutions"
                 className="w-full sm:w-auto px-6 py-3.5 bg-[#245DFF] hover:bg-blue-600 active:bg-blue-700 text-white rounded-[999px] text-base font-semibold font-heading inline-flex justify-center items-center transition-colors shadow-xs"
               >
                 Explore Solutions

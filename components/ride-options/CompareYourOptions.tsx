@@ -74,6 +74,7 @@ export default function CompareYourOptions() {
 
   return (
     <section
+      id="compare-options"
       ref={sectionRef}
       className="w-full font-['Space_Grotesk']"
     >

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type StatusCard = {
@@ -239,12 +240,12 @@ export default function TripStatus() {
                 Change ride
               </button>
 
-              <button
-                type="button"
-                className="flex-1 sm:flex-initial rounded-full border border-stone-200 sm:border-zinc-900 bg-white px-5 py-2.5 sm:py-3.5 text-xs sm:text-sm font-semibold text-zinc-900 transition-all duration-300 hover:bg-zinc-900 hover:text-white"
+              <Link
+                href="/rider-support"
+                className="flex-1 sm:flex-initial rounded-full border border-stone-200 sm:border-zinc-900 bg-white px-5 py-2.5 sm:py-3.5 text-center text-xs sm:text-sm font-semibold text-zinc-900 transition-all duration-300 hover:bg-zinc-900 hover:text-white"
               >
                 Get support
-              </button>
+              </Link>
             </div>
 
             <button

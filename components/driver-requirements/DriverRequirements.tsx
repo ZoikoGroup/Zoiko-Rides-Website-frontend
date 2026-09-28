@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 export default function DriverRequirements() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -84,34 +85,34 @@ export default function DriverRequirements() {
                   : "translate-y-5 opacity-0"
               }`}
             >
-              <button
-                type="button"
-                className="group rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(36,93,255,0.4)] transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-[0_18px_30px_-10px_rgba(36,93,255,0.5)] sm:px-8 sm:text-base"
+              <Link
+                href="#req-glance"
+                className="group inline-flex items-center justify-center rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(36,93,255,0.4)] transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-[0_18px_30px_-10px_rgba(36,93,255,0.5)] sm:px-8 sm:text-base"
               >
                 <span className="transition-all duration-300 group-hover:tracking-wide">
                   Check Requirements
                 </span>
-              </button>
+              </Link>
 
-              <button
-                type="button"
-                className="rounded-full border border-white/80 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-zinc-900 sm:px-8 sm:text-base"
+              <Link
+                href="/start-driving"
+                className="inline-flex items-center justify-center rounded-full border border-white/80 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-zinc-900 sm:px-8 sm:text-base"
               >
                 Start Driving
-              </button>
+              </Link>
             </div>
 
             {/* Sign in */}
-            <button
-              type="button"
-              className={`mt-5 text-sm font-medium leading-5 text-white/90 transition-all delay-200 duration-700 hover:text-yellow-500 ${
+            <Link
+              href="/driver-resources-account"
+              className={`mt-5 inline-block text-sm font-medium leading-5 text-white/90 transition-all delay-200 duration-700 hover:text-yellow-500 ${
                 visible
                   ? "translate-y-0 opacity-100"
                   : "translate-y-5 opacity-0"
               }`}
             >
               Already started your application? Driver Sign In →
-            </button>
+            </Link>
           </div>
 
           {/* RIGHT CARD */}

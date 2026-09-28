@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const questions = [
   {
@@ -71,6 +72,7 @@ export default function Setup() {
   return (
     <section
       ref={sectionRef}
+      id="setup"
       className="w-full bg-stone-100 py-14 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
       <div className="mx-auto flex w-full max-w-[1760px] flex-col gap-9 px-5 sm:px-8 lg:px-12 xl:px-20 2xl:px-36">
@@ -184,12 +186,12 @@ export default function Setup() {
                   </p>
                 </div>
 
-                <button
-                  type="button"
+                <Link
+                  href="/schedule-ride"
                   className="self-start text-xs font-bold leading-5 text-blue-600 transition-transform duration-200 hover:translate-x-1 sm:self-auto"
                 >
                   Explore →
-                </button>
+                </Link>
               </div>
 
               {/* Result 2 */}
@@ -204,12 +206,12 @@ export default function Setup() {
                   </p>
                 </div>
 
-                <button
-                  type="button"
+                <Link
+                  href="/business-support"
                   className="self-start text-xs font-bold leading-5 text-blue-600 transition-transform duration-200 hover:translate-x-1 sm:self-auto"
                 >
                   Explore →
-                </button>
+                </Link>
               </div>
             </div>
 

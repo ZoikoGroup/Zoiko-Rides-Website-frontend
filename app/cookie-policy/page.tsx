@@ -14,9 +14,9 @@ import {
 } from "@/components/cookies";
 
 export const metadata: Metadata = {
-  title: "Cookies Policy & Technologies | Zoiko Rides",
+  title: "Cookie Policy and Data Tracking Information | Zoiko Rides",
   description:
-    "Understand cookies and similar technologies used across Zoiko Rides websites and apps, why we use them, and how to manage your choices.",
+  "Learn how Zoiko Rides uses cookies to improve website functionality, analyze traffic, personalize experiences, support performance, and manage preferences.",
 };
 
 export default function CookiesAliasPage() {

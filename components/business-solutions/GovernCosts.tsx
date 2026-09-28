@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const cards = [
   {
@@ -9,7 +10,9 @@ const cards = [
     description:
       "Use this starting point when the organization needs to govern who can book what, when, where or at whose cost, or when designated users arrange travel for others.",
     primary: "Create Business Account",
+    primaryHref: "/create-business-account",
     secondary: "Resources",
+    secondaryHref: "/business-resources",
   },
   {
     label: "S5 · Cost & billing",
@@ -17,7 +20,9 @@ const cards = [
     description:
       "Use this starting point when the organization needs travel spend associated with approved billing entities, allocation structures, statements or reporting.",
     primary: "See Pricing",
+    primaryHref: "/business-pricing",
     secondary: "Business sign in",
+    secondaryHref: "/business/sign-in",
   },
 ];
 
@@ -99,19 +104,19 @@ export default function GovernCosts() {
 
               {/* Buttons */}
               <div className="mt-auto flex flex-col gap-2.5 pt-6 sm:flex-row sm:flex-wrap">
-                <button
-                  type="button"
-                  className="rounded-full bg-blue-600 px-6 py-3.5 text-center text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md sm:text-base"
+                <Link
+                  href={card.primaryHref}
+                  className="rounded-full bg-blue-600 px-6 py-3.5 text-center text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md sm:text-base inline-flex items-center justify-center"
                 >
                   {card.primary}
-                </button>
+                </Link>
 
-                <button
-                  type="button"
-                  className="rounded-full border border-blue-900 px-6 py-3.5 text-center text-sm font-semibold text-blue-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 sm:text-base"
+                <Link
+                  href={card.secondaryHref}
+                  className="rounded-full border border-blue-900 px-6 py-3.5 text-center text-sm font-semibold text-blue-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 sm:text-base inline-flex items-center justify-center"
                 >
                   {card.secondary}
-                </button>
+                </Link>
               </div>
             </article>
           ))}

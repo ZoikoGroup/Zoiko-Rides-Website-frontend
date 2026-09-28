@@ -24,7 +24,7 @@ export function FinalCtaSection() {
               Plan a ride
             </Link>
             <Link
-              href="/app"
+              href="/download-app"
               className="rounded-full border border-white/30 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10"
             >
               Get the app

@@ -3,10 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   redirects() {
     return [
-      // The page uses the British spelling; send the American spelling there too.
+      // Forward the British spelling to the actual page route
       {
-        source: "/help-center",
-        destination: "/help-centre",
+        source: "/help-centre",
+        destination: "/help-center",
         permanent: true,
       },
     ];
