@@ -1,3 +1,4 @@
+import { Link } from "lucide-react";
 import Image from "next/image";
 
 const legalLinks = [
@@ -38,18 +39,22 @@ export default function HeroSection() {
           >
             📋 Brand &amp; Content Notices
           </button>
-          <button
-            type="button"
-            className="w-full rounded-md border-2 border-white px-8 py-3 text-center font-['Inter'] text-base font-bold text-white"
-          >
-            🔗 Third-Party Notices
-          </button>
+          <Link href="#third-party-notices">
+            <button
+              type="button"
+              className="w-full rounded-md border-2 border-white px-8 py-3 text-center font-['Inter'] text-base font-bold text-white"
+            >
+              🔗 Third-Party Notices
+            </button>
+          </Link>
+          <Link href="#permission-request">
           <button
             type="button"
             className="w-full rounded-md bg-[#5b5ff5] px-8 py-3 text-center font-['Inter'] text-base font-bold text-white"
           >
             ✉️ Request Permission
           </button>
+          </Link>
         </div>
       </div>
 

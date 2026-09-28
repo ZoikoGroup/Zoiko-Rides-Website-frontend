@@ -17,12 +17,16 @@ const PILLARS = [
     title: "Accessibility",
     description:
       "Mobility should work for more people, not only an assumed average rider. We treat accessible product eligibility, rider needs and digital accessibility as product requirements — shown only where genuinely supported.",
+    linkLabel: "Explore accessibility",
+    href: "/accessibility",
   },
   {
     Icon: Lock,
     title: "Privacy & data",
     description:
       "Data is used for defined service, safety, support, security, payment and legal purposes. We minimize unnecessary data and control access — the full legal basis, retention and rights sit in the Privacy Notice.",
+    linkLabel: "View privacy notice",
+    href: "/privacy-policy",
   },
   {
     Icon: Monitor,

@@ -55,7 +55,7 @@ export default function ThreeSeparateSafetyDomainsSection() {
 
             <div className="mt-6">
               <Link
-                href="/safety/report"
+                href="/report-an-issue"
                 className="inline-flex items-center justify-center rounded-full border border-gray-900 px-5 py-2.5 font-sans text-xs sm:text-sm font-bold text-gray-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-gray-900 hover:text-white active:translate-y-0"
               >
                 Report an issue

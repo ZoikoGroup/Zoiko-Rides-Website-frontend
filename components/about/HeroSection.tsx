@@ -24,7 +24,7 @@ export function HeroSection() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                href="/ride"
+                href="/get-a-ride"
                 className="rounded-full bg-brand-blue px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-brand-blue/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-blue/40"
               >
                 Get a ride
