@@ -35,7 +35,7 @@ const rows = [
 
 export default function ThirdPartyNoticesSection() {
   return (
-    <section className="w-full bg-[#fbfcff] py-16 lg:py-[70px]">
+    <section id="third-party-notices" className="w-full bg-[#fbfcff] py-16 lg:py-[70px]">
       <ScrollReveal className="mx-auto flex w-full max-w-[1440px] flex-col items-start gap-12 px-6 sm:px-10 lg:px-[140px]">
         {/* Mobile heading (lg:hidden) */}
         <div className="flex w-full flex-col items-start gap-2 text-left lg:hidden">

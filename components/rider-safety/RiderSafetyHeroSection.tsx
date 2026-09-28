@@ -37,7 +37,7 @@ export default function RiderSafetyHeroSection() {
                 Urgent safety guidance
               </Link>
               <Link
-                href="/business-support"
+                href="/rider-support"
                 className="inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-3.5 font-sans text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0"
               >
                 Go to Support

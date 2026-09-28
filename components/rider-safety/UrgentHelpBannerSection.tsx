@@ -35,7 +35,7 @@ export default function UrgentHelpBannerSection() {
               Open urgent safety guidance
             </Link>
             <Link
-              href="/safety/report"
+              href="/report-an-issue"
               className="inline-flex items-center justify-center rounded-full border border-white/40 px-5 py-3 font-sans text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0"
             >
               Report an issue

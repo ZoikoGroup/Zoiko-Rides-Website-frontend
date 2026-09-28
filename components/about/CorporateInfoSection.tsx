@@ -27,7 +27,7 @@ const LINKS = [
   { label: "Newsroom", href: "/newsroom" },
   { label: "Contact", href: "/contact" },
   { label: "Group website", href: "/" },
-  { label: "Regulatory disclosures", href: "/legal/regulatory" },
+  { label: "Regulatory disclosures", href: "/regulatory-disclosures" },
 ];
 
 export function CorporateInfoSection() {

@@ -4,7 +4,7 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function PermissionRequestSection() {
   return (
-    <section className="w-full bg-[#fbfcff] py-16 lg:py-[70px]">
+    <section id="permission-request" className="w-full bg-[#fbfcff] py-16 lg:py-[70px]">
       <ScrollReveal className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 sm:px-10 lg:px-[140px]">
         {/* Mobile (lg:hidden) */}
         <div
