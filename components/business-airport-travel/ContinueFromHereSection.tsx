@@ -15,13 +15,13 @@ const relatedCards = [
     image: "/images/business-airport-travel/Employee travel.png",
     title: "Employee travel",
     description: "Everyday rides for your team, on policy.",
-    link: "/business-overview",
+    link: "/business-employee-travel",
   },
   {
     image: "/images/business-airport-travel/Guest travel.png",
     title: "Guest travel",
     description: "Arrange rides for clients and candidates.",
-    link: "/get-a-ride",
+    link: "/business-guest-travel",
   },
   {
     image: "/images/business-airport-travel/Support.png",

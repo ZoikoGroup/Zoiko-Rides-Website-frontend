@@ -49,7 +49,7 @@ export default function PickupAndAccessibilitySection() {
             </div>
             <div className="mt-6">
               <Link
-                href="/airport-rides"
+                href="/pickup-guide"
                 className="inline-flex items-center justify-center rounded-full border border-gray-900 px-6 py-2.5 font-['Space_Grotesk'] text-sm font-semibold text-gray-900 transition-all duration-200 hover:bg-gray-900 hover:text-white"
               >
                 Open pickup guide
@@ -69,7 +69,7 @@ export default function PickupAndAccessibilitySection() {
             </div>
             <div className="mt-6">
               <Link
-                href="/compare-ride-options"
+                href="/accessibility"
                 className="inline-flex items-center justify-center rounded-full border border-gray-900 px-6 py-2.5 font-['Space_Grotesk'] text-sm font-semibold text-gray-900 transition-all duration-200 hover:bg-gray-900 hover:text-white"
               >
                 Add accessibility requirements

@@ -31,7 +31,7 @@ export default function HeroSection() {
               Read the guidelines
             </Link>
             <Link
-              href="/ride-help"
+              href="/report-an-issue"
               className="inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3.5 font-['Inter'] text-sm font-semibold text-white"
             >
               Report an issue
@@ -91,7 +91,7 @@ export default function HeroSection() {
               Read the guidelines
             </Link>
             <Link
-              href="/ride-help"
+              href="/report-an-issue"
               className="inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3.5 font-['Inter'] text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:translate-y-0"
             >
               Report an issue

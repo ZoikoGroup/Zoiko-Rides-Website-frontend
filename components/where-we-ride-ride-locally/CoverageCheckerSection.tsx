@@ -5,7 +5,7 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function CoverageCheckerSection() {
   return (
-    <section className="order-2 w-full bg-[#f3f4f6] py-16 lg:bg-white lg:py-[84px]">
+    <section id="coverage-checker" className="order-2 w-full bg-[#f3f4f6] py-16 lg:bg-white lg:py-[84px]">
       <ScrollReveal className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 sm:px-10 lg:px-[140px]">
         <form
           onSubmit={(e) => e.preventDefault()}

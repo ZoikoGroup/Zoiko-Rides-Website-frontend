@@ -22,7 +22,7 @@ export default function UrgentSafetyStripSection() {
             Urgent Safety
           </Link>
           <Link
-            href="/ride-help"
+            href="/report-an-issue"
             className="inline-flex items-center justify-center rounded-full border border-white/30 px-[18px] py-2.5 font-['Inter'] text-[13px] font-semibold text-white"
           >
             Report an issue

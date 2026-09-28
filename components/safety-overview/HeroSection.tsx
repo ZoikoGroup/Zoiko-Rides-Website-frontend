@@ -73,7 +73,7 @@ const pathCards = [
     title: "Report an issue",
     description: "Lost item, fare, service, accessibility or other non-emergency issue.",
     cta: "Open Report an issue",
-    href: "/ride-help",
+    href: "/report-an-issue",
     theme: "neutral" as const,
   },
 ];
