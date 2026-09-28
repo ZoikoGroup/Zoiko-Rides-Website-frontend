@@ -1,0 +1,70 @@
+import React from "react";
+import { Clock } from "lucide-react";
+
+export default function ClaimsRestrictionsSection() {
+  const cards = [
+    {
+      title: "Claims / insurance",
+      description:
+        "Injury, damage or insurance follow-up routes to a separate claims domain — no coverage determination or claim-acceptance guarantee happens here.",
+    },
+    {
+      title: "Account restrictions",
+      description:
+        "Applicable adverse actions may have human review — never a guaranteed reinstatement.",
+    },
+    {
+      title: "Trust & identity review",
+      description:
+        "A failed identity or device signal can trigger review — never guilt, disclosed thresholds or vendor internals.",
+    },
+  ];
+
+  return (
+    <div className="w-full bg-[#0C1323] text-slate-100 p-8 md:p-12 font-sans">
+      <div className="max-w-6xl mx-auto space-y-8">
+        {/* Header Section */}
+        <div className="space-y-2">
+          <span className="text-slate-400 text-xs font-semibold tracking-widest uppercase">
+            SEPARATE DOMAINS, CLEARLY LINKED
+          </span>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
+            Claims, restrictions & human <br className="hidden sm:inline" />
+            review
+          </h1>
+        </div>
+
+        {/* Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {cards.map((card, index) => (
+            <div
+              key={index}
+              className="bg-[#1B1D2BE0] border border-[#2A2C3A] rounded-xl p-6 flex flex-col justify-between"
+            >
+              <div className="space-y-3">
+                <h3 className="text-lg font-semibold text-white">
+                  {card.title}
+                </h3>
+                <p className="text-sm text-[#8B8FA3] leading-relaxed">
+                  {card.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Callout Box */}
+        <div className="bg-[#FFFFFF0D] border border-slate-800/80 rounded-xl p-5 flex items-start gap-3 text-sm text-[#C7CADA] leading-relaxed">
+          <div className="mt-0.5 text-[#8FB0FF]">
+            <Clock className="w-5 h-5" />
+          </div>
+          <p>
+            A safety incident is not automatically an insurance claim. Claims
+            may reference the same trip or incident evidence, but live in a
+            separate case domain.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
