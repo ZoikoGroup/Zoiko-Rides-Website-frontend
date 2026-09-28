@@ -92,7 +92,7 @@ export function Header() {
 
           <div className="hidden items-center gap-5 lg:flex">
             <Link
-              href="/ride-help"
+              href="/help-centre"
               onClick={() => setOpenMenu(null)}
               className={`${NAV_TEXT} text-[#12131c]/70`}
             >
