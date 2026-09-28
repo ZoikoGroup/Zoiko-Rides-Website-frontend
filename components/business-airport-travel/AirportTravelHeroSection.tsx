@@ -40,7 +40,7 @@ export default function AirportTravelHeroSection() {
               See how Airport travel works
             </Link>
             <Link
-              href="/business-support"
+              href="/business-talk-to-sales"
               className="inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-3 font-sans text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0"
             >
               Talk to sales

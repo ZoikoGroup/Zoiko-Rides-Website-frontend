@@ -16,20 +16,20 @@ const links = [
       "Book rides to and from major airports with dedicated pickup zones and rules.",
   },
   {
-    href: "/drive-application",
+    href: "/where-we-ride-drive-locally",
     emoji: "🚗",
     title: "Drive locally",
     description: "Earn money driving for Zoiko Rides in your area.",
   },
   {
-    href: "/join-waitlist",
+    href: "/where-we-ride/join-waitlist",
     emoji: "⏰",
     title: "Join the waitlist",
     description:
       "Interested but not served yet? Let us know and we'll reach out when we expand.",
   },
   {
-    href: "/where-we-ride-coverage-area",
+    href: "/where-we-ride-launch-market",
     emoji: "🚀",
     title: "Launch market",
     description: "See where Zoiko Rides is launching and available next.",

@@ -14,7 +14,7 @@ export function WhereWeRideGrid() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
           {/* Row 1: Launch Market (2/3 width = 8 cols) */}
           <ScrollReveal delay={0.1} className="md:col-span-8">
-            <Link href="/where-we-ride/launch-market" className="block h-[260px] rounded-2xl overflow-hidden group">
+            <Link href="/where-we-ride-launch-market" className="block h-[260px] rounded-2xl overflow-hidden group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/where-we-ride-airports/grid-5.png"
@@ -26,7 +26,7 @@ export function WhereWeRideGrid() {
 
           {/* Row 1: Coverage Area (1/3 width = 4 cols) */}
           <ScrollReveal delay={0.2} className="md:col-span-4">
-            <Link href="/where-we-ride/coverage-area" className="block h-[260px] rounded-2xl overflow-hidden group">
+            <Link href="/where-we-ride-coverage-area" className="block h-[260px] rounded-2xl overflow-hidden group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/where-we-ride-airports/grid-6.png"
@@ -50,7 +50,7 @@ export function WhereWeRideGrid() {
 
           {/* Row 2: Ride Locally (1/3 width = 4 cols) */}
           <ScrollReveal delay={0.4} className="md:col-span-4">
-            <Link href="/where-we-ride/ride-locally" className="block h-[260px] rounded-2xl overflow-hidden group">
+            <Link href="/where-we-ride-ride-locally" className="block h-[260px] rounded-2xl overflow-hidden group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/where-we-ride-airports/grid-1.png"
@@ -62,7 +62,7 @@ export function WhereWeRideGrid() {
 
           {/* Row 2: Drive Locally (1/3 width = 4 cols) */}
           <ScrollReveal delay={0.5} className="md:col-span-4">
-            <Link href="/where-we-ride/drive-locally" className="block h-[260px] rounded-2xl overflow-hidden group">
+            <Link href="/where-we-ride-drive-locally" className="block h-[260px] rounded-2xl overflow-hidden group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/where-we-ride-airports/grid-2.png"

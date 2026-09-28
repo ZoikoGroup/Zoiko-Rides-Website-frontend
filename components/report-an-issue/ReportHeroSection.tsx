@@ -35,7 +35,7 @@ export default function ReportHeroSection() {
                 Choose an issue
               </Link>
               <Link
-                href="#what-happens"
+                href="#review-submit-status"
                 className="inline-flex items-center justify-center rounded-full border border-white/50 bg-transparent px-6 py-3.5 font-['Inter'] text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0"
               >
                 How reports are handled
@@ -119,7 +119,7 @@ export default function ReportHeroSection() {
             </div>
             <div className="pt-4">
               <Link
-                href="#case-status"
+                href="#review-submit-status"
                 className="inline-flex w-full items-center justify-center rounded-full border border-white/50 px-3 py-2.5 font-['Inter'] text-xs font-bold text-white transition-all hover:border-white hover:bg-white/10 active:scale-98"
               >
                 View case status

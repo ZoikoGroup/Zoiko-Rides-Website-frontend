@@ -26,7 +26,7 @@ const relatedLinks = [
     title: "Report an issue",
     description: "Non-emergency lost item, fare, service or other issue.",
     cta: "Open Report an issue →",
-    href: "/ride-help",
+    href: "/report-an-issue",
   },
 ];
 

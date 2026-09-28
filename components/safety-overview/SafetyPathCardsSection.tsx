@@ -114,7 +114,7 @@ const pathCards: PathCard[] = [
     title: "Report an issue",
     description: "Non-emergency issue path — severe safety concerns divert to Safety.",
     cta: "Open Report an issue",
-    href: "/ride-help",
+    href: "/report-an-issue",
   },
 ];
 

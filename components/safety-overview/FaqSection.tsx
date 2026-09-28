@@ -11,7 +11,7 @@ interface FaqItem {
 
 const relatedQuickLinks = [
   { label: "How it works", href: "/how-it-works" },
-  { label: "Help", href: "/ride-help" },
+  { label: "Help", href: "/help-centre" },
   { label: "Rider support", href: "/rider-support" },
   { label: "Locations", href: "/locations" },
 ];
