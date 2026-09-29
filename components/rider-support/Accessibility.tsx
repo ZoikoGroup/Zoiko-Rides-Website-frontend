@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 export default function Accessibility() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -82,12 +83,12 @@ export default function Accessibility() {
               information into this flow.
             </p>
 
-            <button
-              type="button"
+            <Link
+              href="/accessibility"
               className="rounded-full bg-[#2457FF] px-6 py-3.5 text-center text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#1744D1] hover:shadow-[0_10px_25px_-10px_rgba(36,87,255,0.7)] active:translate-y-0 sm:text-base"
             >
               Continue to accessibility support
-            </button>
+            </Link>
           </div>
         </div>
       </div>

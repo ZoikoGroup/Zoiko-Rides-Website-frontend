@@ -16,14 +16,14 @@ const supportCards = [
     description:
       "Learn how we use location data and what information we collect about your rides.",
     linkLabel: "Privacy policy →",
-    href: "#",
+    href: "/privacy-policy",
   },
   {
     title: "Terms of Service",
     description:
       "Review our full terms, including coverage eligibility and service limitations.",
     linkLabel: "Read terms →",
-    href: "#",
+    href: "/terms-of-service",
   },
   {
     title: "Accessibility Services",

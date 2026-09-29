@@ -42,7 +42,7 @@ const SAFETY_CARDS = [
     description:
       "Rating and feedback systems that keep our community safe and trustworthy for everyone.",
     linkText: "Community guidelines →",
-    href: "/safety/community-guidelines",
+    href: "/community-guidelines",
   },
   {
     icon: "/images/where-we-ride-drive-locally/image 33.png",
@@ -50,7 +50,7 @@ const SAFETY_CARDS = [
     description:
       "Your personal data is protected with strong security and privacy controls. We don't sell your information.",
     linkText: "Privacy policy →",
-    href: "/privacy",
+    href: "/privacy-policy",
   },
 ];
 

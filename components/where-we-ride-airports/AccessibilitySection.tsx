@@ -66,7 +66,7 @@ export function AccessibilitySection() {
                 airport navigation? Contact our support <br className="hidden xl:inline" />
                 team for specific requests.
               </p>
-              <Link href="/rider-support" className="text-brand-blue text-base font-semibold font-['Inter'] hover:underline mt-auto inline-flex items-center gap-1">
+              <Link href="/contact" className="text-brand-blue text-base font-semibold font-['Inter'] hover:underline mt-auto inline-flex items-center gap-1">
                 Contact support
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -66,19 +67,19 @@ export default function RiderSupport() {
             {/* BUTTONS */}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
 
-              <button
-                type="button"
+              <Link
+              href="/get-a-ride"
                 className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg"
               >
                 Get a ride
-              </button>
+              </Link>
 
-              <button
-                type="button"
+              <Link
+                href="/help-centre"
                 className="rounded-full border border-white/50 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#101827]"
               >
                 Help centre
-              </button>
+              </Link>
 
             </div>
 

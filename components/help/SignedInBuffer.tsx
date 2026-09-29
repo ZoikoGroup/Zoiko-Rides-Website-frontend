@@ -1,9 +1,12 @@
 import React from "react";
 import { Clock, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export default function SignedInBuffer() {
   return (
-    <div className="w-full bg-[#F5F4F1] py-16 px-4 md:px-8 flex justify-center font-sans">
+    <div
+    id = "trip-help"
+     className="w-full bg-[#F5F4F1] py-16 px-4 md:px-8 flex justify-center font-sans">
       <div className="w-full max-w-6xl flex flex-col items-start">
         {/* Header Section */}
         <div className="mb-10 text-left">
@@ -63,7 +66,7 @@ export default function SignedInBuffer() {
                   </div>
                 </div>
                 <a
-                  href="#_"
+                  href="/rider-support"
                   className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700 flex-shrink-0"
                 >
                   Get help

@@ -38,7 +38,7 @@ export function WhereWeRideSection() {
             </Link>
 
             {/* Coverage Area — 2/5 columns */}
-            <Link href="/locations" className="group col-span-2 block">
+            <Link href="/where-we-ride-coverage-area" className="group col-span-2 block">
               <div className="relative h-64 overflow-hidden rounded-xl shadow-md">
                 <Image
                   src="/images/where-we-ride-launch-market/Background (2).png"
@@ -94,7 +94,7 @@ export function WhereWeRideSection() {
 
           {/* Row 3: Join Waitlist — single card, left-aligned at 1/3 width */}
           <ScrollReveal delay={0.18} className="grid grid-cols-3 gap-4">
-            <Link href="/locations" className="group block">
+            <Link href="/where-we-ride/join-waitlist" className="group block">
               <div className="relative h-64 overflow-hidden rounded-xl shadow-md">
                 <Image
                   src="/images/where-we-ride-launch-market/Background (1).png"

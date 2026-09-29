@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const flows = [
   {
@@ -8,6 +9,7 @@ const flows = [
     description:
       "Go straight to the dedicated Lost Item flow — built for this, with no duplicate steps.",
     action: "Go to Lost item →",
+    href: "/lost-item",
     icon: "hexagon",
   },
   {
@@ -15,6 +17,7 @@ const flows = [
     description:
       "Payments handles charges, methods and receipts directly — never recalculated here.",
     action: "Go to Payments →",
+    href: "/payments",
     icon: "sheet",
   },
   {
@@ -22,6 +25,7 @@ const flows = [
     description:
       "Cancellations and failed rides get an automatic remedy check before general support.",
     action: "Check rebooking options →",
+    href: "/report-an-issue",
     icon: "clock",
   },
 ];
@@ -133,7 +137,6 @@ export default function DedicatedFlow() {
       className="w-full bg-[#F5F5F5] py-12 sm:py-16 lg:py-20"
     >
       <div className="mx-auto flex w-full max-w-[1760px] flex-col items-start gap-8 px-5 sm:px-8 lg:gap-10 lg:px-16 xl:px-36">
-
         {/* Heading */}
         <div
           className={`flex w-full flex-col items-start gap-3 transition-all duration-700 ease-out ${
@@ -186,12 +189,12 @@ export default function DedicatedFlow() {
               </p>
 
               {/* Action */}
-              <button
-                type="button"
+              <Link
+                href={flow.href}
                 className="text-left text-xs font-bold leading-5 text-[#2457FF] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#1744D1]"
               >
                 {flow.action}
-              </button>
+              </Link>
             </div>
           ))}
         </div>

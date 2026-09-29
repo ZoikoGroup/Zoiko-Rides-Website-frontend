@@ -18,13 +18,13 @@ export function StillStuckCta() {
         </div>
         <div className="flex flex-col items-center justify-center gap-3.5 pt-5 sm:flex-row">
           <Link
-            href="#support-form"
+            href="contact"
             className="flex h-14 items-center rounded-[100px] bg-blue-600 px-6 py-3.5 text-base font-semibold leading-6 text-white font-['Inter'] transition-colors hover:bg-blue-700"
           >
             Contact support
           </Link>
           <Link
-            href="/ride-help"
+            href="/help-centre"
             className="flex h-14 items-center rounded-[100px] px-6 py-3.5 text-base font-semibold leading-6 text-white font-['Inter'] outline outline-1 outline-offset-[-1px] outline-white/30 transition-colors hover:bg-white/10"
           >
             Visit Help Centre

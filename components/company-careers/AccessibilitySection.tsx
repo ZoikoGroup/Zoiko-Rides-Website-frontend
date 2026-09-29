@@ -21,7 +21,7 @@ export default function AccessibilitySection() {
             process or have questions about how we support candidates with
             different needs, please{" "}
             <Link
-              href="/accessibility"
+              href="/contact"
               className="font-medium text-[#2563eb] hover:underline"
             >
               contact our recruiting team

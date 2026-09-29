@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function AnswerFirstArticle() {
   const steps = [
@@ -76,14 +77,14 @@ export default function AnswerFirstArticle() {
 
               {/* Action Buttons */}
               <div className="flex flex-wrap gap-3 pt-2">
-                <a
-                  href="#_"
+                <Link
+                  href="/rides-fare-quote-guide"
                   className="px-6 py-2.5 rounded-full border border-neutral-300 text-sm font-medium text-neutral-900 hover:border-neutral-900 transition-colors"
                 >
                   Fare help
-                </a>
+                </Link>
                 <a
-                  href="#_"
+                  href="#trip-help"
                   className="px-6 py-2.5 rounded-full border border-neutral-300 text-sm font-medium text-neutral-900 hover:border-neutral-900 transition-colors"
                 >
                   Get help with a trip

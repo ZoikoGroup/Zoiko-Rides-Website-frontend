@@ -17,7 +17,7 @@ const fastPaths: FastPathCard[] = [
     title: "Help centre",
     description: "Browse guides and answers across every topic.",
     linkText: "Browse help →",
-    href: "/ride-help",
+    href: "/help-center",
     icon: "/images/contact/SVG.svg",
   },
   {
@@ -31,7 +31,7 @@ const fastPaths: FastPathCard[] = [
     title: "Driver support",
     description: "Earnings, payouts, and vehicle-related help.",
     linkText: "Driver support →",
-    href: "/driver-resources-account",
+    href: "/driver-support",
     icon: "/images/contact/SVG (2).svg",
   },
   {
@@ -45,7 +45,7 @@ const fastPaths: FastPathCard[] = [
     title: "Payments",
     description: "Charges, receipts, refunds, and payment methods.",
     linkText: "Payments help →",
-    href: "/earnings-and-payments",
+    href: "/payments",
     icon: "/images/contact/SVG (4).svg",
   },
 ];
