@@ -98,12 +98,12 @@ export default function Accessibility() {
             </p>
 
             {/* Button */}
-            <Link
+            {/* <Link
               href="/accessibility"
               className="inline-flex rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:text-base"
             >
               Add assistance requirements
-            </Link>
+            </Link> */}
           </div>
         </motion.div>
 

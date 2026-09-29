@@ -59,7 +59,7 @@ const COLUMNS: FooterColumn[] = [
       { label: "Safety", href: "/zoiko-driver-safety" },
       { label: "Earnings & payments", href: "/earnings-and-payments" },
       { label: "Account", href: "/driver-resources-account" },
-      { label: "Support", href: "/driver-support" },
+      { label: "Support", href: "/driver-resource-support" },
     ],
   },
   {
@@ -110,7 +110,7 @@ const COLUMNS: FooterColumn[] = [
     links: [
       { label: "Help center", href: "/help-center" },
       { label: "Rider support", href: "/rider-support" },
-      { label: "Driver support", href: "/help/driver-support" },
+      { label: "Driver support", href: "/driver-support" },
       { label: "Lost item", href: "/lost-item" },
       { label: "Payments", href: "/payments" },
       { label: "Contact", href: "/contact" },
@@ -123,7 +123,7 @@ const COLUMNS: FooterColumn[] = [
       { label: "Careers", href: "/careers" },
       { label: "Newsroom", href: "/newsroom" },
       { label: "Contact", href: "/contact" },
-      { label: "Group website", href: "/" },
+      { label: "Group website", href: "https://zoikotech.com/" },
     ],
   },
  {
