@@ -81,12 +81,14 @@ export default function Schedule() {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
 
                 {/* PRIMARY */}
+                <Link href="#meaning" className="w-full sm:w-auto">
                 <button
                   type="button"
                   className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg"
                 >
                   Check scheduled ride options
                 </button>
+                </Link>
 
                 {/* SECONDARY */}
                 <Link

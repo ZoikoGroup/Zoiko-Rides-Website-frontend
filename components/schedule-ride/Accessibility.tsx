@@ -99,12 +99,12 @@ export default function Accessibility() {
                 </div>
 
                 {/* Button */}
-                <Link
+                {/* <Link
                   href="/accessibility"
                   className="mt-7 inline-block rounded-full border border-neutral-900 px-6 py-3.5 text-base font-semibold leading-6 text-neutral-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-900 hover:text-white hover:shadow-md active:translate-y-0"
                 >
                   Add assistance requirements
-                </Link>
+                </Link> */}
 
                 {/* Note */}
                 <p className="mt-4 text-xs font-normal leading-5 text-zinc-400">

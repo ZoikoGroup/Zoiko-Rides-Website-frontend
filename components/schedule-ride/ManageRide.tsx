@@ -7,18 +7,15 @@ const actions = [
     title: "Change pickup time",
     description:
       "See how this affects your current quote before confirming.",
-    link: "Change ride →",
   },
   {
     title: "Cancel ride",
     description: "Preview any consequences before you cancel.",
-    link: "Cancel ride →",
   },
   {
     title: "Notification issue?",
     description:
       "This card always reflects current status, independent of push, SMS or email.",
-    link: "Refresh status →",
   },
 ];
 
@@ -167,12 +164,7 @@ export default function ManageRide() {
                     {action.description}
                   </p>
 
-                  <button
-                    type="button"
-                    className="mt-2 text-xs font-semibold leading-5 text-blue-600 transition-all duration-300 group-hover:translate-x-1"
-                  >
-                    {action.link}
-                  </button>
+                
                 </div>
               ))}
             </div>
@@ -249,12 +241,7 @@ export default function ManageRide() {
                     {action.description}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  className="shrink-0 font-['Inter'] text-xs font-bold text-[#2457ff]"
-                >
-                  {action.link}
-                </button>
+               
               </div>
             ))}
           </div>

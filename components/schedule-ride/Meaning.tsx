@@ -69,7 +69,7 @@ export default function Meaning() {
   }, []);
 
   return (
-    <section
+    <section id="meaning"
       ref={sectionRef}
       className="relative w-full overflow-hidden bg-transparent font-['Space_Grotesk']"
     >

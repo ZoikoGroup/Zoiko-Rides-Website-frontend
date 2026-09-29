@@ -164,7 +164,7 @@ export default function Safety() {
 
           {/* BUTTON */}
           <Link
-            href="/safety"
+            href="/help-center"
             className="w-fit shrink-0 rounded-full bg-yellow-500 px-6 py-3.5 text-sm font-bold text-orange-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-yellow-400 hover:shadow-lg sm:text-base"
           >
             Emergency help
