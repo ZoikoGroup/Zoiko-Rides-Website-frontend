@@ -32,7 +32,7 @@ export default function FinalCtaSection() {
 
           <div className="flex flex-col items-stretch gap-3.5 pt-4">
             <Link
-              href="/safety-overview#dedicated-safety-critical-path"
+              href="/safety-overview"
               className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#ff5e1a] bg-white px-6 py-3.5 font-['Inter'] text-[15px] font-bold text-[#12131c]"
             >
               <span className="size-2 shrink-0 rounded-full bg-[#ff5e1a]" />
@@ -77,7 +77,7 @@ export default function FinalCtaSection() {
 
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-4">
             <Link
-              href="/safety-overview#dedicated-safety-critical-path"
+              href="/safety-overview"
               className="inline-flex items-center gap-2 rounded-full border-2 border-[#ff5e1a] bg-white px-6 py-3.5 font-['Inter'] text-[15px] font-bold text-[#12131c] transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-50 active:translate-y-0"
             >
               <span className="size-2 shrink-0 rounded-full bg-[#ff5e1a]" />

@@ -119,7 +119,7 @@ export default function HelpAnswered() {
             </h2>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a
-                href="#_"
+                href="/contact"
                 className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-8 py-3 rounded-full transition-colors shadow-sm"
               >
                 Support
@@ -134,7 +134,7 @@ export default function HelpAnswered() {
             <p className="text-xs text-neutral-400">
               New to Zoiko for Business?{" "}
               <a
-                href="#_"
+                href="business-talk-to-sales"
                 className="underline hover:text-white transition-colors"
               >
                 Create Business Account

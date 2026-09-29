@@ -13,7 +13,7 @@ export default function PrivacyNoticeSection() {
             When you apply, you&apos;ll be directed to our recruiting system
             where you&apos;ll have the opportunity to review our{" "}
             <Link
-              href="/privacy"
+              href="/privacy-policy"
               className="font-medium text-[#2563eb] hover:underline"
             >
               applicant privacy notice

@@ -50,7 +50,7 @@ export function WhereWeRideGrid() {
 
           {/* Row 2: Ride Locally (1/3 width = 4 cols) */}
           <ScrollReveal delay={0.4} className="md:col-span-4">
-            <Link href="/where-we-ride-ride-locally" className="block h-[260px] rounded-2xl overflow-hidden group">
+            <Link href="/get-a-ride" className="block h-[260px] rounded-2xl overflow-hidden group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/where-we-ride-airports/grid-1.png"

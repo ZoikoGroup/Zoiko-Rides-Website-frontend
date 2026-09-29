@@ -109,6 +109,7 @@ export default function PublishedAreasSection() {
           <h2 className="font-['Space_Grotesk'] text-[32px] font-bold leading-[51.2px] text-[#1a1d29] lg:text-[40px] lg:leading-[64px]">
             Our service areas
           </h2>
+
           <p className="max-w-[700px] font-['Inter'] text-base leading-[25.6px] text-[#666]">
             View all current and upcoming service areas where Zoiko Rides
             operates.
@@ -118,6 +119,7 @@ export default function PublishedAreasSection() {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICE_AREAS.map((area) => {
             const statusStyle = STATUS_STYLES[area.status];
+
             return (
               <div
                 key={area.name}
@@ -128,10 +130,12 @@ export default function PublishedAreasSection() {
                     <h3 className="font-['Space_Grotesk'] text-[18px] font-bold leading-[28.8px] text-[#1a1d29] lg:text-base">
                       {area.name}
                     </h3>
+
                     <p className="font-['Inter'] text-[13px] font-medium leading-[20.8px] text-[#666]">
                       {area.marketLabel}
                     </p>
                   </div>
+
                   <span
                     className={`inline-flex min-w-[120px] shrink-0 items-center justify-center rounded-lg border px-4 py-[7px] font-['Space_Grotesk'] text-xs font-semibold uppercase leading-[19.2px] ${statusStyle.text} ${statusStyle.bg} ${statusStyle.border}`}
                   >
@@ -154,9 +158,13 @@ export default function PublishedAreasSection() {
                   <span className="font-['Inter'] text-xs font-semibold leading-[19.2px] text-[#10b981]">
                     ✓ {area.operatingLabel}
                   </span>
+
+                  {/* View details - commented out */}
+                  {/*
                   <span className="font-['Inter'] text-[13px] font-semibold leading-[20.8px] text-[#4a5fd9]">
                     View details →
                   </span>
+                  */}
                 </div>
               </div>
             );

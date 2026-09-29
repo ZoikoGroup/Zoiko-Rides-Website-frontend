@@ -33,7 +33,7 @@ export default function ContactHeroSection() {
               Choose a support path
             </Link>
             <Link
-              href="/safety/rider-safety"
+              href="/report-an-issue"
               className="inline-flex items-center justify-center rounded-full border border-white/30 bg-transparent px-7 py-3.5 font-['Inter'] text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 active:translate-y-0"
             >
               Urgent safety

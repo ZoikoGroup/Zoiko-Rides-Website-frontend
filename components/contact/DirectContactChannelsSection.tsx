@@ -23,10 +23,11 @@ interface ChannelCard {
 const channels: ChannelCard[] = [
   {
     title: "Chat with support",
-    description: "Send a message through the app and continue the conversation there.",
+    description:
+      "Send a message through the app and continue the conversation there.",
     subnote: "Sign-in required · response time not guaranteed",
     buttonText: "Start chat",
-    buttonHref: "#",
+    buttonHref: "/rider-support",
     status: "Available",
     statusBg: "bg-emerald-50",
     statusText: "text-green-800",
@@ -36,7 +37,8 @@ const channels: ChannelCard[] = [
   },
   {
     title: "Contact form",
-    description: "Send us a written request — the option this page routes to below.",
+    description:
+      "Send us a written request — the option this page routes to below.",
     subnote: "Currently handling higher than usual volume",
     buttonText: "Use this form",
     buttonHref: "#message-form",
@@ -71,12 +73,15 @@ export default function DirectContactChannelsSection() {
           <span className="font-['Inter'] text-xs font-semibold uppercase tracking-wide text-blue-600">
             Contact channels
           </span>
+
           <div className="flex flex-col gap-2">
             <h2 className="font-['Space_Grotesk'] text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl md:text-[40px]">
               Reach us directly
             </h2>
+
             <p className="max-w-[650px] font-['Inter'] text-base font-normal leading-relaxed text-gray-600">
-              Channel availability reflects what&apos;s actually open right now — never a placeholder or an assumption.
+              Channel availability reflects what&apos;s actually open right now
+              — never a placeholder or an assumption.
             </p>
           </div>
         </div>
@@ -109,7 +114,10 @@ export default function DirectContactChannelsSection() {
                   <div
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 ${channel.statusBg}`}
                   >
-                    <span className={`h-1.5 w-1.5 rounded-full ${channel.dotBg}`} />
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${channel.dotBg}`}
+                    />
+
                     <span
                       className={`font-['Inter'] text-xs font-semibold ${channel.statusText}`}
                     >
@@ -123,9 +131,11 @@ export default function DirectContactChannelsSection() {
                   <h3 className="font-['Space_Grotesk'] text-base font-bold text-zinc-900">
                     {channel.title}
                   </h3>
+
                   <p className="font-['Inter'] text-sm font-normal leading-relaxed text-gray-600">
                     {channel.description}
                   </p>
+
                   <p className="font-['Inter'] text-xs font-normal text-gray-500">
                     {channel.subnote}
                   </p>

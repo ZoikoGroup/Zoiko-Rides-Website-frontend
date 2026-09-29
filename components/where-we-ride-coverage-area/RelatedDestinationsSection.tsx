@@ -53,7 +53,7 @@ const relatedDestinations: RelatedDestination[] = [
   },
   {
     title: "Join Waitlist",
-    href: "#",
+    href: "/where-we-ride/join-waitlist",
     image: "/images/where-we-ride-coverage-area/related-join-waitlist.jpg",
     mobileDescription: "Request early access when we expand to new areas.",
   },

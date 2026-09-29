@@ -25,8 +25,8 @@ export default function Page() {
   return (
     <main className="w-full min-h-screen bg-stone-100 overflow-x-hidden">
       <Airport />
-      <Steps />
       <Status />
+       <Steps />
       <Flight />
       <Readiness />
       <PickupGuide />

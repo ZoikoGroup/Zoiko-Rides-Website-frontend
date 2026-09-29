@@ -48,13 +48,13 @@ export default function ReportIssueFinalCtaSection() {
 
             {/* Buttons Row */}
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-              <button
-                type="button"
+              <Link
+                href="#seven-topics"
                 onClick={handleScrollToTopics}
                 className="inline-flex items-center justify-center rounded-full bg-blue-600 px-7 py-3.5 font-['Inter'] text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 active:scale-98 cursor-pointer"
               >
                 Choose an issue
-              </button>
+              </Link>
               <Link
                 href="/rider-safety"
                 className="inline-flex items-center justify-center rounded-full border border-white/40 bg-white/5 px-7 py-3.5 font-['Inter'] text-sm font-bold text-white backdrop-blur-xs transition hover:border-white hover:bg-white/15 active:scale-98"

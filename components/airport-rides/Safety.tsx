@@ -16,56 +16,33 @@ const safetyItems = [
   },
   {
     title: "Masked contact",
-    description: "Calls and messages stay in app — numbers stay private.",
+    description: "Calls and messages stay in-app — numbers stay private.",
     icon: "refresh",
   },
   {
     title: "Independent SOS",
-    description: "An emergency path that works separately from trip status.",
+    description:
+      "An emergency path that works separately from trip status.",
     icon: "alert",
   },
 ];
 
 function SafetyIcon({ icon }: { icon: string }) {
+  const commonProps = {
+    width: 18,
+    height: 18,
+    viewBox: "0 0 18 18",
+    fill: "none",
+    xmlns: "http://www.w3.org/2000/svg",
+  };
+
   if (icon === "shield") {
     return (
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
+      <svg {...commonProps}>
         <path
-          d="M8 1.88L13.17 3.92V7.53C13.17 10.76 11.22 13.42 8 14.12C4.78 13.42 2.83 10.76 2.83 7.53V3.92L8 1.88Z"
+          d="M9 2.1L14.6 4.25V8.15C14.6 11.65 12.5 14.55 9 15.9C5.5 14.55 3.4 11.65 3.4 8.15V4.25L9 2.1Z"
           stroke="#5B8CFF"
-          strokeWidth="1.56"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-
-  if (icon === "refresh") {
-    return (
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M13.17 7.2C13.17 4.34 10.85 2.03 8 2.03C5.15 2.03 2.83 4.34 2.83 7.2C2.83 10.05 5.15 12.37 8 12.37"
-          stroke="#5B8CFF"
-          strokeWidth="1.56"
-          strokeLinecap="round"
-        />
-        <path
-          d="M10.13 11.72L8 12.37L8.65 10.24"
-          stroke="#5B8CFF"
-          strokeWidth="1.56"
-          strokeLinecap="round"
+          strokeWidth="1.5"
           strokeLinejoin="round"
         />
       </svg>
@@ -74,24 +51,38 @@ function SafetyIcon({ icon }: { icon: string }) {
 
   if (icon === "clock") {
     return (
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
+      <svg {...commonProps}>
         <circle
-          cx="8"
-          cy="8"
-          r="5.87"
+          cx="9"
+          cy="9"
+          r="6.4"
           stroke="#5B8CFF"
-          strokeWidth="1.56"
+          strokeWidth="1.5"
         />
         <path
-          d="M8 4.67V8L10.27 9.33"
+          d="M9 5.4V9L11.55 10.45"
           stroke="#5B8CFF"
-          strokeWidth="1.56"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (icon === "refresh") {
+    return (
+      <svg {...commonProps}>
+        <path
+          d="M14.5 8.1C14.1 5.3 11.75 3.15 9 3.15C5.95 3.15 3.5 5.62 3.5 8.67C3.5 11.72 5.95 14.2 9 14.2C11.25 14.2 13.2 12.85 14.05 10.9"
+          stroke="#5B8CFF"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M11.7 10.35L14.05 10.9L14.6 8.55"
+          stroke="#5B8CFF"
+          strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -100,27 +91,28 @@ function SafetyIcon({ icon }: { icon: string }) {
   }
 
   return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg {...commonProps}>
       <circle
-        cx="8"
-        cy="8"
-        r="5.87"
+        cx="9"
+        cy="9"
+        r="6.4"
         stroke="#5B8CFF"
-        strokeWidth="1.56"
+        strokeWidth="1.5"
       />
+
       <path
-        d="M8 5.42V8.42"
+        d="M9 5.8V9.25"
         stroke="#5B8CFF"
-        strokeWidth="1.56"
+        strokeWidth="1.5"
         strokeLinecap="round"
       />
-      <circle cx="8" cy="10.88" r="0.78" fill="#5B8CFF" />
+
+      <circle
+        cx="9"
+        cy="11.9"
+        r="0.9"
+        fill="#5B8CFF"
+      />
     </svg>
   );
 }
@@ -131,6 +123,7 @@ export default function Safety() {
 
   useEffect(() => {
     const element = sectionRef.current;
+
     if (!element) return;
 
     const observer = new IntersectionObserver(
@@ -140,36 +133,55 @@ export default function Safety() {
           observer.unobserve(element);
         }
       },
-      { threshold: 0.12 }
+      {
+        threshold: 0.12,
+      }
     );
 
     observer.observe(element);
+
     return () => observer.disconnect();
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      className="w-full overflow-hidden bg-gray-950 py-16 font-['Space_Grotesk'] border-t border-white/10 sm:py-20 lg:py-24"
+      className="relative w-full overflow-hidden border-t border-white/10 font-['Space_Grotesk']"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
-          {/* LEFT COLUMN (Desktop: Text + 2x2 grid / Mobile: Text + Image) */}
+      {/* FULL SECTION BACKGROUND IMAGE */}
+      <Image
+        src="/images/airport-rides/bg2.png"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+
+      {/* CONTENT */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
+
+          {/* LEFT COLUMN */}
           <div
-            className={`flex flex-col items-start gap-3 transition-all duration-700 ease-out ${
-              visible ? "translate-x-0 opacity-100" : "-translate-x-10 opacity-0"
+            className={`flex flex-col items-start transition-all duration-700 ease-out ${
+              visible
+                ? "translate-x-0 opacity-100"
+                : "-translate-x-10 opacity-0"
             }`}
           >
-            <p className="text-xs font-semibold leading-5 tracking-tight text-blue-400 sm:text-gray-400 uppercase">
+            {/* Label */}
+            <p className="text-xs font-semibold uppercase leading-5 tracking-tight text-blue-400 sm:text-gray-300">
               SAFETY
             </p>
 
-            <h2 className="max-w-[560px] text-2xl sm:text-4xl font-bold leading-tight sm:leading-10 tracking-tight text-white">
+            {/* Heading */}
+            <h2 className="mt-2 max-w-[600px] text-2xl font-bold leading-tight tracking-tight text-white sm:mt-3 sm:text-4xl sm:leading-10">
               The same controls, extended to airport trips
             </h2>
 
-            {/* Mobile Image (< lg) */}
-            <div className="mt-2 w-full h-44 sm:h-64 relative rounded-[20px] overflow-hidden lg:hidden">
+            {/* Mobile Image */}
+            <div className="relative mt-6 h-52 w-full overflow-hidden rounded-[20px] sm:h-72 lg:hidden">
               <Image
                 src="/images/airport-rides/safety.png"
                 alt="Airport ride safety"
@@ -179,27 +191,32 @@ export default function Safety() {
               />
             </div>
 
-            {/* Safety Items (2x2 grid on desktop, list with dividers on mobile) */}
-            <div className="mt-4 sm:mt-10 grid w-full grid-cols-1 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-8">
+            {/* Safety Items */}
+            <div className="mt-8 grid w-full grid-cols-1 gap-y-0 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-8">
               {safetyItems.map((item, index) => (
                 <div
                   key={item.title}
-                  className={`group flex items-start gap-3 py-3.5 border-t border-white/10 sm:border-t-0 sm:py-0 transition-all duration-500 ${
-                    visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+                  className={`group flex items-start gap-3 border-t border-white/10 py-4 transition-all duration-500 sm:border-t-0 sm:py-0 ${
+                    visible
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-6 opacity-0"
                   }`}
                   style={{
                     transitionDelay: `${200 + index * 100}ms`,
                   }}
                 >
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-[10px] border border-gray-800 bg-gray-900 transition-all duration-300 group-hover:border-gray-700 group-hover:bg-gray-800 shadow-sm">
+                  {/* Icon */}
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-white/10 bg-transparent transition-all duration-300 group-hover:border-blue-400/30">
                     <SafetyIcon icon={item.icon} />
                   </div>
 
+                  {/* Text */}
                   <div className="min-w-0">
                     <h3 className="text-sm font-bold leading-5 text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 text-xs leading-4 sm:leading-5 text-blue-200/70 sm:text-gray-400 font-['Inter']">
+
+                    <p className="mt-1 max-w-[240px] font-['Inter'] text-xs leading-5 text-gray-400 sm:text-sm">
                       {item.description}
                     </p>
                   </div>
@@ -208,12 +225,16 @@ export default function Safety() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN - FIGMA IMAGE (Desktop lg and above) */}
+          {/* RIGHT IMAGE */}
           <div
-            className={`hidden lg:block relative h-[520px] overflow-hidden rounded-[20px] transition-all duration-1000 ease-out ${
-              visible ? "translate-x-0 opacity-100" : "translate-x-10 opacity-0"
+            className={`relative hidden h-[400px] overflow-hidden rounded-[20px] transition-all duration-1000 ease-out lg:block lg:h-[520px] ${
+              visible
+                ? "translate-x-0 opacity-100"
+                : "translate-x-10 opacity-0"
             }`}
-            style={{ transitionDelay: "250ms" }}
+            style={{
+              transitionDelay: "250ms",
+            }}
           >
             <Image
               src="/images/airport-rides/safety.png"

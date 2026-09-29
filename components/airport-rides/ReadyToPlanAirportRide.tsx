@@ -6,7 +6,7 @@ import { motion, type Variants } from "framer-motion";
 const reveal: Variants = {
   hidden: {
     opacity: 0,
-    y: 25,
+    y: 20,
   },
   visible: {
     opacity: 1,
@@ -21,7 +21,7 @@ const reveal: Variants = {
 const buttonReveal: Variants = {
   hidden: {
     opacity: 0,
-    y: 20,
+    y: 15,
   },
   visible: {
     opacity: 1,
@@ -36,17 +36,20 @@ const buttonReveal: Variants = {
 
 export default function ReadyToPlanAirportRide() {
   return (
-    <section className="w-full bg-transparent px-5 py-10 font-['Space_Grotesk'] border-t border-white/10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
-      <div className="relative mx-auto min-h-[260px] sm:h-[280px] w-full max-w-[1070px] overflow-hidden rounded-[20px] bg-[#0f1424] p-6 sm:p-0">
-        {/* BACKGROUND IMAGE (Desktop) */}
-        <img
-          src="/images/airport-rides/bg.png"
-          alt=""
-          className="absolute inset-0 z-0 h-full w-full object-cover opacity-60 sm:opacity-100"
-        />
+    <section className="relative w-full overflow-hidden border-t border-white/10 font-['Space_Grotesk']">
 
-        {/* CONTENT */}
-        <div className="relative z-10 flex h-full flex-col items-start sm:items-center justify-center text-left sm:text-center sm:px-5">
+      {/* FULL-WIDTH BACKGROUND IMAGE */}
+      <img
+        src="/images/airport-rides/bg.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+      />
+
+      {/* CONTENT */}
+      <div className="relative z-10 flex min-h-[260px] w-full items-center justify-center px-5 py-10 sm:min-h-[280px] sm:px-8 sm:py-12 lg:min-h-[300px] lg:px-10 lg:py-14">
+        <div className="flex w-full max-w-[1100px] flex-col items-center justify-center text-center">
+
           {/* HEADING */}
           <motion.h2
             variants={reveal}
@@ -56,7 +59,7 @@ export default function ReadyToPlanAirportRide() {
               once: true,
               amount: 0.3,
             }}
-            className="text-2xl sm:text-4xl font-bold leading-tight sm:leading-10 text-white"
+            className="text-2xl font-bold leading-tight text-white sm:text-4xl sm:leading-10"
           >
             Ready to plan your airport ride?
           </motion.h2>
@@ -73,10 +76,10 @@ export default function ReadyToPlanAirportRide() {
             transition={{
               delay: 0.1,
             }}
-            className="mt-2 max-w-[700px] text-xs sm:text-base font-normal leading-5 sm:leading-6 text-blue-200/80 sm:text-gray-300 font-['Inter']"
+            className="mt-2 max-w-[700px] font-['Inter'] text-xs font-normal leading-5 text-white sm:mt-3 sm:text-base sm:leading-6"
           >
-            Check what&apos;s supported for your airport, then continue straight
-            into a quote or booking.
+            Check what&apos;s supported for your airport, then continue
+            straight into a quote or booking.
           </motion.p>
 
           {/* BUTTONS */}
@@ -88,22 +91,25 @@ export default function ReadyToPlanAirportRide() {
               once: true,
               amount: 0.3,
             }}
-            className="flex flex-col sm:flex-row items-center justify-start sm:justify-center gap-3 sm:gap-4 pt-5 w-full sm:w-auto"
+            className="mt-5 flex w-full flex-col items-center justify-center gap-3 sm:mt-6 sm:w-auto sm:flex-row sm:gap-4"
           >
+            {/* Continue to Booking */}
             <Link
               href="/get-a-ride"
-              className="w-full sm:w-auto flex items-center justify-center rounded-[999px] bg-white sm:bg-blue-600 px-6 py-3.5 text-sm sm:text-base font-bold text-zinc-900 sm:text-white transition-all duration-300 hover:bg-stone-100 sm:hover:bg-blue-700 hover:shadow-[0_8px_20px_rgba(37,99,235,0.35)] active:translate-y-0"
+              className="flex w-full items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-blue-700 hover:shadow-[0_8px_20px_rgba(37,99,235,0.35)] active:scale-[0.98] sm:w-auto sm:px-6 sm:py-3.5 sm:text-base"
             >
-              <span className="text-center">Continue to booking</span>
+              Continue to booking
             </Link>
 
+            {/* View Ride Options */}
             <Link
               href="/ride-options"
-              className="w-full sm:w-auto flex items-center justify-center rounded-[999px] px-6 py-3.5 text-sm sm:text-base font-bold text-white outline outline-1 outline-offset-[-1px] outline-white/30 sm:outline-white/50 transition-all duration-300 hover:bg-white/10 hover:outline-white hover:shadow-[0_8px_20px_rgba(255,255,255,0.12)] active:translate-y-0"
+              className="flex w-full items-center justify-center rounded-full px-6 py-3 text-sm font-bold text-white outline outline-1 outline-offset-[-1px] outline-white/50 transition-all duration-300 hover:bg-white/10 hover:outline-white sm:w-auto sm:px-6 sm:py-3.5 sm:text-base"
             >
-              <span className="text-center">View ride options</span>
+              View ride options
             </Link>
           </motion.div>
+
         </div>
       </div>
     </section>

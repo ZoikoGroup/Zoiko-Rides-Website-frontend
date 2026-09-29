@@ -65,7 +65,7 @@ export default function SafetyAlert() {
 
         {/* CTA */}
         <Link
-          href="/support/safety"
+          href="/safety"
           className="flex w-full shrink-0 justify-center rounded-full bg-orange-400 px-6 py-3.5 text-center text-sm font-bold text-orange-950 outline outline-1 outline-offset-[-1px] outline-transparent transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-300 sm:w-auto sm:text-base font-['Space_Grotesk']"
         >
           Urgent safety help
