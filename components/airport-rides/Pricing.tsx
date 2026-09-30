@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const priceItems = [
@@ -125,20 +126,20 @@ export default function Pricing() {
               <div className="mt-6 flex flex-col gap-3 border-t border-gray-800 pt-4">
 
                 {/* Continue Booking */}
-                <button
-                  type="button"
+                <Link
+                  href="/get-a-ride"
                   className="w-full rounded-full bg-white px-6 py-3.5 text-center text-sm font-semibold text-zinc-900 shadow-sm transition-all duration-300 hover:bg-stone-100 active:scale-[0.99] sm:bg-blue-600 sm:text-white sm:hover:bg-blue-700"
                 >
                   Continue to booking
-                </button>
+                </Link>
 
                 {/* Refresh Quote */}
-                <button
-                  type="button"
+                <Link
+                  href="#airport-booking"
                   className="font-['Inter'] text-center text-xs font-semibold leading-5 text-blue-400 underline transition-colors duration-200 hover:text-blue-300 sm:text-blue-500 sm:no-underline"
                 >
                   Refresh quote
-                </button>
+                </Link>
 
               </div>
             </div>

@@ -47,6 +47,7 @@ export default function PickupGuide() {
 
   return (
     <section
+      id="pickup-guide"
       ref={sectionRef}
       className="w-full bg-white py-16 font-['Space_Grotesk'] border-t border-stone-200 sm:py-20 lg:py-24"
     >

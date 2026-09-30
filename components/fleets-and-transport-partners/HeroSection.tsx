@@ -68,7 +68,7 @@ export function HeroSection() {
           {/* Right Column: Qualify Your Market Card */}
           <ScrollReveal delay={0.15} className="lg:col-span-5 flex justify-center lg:justify-end">
             <div
-              id="qualify-market"
+              
               className="w-full max-w-[485px] rounded-3xl bg-white p-7 sm:p-8 shadow-[0px_12px_24px_0px_rgba(0,0,0,0.08)] outline outline-1 outline-offset-[-1px] outline-zinc-200"
             >
               <div>

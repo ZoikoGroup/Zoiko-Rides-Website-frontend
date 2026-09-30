@@ -55,7 +55,7 @@ export default function FrequentlyAskedQuestions() {
   };
 
   return (
-    <div className="w-full bg-white py-16 px-4 md:px-8 font-sans">
+    <div id="faq" className="w-full bg-white py-16 px-4 md:px-8 font-sans">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Header Section */}
         <div className="text-center">

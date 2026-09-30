@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export default function Flight() {
@@ -87,12 +88,12 @@ export default function Flight() {
               >
                 Add flight details
               </button>
-              <button
-                type="button"
+              <Link
+                href="#ride-options"
                 className="flex-1 rounded-[100px] border border-stone-300 py-3 px-4 text-center text-xs font-semibold text-zinc-900 transition-all hover:bg-stone-50"
               >
                 Skip
-              </button>
+              </Link>
             </div>
 
             <div className="mt-1 flex flex-wrap gap-2">
@@ -172,12 +173,12 @@ function FlightForm({ visible }: { visible: boolean }) {
           Add flight details
         </button>
 
-        <button
-          type="button"
+        <Link
+          href="#ride-options"
           className="rounded-full border border-zinc-900 px-6 py-3.5 text-base font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white"
         >
           Continue without flight details
-        </button>
+        </Link>
       </div>
 
       {/* Statuses */}

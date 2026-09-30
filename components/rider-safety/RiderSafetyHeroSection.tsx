@@ -31,7 +31,7 @@ export default function RiderSafetyHeroSection() {
             {/* CTA Buttons */}
             <div className="mt-2 flex flex-wrap items-center gap-3.5">
               <Link
-                href="#urgent-guidance"
+                href="/safety"
                 className="inline-flex items-center justify-center rounded-[42px] bg-blue-600 px-6 py-3.5 font-sans text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 active:translate-y-0"
               >
                 Urgent safety guidance

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type Ride = {
@@ -94,6 +95,7 @@ export default function RideOptions() {
 
   return (
     <section
+      id="ride-options"
       ref={sectionRef}
       className="w-full overflow-hidden border-t border-stone-200 bg-stone-100 py-16 font-['Space_Grotesk'] sm:py-20 lg:py-24"
     >
@@ -241,12 +243,12 @@ export default function RideOptions() {
             </div>
           </div>
 
-          <button
-            type="button"
+          <Link
+            href="#airport-booking"
             className="shrink-0 rounded-full border border-zinc-900 px-5 py-2.5 text-sm font-semibold text-zinc-900 transition-all duration-300 hover:bg-zinc-900 hover:text-white"
           >
             Edit requirements
-          </button>
+          </Link>
         </div>
 
         {/* Mobile Requirements */}
@@ -265,12 +267,12 @@ export default function RideOptions() {
             </span>
           </div>
 
-          <button
-            type="button"
+          <Link
+            href="#airport-booking"
             className="w-fit font-['Inter'] text-xs font-semibold text-blue-600 underline"
           >
             Edit requirements
-          </button>
+          </Link>
         </div>
 
         {/* Ride Cards */}
@@ -338,12 +340,12 @@ export default function RideOptions() {
 
                 {/* Premium Alternative */}
                 {ride.name === "Premium" && (
-                  <button
-                    type="button"
+                  <Link
+                    href="/rider-support"
                     className="mt-auto pt-3 text-left font-['Inter'] text-xs font-semibold text-blue-600 underline"
                   >
                     Request assistance for alternatives →
-                  </button>
+                  </Link>
                 )}
               </div>
             </div>

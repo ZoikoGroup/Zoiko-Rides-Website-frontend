@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function ReadyToGetHelp() {
   return (
@@ -29,18 +30,18 @@ export default function ReadyToGetHelp() {
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-          <a
-            href="#_"
+          <Link
+            href="/contact#message-form"
             className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-7 py-3.5 rounded-xl transition-colors shadow-lg shadow-blue-600/30 flex items-center justify-center"
           >
             Submit support request
-          </a>
-          <a
-            href="#_"
+          </Link>
+          <Link
+            href="#support-topics"
             className="bg-transparent hover:bg-white/10 text-white font-medium text-sm px-7 py-3.5 rounded-xl border border-white transition-colors flex items-center justify-center"
           >
             Browse all topics
-          </a>
+          </Link>
         </div>
       </div>
     </div>

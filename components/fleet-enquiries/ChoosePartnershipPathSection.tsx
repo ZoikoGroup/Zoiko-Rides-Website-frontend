@@ -35,7 +35,7 @@ export function ChoosePartnershipPathSection() {
   const [selectedPath, setSelectedPath] = useState<string>("fleet-operator");
 
   return (
-    <section className="bg-white py-16 sm:py-20 overflow-hidden">
+    <section id="enquiry-form" className="bg-white py-16 sm:py-20 overflow-hidden">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-20 xl:px-36">
         <div className="mx-auto max-w-[1160px] flex flex-col justify-start items-start gap-8">
           {/* Header */}
