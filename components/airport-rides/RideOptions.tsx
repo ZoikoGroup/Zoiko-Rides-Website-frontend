@@ -341,7 +341,7 @@ export default function RideOptions() {
                 {/* Premium Alternative */}
                 {ride.name === "Premium" && (
                   <Link
-                    href="/rider-support"
+                    href="/airport-alternatives"
                     className="mt-auto pt-3 text-left font-['Inter'] text-xs font-semibold text-blue-600 underline"
                   >
                     Request assistance for alternatives →

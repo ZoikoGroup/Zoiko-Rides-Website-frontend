@@ -33,7 +33,7 @@ export default function DescribeTheItemSection() {
   };
 
   return (
-    <section id="step-2" className="w-full bg-[#F5F4F1] py-16 sm:py-20 lg:py-24">
+    <section id="step-2" className="w-full scroll-mt-20 bg-[#F5F4F1] py-16 sm:py-20 lg:py-24">
       <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col items-center gap-8 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[700px] flex-col items-center gap-3 text-center">

@@ -12,7 +12,7 @@ const PATHS = [
     title: "Authorized or Leased Vehicle",
     description: "Use a vehicle you're authorized to drive or have leased",
     cta: "Learn More →",
-    href: "/driver-requirements",
+    href: "/authorized-leased-vehicle",
   },
   {
     title: "Fleet-Provided Vehicle",
@@ -24,7 +24,7 @@ const PATHS = [
     title: "I Don't Have a Vehicle Yet",
     description: "Learn about vehicle acquisition and financing options",
     cta: "Explore Options →",
-    href: "/driver-requirements",
+    href: "/vehicle-explore-options",
   },
 ];
 
