@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { TriangleAlert } from "lucide-react";
 
 export default function SafetyAlert() {
@@ -29,6 +30,7 @@ export default function SafetyAlert() {
 
   return (
     <section
+      id="safety-alert"
       ref={sectionRef}
       className="w-full border-y border-yellow-500/30 bg-gradient-to-r from-yellow-950 to-zinc-900 py-8 font-['Space_Grotesk'] sm:py-9"
     >
@@ -64,7 +66,7 @@ export default function SafetyAlert() {
         </div>
 
         {/* CTA */}
-        <a
+        <Link
           href="/safety"
           className={`inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-yellow-500 px-6 py-3 text-center text-sm font-bold text-orange-950 transition-all duration-500 hover:-translate-y-0.5 hover:bg-yellow-400 hover:shadow-lg sm:text-base ${
             visible
@@ -73,7 +75,7 @@ export default function SafetyAlert() {
           }`}
         >
           Urgent safety help
-        </a>
+        </Link>
       </div>
     </section>
   );

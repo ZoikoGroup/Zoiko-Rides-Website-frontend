@@ -87,6 +87,7 @@ export default function HelpCategories() {
 
   return (
     <section
+      id="help-categories"
       ref={sectionRef}
       className="w-full bg-white py-12 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >
@@ -121,9 +122,10 @@ export default function HelpCategories() {
             const Icon = category.icon;
 
             return (
-              <div
+              <a
                 key={category.title}
-                className={`group rounded-2xl border border-stone-200 bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md ${
+                href="#support-intake"
+                className={`group block rounded-2xl border border-stone-200 bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md ${
                   visible
                     ? "translate-y-0 opacity-100"
                     : "translate-y-8 opacity-0"
@@ -150,7 +152,7 @@ export default function HelpCategories() {
                     {category.description}
                   </p>
                 </div>
-              </div>
+              </a>
             );
           })}
         </div>

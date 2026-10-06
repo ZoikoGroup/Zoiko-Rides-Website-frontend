@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ShieldAlert, Accessibility, Lock } from "lucide-react";
 
 export default function SafetyHub() {
@@ -91,8 +92,8 @@ export default function SafetyHub() {
               — not resource search.
             </p>
 
-            <button
-              type="button"
+            <Link
+              href="/rider-safety"
               className="
                 mt-1
                 flex w-fit items-center gap-2
@@ -112,16 +113,18 @@ export default function SafetyHub() {
             >
               Go to safety path
               <ArrowRight size={16} strokeWidth={1.8} />
-            </button>
+            </Link>
           </div>
 
           {/* Accessibility + Privacy */}
           <div className="mt-2 grid grid-cols-1 gap-5 pt-2 sm:grid-cols-2">
 
             {/* Accessibility */}
-            <div
+            <Link
+              href="/accessibility"
               className="
                 group
+                block
                 rounded-xl
                 border border-white/10
                 p-4
@@ -147,12 +150,14 @@ export default function SafetyHub() {
                 Requirement-based guidance for booking accessible rides for
                 your team.
               </p>
-            </div>
+            </Link>
 
             {/* Privacy */}
-            <div
+            <Link
+              href="/privacy-policy"
               className="
                 group
+                block
                 rounded-xl
                 border border-white/10
                 p-4
@@ -178,7 +183,7 @@ export default function SafetyHub() {
                 Data questions route to the current privacy authority, kept
                 separate from docs.
               </p>
-            </div>
+            </Link>
           </div>
         </div>
 

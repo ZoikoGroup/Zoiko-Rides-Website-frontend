@@ -29,6 +29,7 @@ export default function Confirmation() {
 
   return (
     <section
+      id="confirmation"
       ref={sectionRef}
       className="w-full bg-[#F5F5F4] py-12 font-['Space_Grotesk'] sm:py-16 lg:py-20"
     >

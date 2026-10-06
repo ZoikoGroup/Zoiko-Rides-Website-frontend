@@ -1,5 +1,6 @@
 "use client";
 
+import { Link } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -75,20 +76,22 @@ export default function ContinueOnPhone() {
             <div className="flex w-full flex-wrap items-center justify-center gap-3.5 pt-4">
 
               {/* Choose Platform */}
+              <a href="#choose-your-platform">
               <button
                 type="button"
                 className="rounded-[999px] bg-blue-600 px-6 py-3.5 font-['Space_Grotesk'] text-sm font-semibold text-white outline outline-1 outline-offset-[-1px] outline-black/0 transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:text-base"
               >
                 Choose your platform
-              </button>
+              </button></a>
 
               {/* Get a Ride */}
+              <a href="/get-a-ride">
               <button
                 type="button"
                 className="rounded-[999px] px-6 py-3.5 font-['Space_Grotesk'] text-sm font-semibold text-white outline outline-1 outline-offset-[-1px] outline-white/50 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:outline-white sm:text-base"
               >
                 Get a ride
-              </button>
+              </button></a>
 
             </div>
           </div>

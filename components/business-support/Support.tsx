@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 export default function Support() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -64,12 +65,12 @@ export default function Support() {
             {/* BUTTONS */}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
 
-              <button
-                type="button"
-                className="rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg"
+              <a
+                href="#help-categories"
+                className="inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg"
               >
                 Get Business help
-              </button>
+              </a>
 
               <button
                 type="button"
@@ -81,15 +82,18 @@ export default function Support() {
             </div>
 
             {/* RESOURCE LINK */}
-            <button
-              type="button"
-              className="mt-4 rounded-full py-2 text-base font-semibold text-blue-600 transition-all duration-300 hover:translate-x-1 hover:text-blue-400"
+            <Link
+              href="/business-resources"
+              className="mt-4 inline-flex items-center rounded-full py-2 text-base font-semibold text-blue-600 transition-all duration-300 hover:translate-x-1 hover:text-blue-400"
             >
               Browse resources →
-            </button>
+            </Link>
 
             {/* SAFETY NOTICE */}
-            <div className="mt-4 flex flex-wrap items-center gap-2 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-2">
+            <Link
+              href="/safety"
+              className="mt-4 flex flex-wrap items-center gap-2 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 transition-all duration-300 hover:border-yellow-500/50 hover:bg-yellow-500/20"
+            >
               <svg
                 width="14"
                 height="16"
@@ -122,7 +126,7 @@ export default function Support() {
               <span className="text-xs font-semibold leading-5 text-yellow-500">
                 Safety emergency? Get urgent safety help
               </span>
-            </div>
+            </Link>
 
           </div>
 

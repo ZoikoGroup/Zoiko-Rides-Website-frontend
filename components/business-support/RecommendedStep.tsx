@@ -94,12 +94,18 @@ export default function RecommendedStep() {
 
               {/* Guest Text */}
               <p className="pt-0.5 text-xs font-normal leading-5 text-gray-400">
-                Not able to sign in? Continue as a guest instead.
+                Not able to sign in?{" "}
+                <a
+                  href="#support-intake"
+                  className="text-blue-400 underline underline-offset-2 transition-colors hover:text-blue-300"
+                >
+                  Continue as a guest instead.
+                </a>
               </p>
 
               {/* Button */}
-              <a
-                href="/login"
+              <button
+                type="button"
                 className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg"
               >
                 Business sign in
@@ -107,7 +113,7 @@ export default function RecommendedStep() {
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                   strokeWidth={2}
                 />
-              </a>
+              </button>
             </div>
           </div>
         </div>

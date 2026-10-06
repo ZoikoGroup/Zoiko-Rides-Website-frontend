@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const steps = [
@@ -15,14 +16,17 @@ const resources = [
   {
     title: "Booking rides for your team",
     description: "Public guidance · Admins & travelers",
+    href: "/business-employee-travel",
   },
   {
     title: "Arranging guest travel",
     description: "Public guidance · Admins",
+    href: "/business-guest-travel",
   },
   {
     title: "Setting up recurring rides",
     description: "Public guidance · Available in select markets",
+    href: "/schedule-ride",
   },
 ];
 
@@ -165,8 +169,8 @@ export default function AdoptionFlow() {
                 </div>
 
                 {/* Read Button */}
-                <button
-                  type="button"
+                <Link
+                  href={resource.href}
                   className="
                     shrink-0
                     rounded-full
@@ -183,7 +187,7 @@ export default function AdoptionFlow() {
                   "
                 >
                   Read
-                </button>
+                </Link>
               </div>
             ))}
           </div>

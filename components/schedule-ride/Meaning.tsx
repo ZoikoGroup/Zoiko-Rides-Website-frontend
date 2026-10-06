@@ -185,7 +185,7 @@ export default function Meaning() {
           >
             <button
               type="button"
-              className="rounded-full border border-white/50 px-6 py-3.5 text-base font-bold leading-6 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 hover:shadow-lg active:translate-y-0"
+              className="rounded-full border border-white/50 px-6 py-3.5 text-base font-bold leading-6 text-white transition-all"
             >
               View upcoming ride
             </button>
