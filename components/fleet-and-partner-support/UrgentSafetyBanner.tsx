@@ -16,7 +16,7 @@ export function UrgentSafetyBanner() {
 
           <div className="flex flex-col items-center gap-2">
             <Link
-              href="/safety/report"
+              href="/report-an-issue"
               className="inline-flex items-center gap-2 px-6 py-3.5 bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-lg text-white text-base font-bold font-sans transition-all duration-200 shadow-md group"
             >
               <span>Report Safety Issue Immediately</span>

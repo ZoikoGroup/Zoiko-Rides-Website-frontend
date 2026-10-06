@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export default function Pricing() {
@@ -78,19 +79,19 @@ export default function Pricing() {
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
 
-              <button
-                type="button"
+              <Link
+                href="/get-a-ride"
                 className="rounded-full bg-blue-600 px-5 py-2.5 text-base font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg"
               >
                 Get a ride
-              </button>
+              </Link>
 
-              <button
-                type="button"
+              <Link
+                href="/rider-support"
                 className="rounded-full border border-white/40 px-5 py-2.5 text-base font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#101827]"
               >
                 Rider support →
-              </button>
+              </Link>
 
             </div>
           </div>

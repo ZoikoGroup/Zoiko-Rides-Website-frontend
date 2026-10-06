@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function SupportHero() {
   return (
@@ -32,18 +33,18 @@ export default function SupportHero() {
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-4 pt-2">
-          <a
-            href="#_"
+          <Link
+            href="#support-topics"
             className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-7 py-3.5 rounded-xl transition-colors shadow-lg shadow-blue-600/30 flex items-center justify-center"
           >
             Browse support topics
-          </a>
-          <a
-            href="#_"
+          </Link>
+          <Link
+            href="#faq"
             className="bg-white hover:bg-neutral-100 text-neutral-900 font-medium text-sm px-7 py-3.5 rounded-xl transition-colors shadow-lg flex items-center justify-center"
           >
             See common questions
-          </a>
+          </Link>
         </div>
       </div>
     </div>

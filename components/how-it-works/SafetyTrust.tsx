@@ -13,7 +13,7 @@ const cards = [
       "Clearly separate from non-emergency support",
     ],
     button: "Emergency help",
-    href: "/safety",
+    href: "/help",
     type: "emergency",
   },
   {

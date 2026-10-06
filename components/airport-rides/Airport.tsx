@@ -229,8 +229,8 @@ function BookingCard({
 
       {/* Buttons */}
       <div className="mt-4 flex flex-col sm:grid sm:grid-cols-2 gap-2.5 sm:gap-3">
-        <button
-          type="button"
+        <Link
+          href="#ride-options"
           className="group flex items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg active:scale-[0.99]"
         >
           <span>Check airport ride options</span>
@@ -249,7 +249,7 @@ function BookingCard({
               strokeLinejoin="round"
             />
           </svg>
-        </button>
+        </Link>
 
         <Link
           href="/schedule-ride"

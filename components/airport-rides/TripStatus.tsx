@@ -233,12 +233,12 @@ export default function TripStatus() {
           {/* Actions */}
           <div className="flex w-full flex-col sm:flex-row flex-wrap gap-2.5 lg:w-auto lg:shrink-0">
             <div className="flex gap-2.5 w-full sm:w-auto">
-              <button
-                type="button"
-                className="flex-1 sm:flex-initial rounded-full border border-stone-200 sm:border-zinc-900 bg-white px-5 py-2.5 sm:py-3.5 text-xs sm:text-sm font-semibold text-zinc-900 transition-all duration-300 hover:bg-zinc-900 hover:text-white"
+              <Link
+                href="#ride-options"
+                className="flex-1 sm:flex-initial rounded-full border border-stone-200 sm:border-zinc-900 bg-white px-5 py-2.5 sm:py-3.5 text-center text-xs sm:text-sm font-semibold text-zinc-900 transition-all duration-300 hover:bg-zinc-900 hover:text-white"
               >
                 Change ride
-              </button>
+              </Link>
 
               <Link
                 href="/rider-support"

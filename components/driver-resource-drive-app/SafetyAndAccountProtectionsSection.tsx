@@ -23,7 +23,7 @@ const PROTECTION_CARDS = [
     description:
       "Defined adverse actions have a human-review and appeal path. We believe in transparent, evidence-first governance of account decisions.",
     linkText: "Learn about appeals",
-    href: "/fleet-and-partner-support",
+    href: "/help",
   },
 ];
 

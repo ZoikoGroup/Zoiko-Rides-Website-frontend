@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const receiptItems = [
@@ -15,6 +16,7 @@ const receiptItems = [
       </>
     ),
     button: "Rider support",
+    href: "/rider-support",
   },
   {
     title: "Receipt evidence",
@@ -27,6 +29,7 @@ const receiptItems = [
       </>
     ),
     button: "View receipt",
+    href: "/payments",
   },
 ];
 
@@ -58,6 +61,7 @@ export default function Receipt() {
 
   return (
     <section
+      id="sample-receipt"
       ref={sectionRef}
       className={`overflow-hidden bg-white px-5 py-16 font-['Space_Grotesk'] transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-24 xl:px-0 ${
         visible
@@ -92,6 +96,7 @@ export default function Receipt() {
               title={item.title}
               description={item.description}
               button={item.button}
+              href={item.href}
               index={index}
             />
           ))}
@@ -105,11 +110,13 @@ function ReceiptCard({
   title,
   description,
   button,
+  href,
   index,
 }: {
   title: string;
   description: React.ReactNode;
   button: string;
+  href: string;
   index: number;
 }) {
   return (
@@ -130,12 +137,12 @@ function ReceiptCard({
       </p>
 
       {/* BUTTON */}
-      <button
-        type="button"
+      <Link
+        href={href}
         className="rounded-full border border-gray-900 px-5 py-2.5 text-sm font-bold leading-6 text-gray-900 transition-all duration-300 hover:bg-gray-900 hover:text-white hover:shadow-md"
       >
         {button}
-      </button>
+      </Link>
     </div>
   );
 }

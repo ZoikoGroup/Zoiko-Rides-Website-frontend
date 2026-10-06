@@ -35,7 +35,7 @@ export default function UnsafeIncidentBannerSection() {
           {/* Right: Urgent Safety Button */}
           <div className="shrink-0">
             <Link
-              href="/safety/rider-safety"
+              href="/rider-safety"
               className="inline-flex items-center gap-2 rounded-full border-2 border-orange-500 bg-white px-6 py-3 font-['Inter'] text-base font-bold text-zinc-900 shadow-xs transition-all duration-200 hover:bg-orange-500 hover:text-white active:scale-95"
             >
               <span className="h-2 w-2 rounded-full bg-orange-500 transition-colors group-hover:bg-white" />

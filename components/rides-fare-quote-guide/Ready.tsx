@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export default function Ready() {
@@ -67,19 +68,19 @@ export default function Ready() {
 
           {/* BUTTONS */}
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-5">
-            <button
-              type="button"
+            <Link
+              href="/get-a-ride"
               className="rounded-full border border-blue-600 bg-blue-600 px-5 py-2.5 text-sm font-bold leading-6 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-lg"
             >
               Get a ride
-            </button>
+            </Link>
 
-            <button
-              type="button"
+            <Link
+              href="/rider-support"
               className="rounded-full border border-white/40 px-5 py-2.5 text-sm font-bold leading-6 text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white/10 hover:shadow-lg"
             >
               Rider support
-            </button>
+            </Link>
           </div>
         </div>
       </div>

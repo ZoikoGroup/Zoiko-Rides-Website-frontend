@@ -28,7 +28,7 @@ const AVAILABILITY_CARDS = [
 
 export function ManageAvailabilitySection() {
   return (
-    <section className="bg-zinc-50/50 py-20">
+    <section id="qualify-market" className="bg-zinc-50/50 py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center">
           <h2 className="text-3xl font-bold font-heading  text-zinc-900 sm:text-4xl">

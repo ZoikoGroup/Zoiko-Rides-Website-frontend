@@ -187,12 +187,12 @@ export function BrowseByStateSection() {
                       </span>
                     </div>
 
-                    <Link
+                    {/* <Link
                       href={`#city-${city.name.toLowerCase().replace(/\s+/g, "-")}`}
                       className="text-xs font-semibold text-[#245DFF] font-sans leading-5 hover:underline"
                     >
                       Learn More →
-                    </Link>
+                    </Link> */}
                   </div>
                 </div>
               </div>

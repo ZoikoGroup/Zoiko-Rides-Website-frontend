@@ -6,7 +6,7 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function ReportReceivedStatusSection() {
   return (
-    <section id="report-status" className="w-full bg-[#F5F4F1] py-16 sm:py-20 lg:py-24">
+    <section id="report-status" className="w-full scroll-mt-20 bg-[#F5F4F1] py-16 sm:py-20 lg:py-24">
       <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col items-center px-6 sm:px-10 lg:px-16">
         {/* Status Confirmation Card */}
         <div className="flex w-full max-w-[520px] flex-col items-center gap-3 rounded-[20px] border border-stone-200 bg-white p-8 text-center shadow-xs sm:p-11">

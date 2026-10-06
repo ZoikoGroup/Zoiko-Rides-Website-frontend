@@ -62,7 +62,7 @@ export default function RestrictionsAdverseActionsSection() {
             </p>
           </div>
           <Link
-            href="/drive/support"
+            href="/help"
             className="shrink-0 items-center justify-center rounded-lg bg-blue-600 px-6 py-3.5 font-sans text-base font-semibold text-white shadow-md shadow-blue-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 active:translate-y-0"
           >
             Find out about appeals and review

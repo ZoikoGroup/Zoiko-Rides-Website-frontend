@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const adjustmentSteps = [
@@ -140,19 +141,19 @@ export default function Adjustments() {
 
         {/* BUTTONS */}
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
+          <Link
+            href="#sample-receipt"
             className="rounded-full border border-gray-900 px-5 py-2.5 text-sm font-bold leading-6 text-gray-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-900 hover:text-white hover:shadow-md"
           >
             View receipt
-          </button>
+          </Link>
 
-          <button
-            type="button"
+          <Link
+            href="/rider-support"
             className="rounded-full px-5 py-2.5 text-sm font-bold leading-6 text-blue-600 transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-50"
           >
             Rider support →
-          </button>
+          </Link>
         </div>
 
       </div>
