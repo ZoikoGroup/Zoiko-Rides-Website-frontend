@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const featuredGuidance = [
   {
@@ -13,6 +14,7 @@ const featuredGuidance = [
     status: "Current",
     statusClass: "bg-[#F1F5F9] text-[#22C55E]",
     image: "/images/business-resources/business-account.png",
+    href: "/get-started-resources",
   },
   {
     title: "Building an approval policy that fits your team",
@@ -23,6 +25,7 @@ const featuredGuidance = [
     status: "Current",
     statusClass: "bg-[#F1F5F9] text-[#22C55E]",
     image: "/images/business-resources/approval-policy.png",
+    href: "/business-solutions",
   },
   {
     title: "Reading your Business cost reports",
@@ -33,6 +36,7 @@ const featuredGuidance = [
     status: "Limited scope",
     statusClass: "bg-[#FFF7ED] text-[#F97316]",
     image: "/images/business-resources/cost-reports.png",
+    href: "/business-pricing",
   },
 ];
 
@@ -101,8 +105,9 @@ export default function Featured() {
         {/* Cards */}
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {featuredGuidance.map((item, index) => (
-            <article
+            <Link
               key={item.title}
+              href={item.href}
               className={`
                 group
                 overflow-hidden
@@ -183,7 +188,7 @@ export default function Featured() {
                   <span>{item.audience}</span>
                 </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
 

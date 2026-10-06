@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const resources = [
   {
@@ -14,6 +15,7 @@ const resources = [
     subMeta: "Updated recently",
     action: "Read guide →",
     disabled: false,
+    href: "/business-employee-travel",
   },
   {
     type: "Video",
@@ -26,6 +28,7 @@ const resources = [
     subMeta: "Select markets",
     action: "Watch video →",
     disabled: false,
+    href: "/schedule-ride",
   },
   {
     type: "Guide",
@@ -62,6 +65,7 @@ const resources = [
     subMeta: "Get started",
     action: "Open resource →",
     disabled: false,
+    href: "/get-started-resources",
   },
   {
     type: "Guide",
@@ -218,24 +222,45 @@ export default function ResourceStates() {
 
               {/* Action */}
               <div className="mt-auto pt-6">
-                <button
-                  type="button"
-                  className={`
-                    font-['Inter']
-                    text-xs
-                    font-semibold
-                    leading-5
-                    transition-all duration-200
-
-                    ${
-                      resource.disabled
-                        ? "text-[#475569]"
-                        : "text-[#2563EB] hover:translate-x-1 hover:text-[#1D4ED8]"
-                    }
-                  `}
-                >
-                  {resource.action}
-                </button>
+                {resource.href ? (
+                  <Link
+                    href={resource.href}
+                    className={`
+                      inline-flex
+                      font-['Inter']
+                      text-xs
+                      font-semibold
+                      leading-5
+                      transition-all duration-200
+                      ${
+                        resource.disabled
+                          ? "pointer-events-none text-[#475569]"
+                          : "text-[#2563EB] hover:translate-x-1 hover:text-[#1D4ED8]"
+                      }
+                    `}
+                  >
+                    {resource.action}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={resource.disabled}
+                    className={`
+                      font-['Inter']
+                      text-xs
+                      font-semibold
+                      leading-5
+                      transition-all duration-200
+                      ${
+                        resource.disabled
+                          ? "cursor-not-allowed text-[#475569]"
+                          : "text-[#2563EB] hover:translate-x-1 hover:text-[#1D4ED8]"
+                      }
+                    `}
+                  >
+                    {resource.action}
+                  </button>
+                )}
               </div>
             </article>
           ))}

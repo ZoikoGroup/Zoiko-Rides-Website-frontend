@@ -96,12 +96,13 @@ export default function DocIndex() {
           </div>
 
           {/* Button */}
-          <button
-            type="button"
+          <a
+            href="#task-guide"
             className="
               w-full shrink-0 rounded-full
               bg-[#2563EB]
               px-4 py-2.5
+              text-center
               font-['Inter'] text-sm font-semibold leading-5 text-white
               outline-none
               transition-all duration-200
@@ -113,7 +114,7 @@ export default function DocIndex() {
             "
           >
             Browse resources
-          </button>
+          </a>
         </div>
 
         {/* Divider */}

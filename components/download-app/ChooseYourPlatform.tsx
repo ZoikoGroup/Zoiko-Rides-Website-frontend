@@ -30,7 +30,7 @@ export default function ChooseYourPlatform() {
   }, []);
 
   return (
-    <section
+    <section id="choose-your-platform"
       ref={sectionRef}
       className="w-full overflow-hidden bg-stone-100 py-12 pb-20"
     >

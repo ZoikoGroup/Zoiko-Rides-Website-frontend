@@ -10,7 +10,7 @@ const STATUS_CARDS = [
     title: "Applications Open",
     description: "Partnership applications are open and actively being reviewed",
     cta: "Start Application \u2192",
-    href: "/fleet-enquiries",
+    href: "/fleet-start-application",
   },
   {
     badge: "Review Only",

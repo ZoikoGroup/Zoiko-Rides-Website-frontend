@@ -68,25 +68,25 @@ export default function StillNeedHelp() {
           <div className="mt-4 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
 
             {/* Get Business Help */}
-            <Link
-              href="/support"
+            <a
+              href="#help-categories"
               className="rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:px-6 sm:py-3 sm:text-sm"
             >
               Get Business help
-            </Link>
+            </a>
 
             {/* Business Sign In */}
-            <Link
-              href="/login"
+            <button
+              type="button"
               className="rounded-full border border-white/50 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white/10 sm:px-6 sm:py-3 sm:text-sm"
             >
               Business sign in
-            </Link>
+            </button>
           </div>
 
           {/* Create Account */}
           <Link
-            href="/register"
+            href="/create-business-account"
             className="mt-4 text-xs leading-5 text-white/80 transition-colors duration-300 hover:text-white sm:text-sm"
           >
             New to Zoiko for Business?{" "}

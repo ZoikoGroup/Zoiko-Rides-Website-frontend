@@ -1,5 +1,6 @@
 "use client";
 
+import { Link } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export default function DownloadApp() {
@@ -183,9 +184,10 @@ export default function DownloadApp() {
                   />
                 </span>
 
+                <a href="#choose-your-platform">
                 <span className="whitespace-nowrap text-base font-semibold text-white">
                   Choose your platform
-                </span>
+                </span></a>
               </button>
 
               {/* GET A RIDE */}
@@ -205,9 +207,10 @@ export default function DownloadApp() {
                   active:scale-95
                 "
               >
+                <a href="/get-a-ride">
                 <span className="whitespace-nowrap text-base font-semibold text-white">
                   Get a ride
-                </span>
+                </span></a>
               </button>
             </div>
 

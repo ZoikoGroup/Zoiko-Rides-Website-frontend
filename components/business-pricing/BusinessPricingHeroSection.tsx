@@ -42,7 +42,7 @@ export function BusinessPricingHeroSection() {
                 </Link>
 
                 <Link
-                  href="/business-overview#solutions"
+                  href="/business-solutions"
                   className="px-6 py-3.5 bg-transparent hover:bg-white/10 text-white rounded-[999px] outline outline-1 outline-offset-[-1px] outline-white/50 text-base font-semibold font-heading transition-all duration-200"
                 >
                   Explore Solutions

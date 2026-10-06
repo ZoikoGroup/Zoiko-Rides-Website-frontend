@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   Plane,
   Car,
@@ -18,48 +19,56 @@ const tasks = [
     description:
       "Set up your Business account, invite your first travelers and configure defaults.",
     icon: Plane,
+    href: "/get-started-resources",
   },
   {
     title: "Book & manage travel",
     description:
       "Book rides for employees, manage in-progress trips and handle changes.",
     icon: Car,
+    href: "/book-manage-travel",
   },
   {
     title: "Guest travel",
     description:
       "Arrange rides for clients, candidates and other guests outside your roster.",
     icon: UserRound,
+    href: "/business-guest-travel",
   },
   {
     title: "Scheduled travel",
     description:
       "Set up recurring or scheduled rides for regular routes and commutes.",
     icon: CalendarDays,
+    href: "/schedule-ride",
   },
   {
     title: "Policies & approvals",
     description:
       "Define travel policies and approval steps for your organization.",
     icon: FileCheck2,
+    href: "/business-solutions",
   },
   {
     title: "People & delegates",
     description:
       "Manage travelers, roles and delegated booking permissions.",
     icon: Users,
+    href: "/business-employee-travel",
   },
   {
     title: "Costs, billing & reporting",
     description:
       "Understand cost allocation, statements and travel reporting basics.",
     icon: Sheet,
+    href: "/cost-billing-reporting",
   },
   {
     title: "Safety & accessibility",
     description:
       "Safety features, emergency guidance and accessibility support for teams.",
     icon: ShieldCheck,
+    href: "/rider-safety",
   },
 ];
 
@@ -91,6 +100,7 @@ export default function TaskGuide() {
 
   return (
     <section
+      id="task-guide"
       ref={sectionRef}
       className="w-full bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
@@ -198,8 +208,8 @@ export default function TaskGuide() {
                 </div>
 
                 {/* Resource Link */}
-                <button
-                  type="button"
+                <Link
+                  href={task.href}
                   className="
                     mt-auto
                     pt-5
@@ -225,7 +235,7 @@ export default function TaskGuide() {
                     View resources
                     <span aria-hidden="true">→</span>
                   </span>
-                </button>
+                </Link>
 
               </article>
             );

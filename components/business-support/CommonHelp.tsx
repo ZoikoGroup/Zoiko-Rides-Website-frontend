@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   User,
   FileSpreadsheet,
@@ -15,31 +16,37 @@ const resources = [
     title: "Managing users & roles",
     description: "Add, remove or adjust who can arrange travel.",
     icon: User,
+    href: "/business-employee-travel",
   },
   {
     title: "Understanding your statement",
     description: "What's on a business statement, and how to read it.",
     icon: FileSpreadsheet,
+    href: "/business-pricing",
   },
   {
     title: "Scheduling recurring rides",
     description: "Set up planned or repeated business travel.",
     icon: CalendarDays,
+    href: "/schedule-ride",
   },
   {
     title: "Arranging a guest ride",
     description: "Book travel for someone outside your organization.",
     icon: MapPin,
+    href: "/business-guest-travel",
   },
   {
     title: "Setting travel policies",
     description: "Govern who can book what, when and at whose cost.",
     icon: CircleCheck,
+    href: "/business-solutions",
   },
   {
     title: "Account access & recovery",
     description: "Sign-in issues and organization access.",
     icon: Clock3,
+    href: "/business-resources",
   },
 ];
 
@@ -101,10 +108,10 @@ export default function CommonHelp() {
             const Icon = resource.icon;
 
             return (
-              <a
+              <Link
                 key={resource.title}
-                href="#"
-                className={`group rounded-2xl border border-stone-200 bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md ${
+                href={resource.href}
+                className={`group block rounded-2xl border border-stone-200 bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md ${
                   visible
                     ? "translate-y-0 opacity-100"
                     : "translate-y-8 opacity-0"
@@ -135,7 +142,7 @@ export default function CommonHelp() {
                 <span className="text-xs font-bold leading-4 text-blue-600 transition-all duration-300 group-hover:text-blue-700">
                   Open resource →
                 </span>
-              </a>
+              </Link>
             );
           })}
         </div>
@@ -153,7 +160,7 @@ export default function CommonHelp() {
           </p>
 
           <a
-            href="/support"
+            href="#"
             className="inline-flex w-full items-center justify-center rounded-full border border-zinc-900 px-6 py-3 text-center text-sm font-semibold text-zinc-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-900 hover:text-white sm:w-auto"
           >
             Continue to support routing

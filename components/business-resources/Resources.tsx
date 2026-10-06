@@ -98,12 +98,12 @@ export default function Resources() {
 
             {/* ACTIONS */}
             <div className="mt-3 flex flex-wrap gap-3">
-              <button
-                type="button"
+              <a
+                href="#task-guide"
                 className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gray-100 hover:shadow-md"
               >
                 Explore resources
-              </button>
+              </a>
 
               <button
                 type="button"

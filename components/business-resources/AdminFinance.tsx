@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export default function AdminFinance() {
@@ -110,8 +111,8 @@ export default function AdminFinance() {
           {/* Buttons */}
           <div className="mt-2.5 flex flex-wrap items-center gap-3">
             {/* Read Resource */}
-            <button
-              type="button"
+            <Link
+              href="/business-solutions"
               className="
                 rounded-full
                 border border-[#111827]
@@ -129,11 +130,11 @@ export default function AdminFinance() {
               "
             >
               Read resource
-            </button>
+            </Link>
 
             {/* Pricing */}
-            <button
-              type="button"
+            <Link
+              href="/business-pricing"
               className="
                 group
                 rounded-full
@@ -159,7 +160,7 @@ export default function AdminFinance() {
                   "
                 />
               </span>
-            </button>
+            </Link>
           </div>
         </div>
       </div>

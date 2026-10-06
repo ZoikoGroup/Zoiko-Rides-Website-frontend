@@ -154,18 +154,18 @@ export default function BusinessFAQ() {
             {/* Buttons */}
             <div className="flex w-full flex-col items-center justify-center gap-3 pt-4 sm:w-auto sm:flex-row">
               <a
-                href="/business-resources"
+                href="#task-guide"
                 className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-blue-600 px-5 py-2.5 text-center text-sm font-semibold leading-5 text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:w-auto font-['Inter']"
               >
                 Explore resources
               </a>
 
-              <a
-                href="/login"
+              <button
+                type="button"
                 className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/40 px-5 py-2.5 text-center text-sm font-semibold leading-5 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/10 sm:w-auto font-['Inter']"
               >
                 Business sign in
-              </a>
+              </button>
             </div>
           </div>
         </div>
