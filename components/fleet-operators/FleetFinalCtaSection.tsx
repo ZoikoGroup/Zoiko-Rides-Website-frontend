@@ -31,7 +31,7 @@ export function FleetFinalCtaSection() {
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
               <Link
-                href="/fleet-operators/enquiry"
+                href="/fleet-enquiries"
                 className="h-12 px-8 py-3.5 bg-[#245DFF] hover:bg-blue-600 active:bg-blue-700 text-white rounded-2xl text-base font-bold font-heading inline-flex items-center justify-center gap-2 transition-all duration-200 shadow-sm"
               >
                 Start a fleet enquiry
@@ -39,7 +39,7 @@ export function FleetFinalCtaSection() {
               </Link>
 
               <Link
-                href="/driver-requirements"
+                href="/fleet-and-partner-requirements"
                 className="h-12 px-8 py-3.5 bg-transparent hover:bg-white/10 text-white rounded-2xl outline outline-2 outline-offset-[-2px] outline-white text-base font-bold font-heading inline-flex items-center justify-center transition-all duration-200"
               >
                 Review requirements

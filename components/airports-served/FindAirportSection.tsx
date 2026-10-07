@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
@@ -22,8 +23,17 @@ const RESULTS = [
 ];
 
 export function FindAirportSection() {
+  const [searchTerm, setSearchTerm] = useState("Springfield");
+
+  const handleResultClick = () => {
+    const el = document.getElementById("search-results");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <section className="bg-white px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-[70px] xl:px-[140px]">
+    <section id="find-airport" className="bg-white px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-[70px] xl:px-[140px]">
       <div className="mx-auto flex max-w-[1160px] flex-col items-start gap-8 lg:items-center">
         <ScrollReveal className="flex items-end justify-between gap-6 lg:flex-col lg:items-center lg:gap-2 lg:text-center">
           <div className="flex w-[42%] shrink-0 flex-col gap-2 lg:w-auto lg:items-center">
@@ -44,24 +54,30 @@ export function FindAirportSection() {
 
         <div className="flex w-full flex-col items-start gap-8 lg:flex-row">
           <ScrollReveal className="w-full overflow-hidden rounded-2xl border border-[#E4E7EF] lg:max-w-[620px]">
-            <div className="flex items-center gap-2.5 border-b border-[#E4E7EF] px-4 py-4">
+            <div className="flex items-center gap-2.5 border-b border-[#E4E7EF] px-4 py-3.5">
               <span className="text-[15.5px] leading-none" aria-hidden>
                 🔍
               </span>
-              <span className="text-[15px] font-sans text-black">
-                Springfield
-              </span>
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search by airport name, city or code..."
+                className="w-full text-[15px] font-sans text-black placeholder:text-[#757575] focus:outline-none bg-transparent"
+                aria-label="Search airports"
+              />
             </div>
 
             {RESULTS.map((result, index) => (
               <div
                 key={result.name}
-                className={`flex items-center justify-between gap-4 px-4 py-3.5 ${
+                onClick={handleResultClick}
+                className={`flex cursor-pointer items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-[#F8FAFC] ${
                   index < RESULTS.length - 1 ? "border-b border-[#E4E7EF]" : ""
                 }`}
               >
                 <div className="flex flex-col">
-                  <span className="text-[14.5px] font-semibold font-sans text-[#0E1320]">
+                  <span className="text-[14.5px] font-semibold font-sans text-[#0E1320] hover:text-[#2F5BFF]">
                     {result.name}
                   </span>
                   <span className="text-[12.5px] font-sans text-[#4B5468]">

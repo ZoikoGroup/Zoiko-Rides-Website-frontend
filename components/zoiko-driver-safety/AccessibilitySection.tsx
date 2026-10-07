@@ -9,7 +9,7 @@ export default function AccessibilitySection() {
   ];
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-12">
+    <section id="accessibility" className="w-full max-w-6xl mx-auto px-4 py-12 scroll-mt-20">
       {/* Section Header */}
       <div className="mb-8">
         <span className="text-xs font-semibold tracking-wider text-neutral-500 uppercase">
@@ -20,7 +20,7 @@ export default function AccessibilitySection() {
         </h2>
       </div>
 
-      {/* Main Card Container - Now White */}
+      {/* Main Card Container */}
       <div className="bg-[#F5F4F1] border border-neutral-200/80 shadow-sm rounded-3xl p-8 md:p-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Column: Content & Badges */}

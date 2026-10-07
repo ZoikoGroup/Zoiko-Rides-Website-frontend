@@ -1,16 +1,19 @@
 import React from "react";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 interface ResourceCardProps {
   title: string;
   description: string;
   linkText: string;
+  href: string;
 }
 
 const ResourceCard: React.FC<ResourceCardProps> = ({
   title,
   description,
   linkText,
+  href,
 }) => (
   <div className="bg-white rounded-2xl p-6 md:p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow border border-black/5">
     <div>
@@ -21,23 +24,23 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
         {description}
       </p>
     </div>
-    <a
-      href="#_"
+    <Link
+      href={href}
       className="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-700 group w-fit"
     >
       <span>{linkText}</span>
       <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1" />
-    </a>
+    </Link>
   </div>
 );
 
-const PillButton: React.FC<{ label: string }> = ({ label }) => (
-  <a
-    href="#_"
-    className="inline-flex items-center px-6 py-3 rounded-full border border-[#12131C] text-sm font-medium text-gray-900 hover:border-gray-900 transition-colors bg-white/50 backdrop-blur-sm"
+const PillButton: React.FC<{ label: string; href: string }> = ({ label, href }) => (
+  <Link
+    href={href}
+    className="inline-flex items-center px-6 py-3 rounded-full border border-[#12131C] text-sm font-medium text-gray-900 hover:bg-[#12131C] hover:text-white transition-all bg-white/50 backdrop-blur-sm"
   >
     {label}
-  </a>
+  </Link>
 );
 
 export default function WhereElseToGo() {
@@ -47,30 +50,33 @@ export default function WhereElseToGo() {
       description:
         "General, non-emergency driver help — never a replacement for Emergency/SOS.",
       linkText: "Open Driver support",
+      href: "/driver-support",
     },
     {
       title: "Help & support",
       description:
         "Global Help entry, with the emergency distinction preserved.",
       linkText: "Open Help",
+      href: "/help",
     },
     {
       title: "Drive",
       description:
         "Back to the main Drive hub — requirements, vehicles and earnings.",
       linkText: "Open Drive",
+      href: "/drive",
     },
   ];
 
   const relatedLinks = [
-    "Drive",
-    "Driver requirements",
-    "Rider support",
-    "Locations",
+    { label: "Drive", href: "/drive" },
+    { label: "Driver requirements", href: "/driver-requirements" },
+    { label: "Rider support", href: "/rider-support" },
+    { label: "Locations", href: "/locations" },
   ];
 
   return (
-    <section className="bg-[#F5F4F1] py-16 px-4 md:px-12 lg:px-20 font-sans">
+    <section id="where-else-to-go" className="bg-[#F5F4F1] py-16 px-4 md:px-12 lg:px-20 font-sans scroll-mt-20">
       <div className="max-w-6xl mx-auto space-y-12">
         <div className="space-y-6">
           <div className="space-y-2">
@@ -95,7 +101,7 @@ export default function WhereElseToGo() {
           </span>
           <div className="flex flex-wrap gap-3">
             {relatedLinks.map((link, index) => (
-              <PillButton key={index} label={link} />
+              <PillButton key={index} label={link.label} href={link.href} />
             ))}
           </div>
         </div>

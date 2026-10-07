@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import {
   AlertTriangle,
   Clock,
@@ -6,7 +7,6 @@ import {
   FileText,
   CreditCard,
   UserCheck,
-  ArrowRight,
 } from "lucide-react";
 
 export default function SafetyDestinationsGrid() {
@@ -16,7 +16,7 @@ export default function SafetyDestinationsGrid() {
       title: "Emergency / SOS",
       description: "Immediate or severe safety threat.",
       linkText: "Open Emergency / SOS",
-      href: "#",
+      href: "#emergency-flow",
       highlighted: true,
     },
     {
@@ -24,7 +24,7 @@ export default function SafetyDestinationsGrid() {
       title: "Active-trip safety",
       description: "Safety concern while a trip is in progress.",
       linkText: "Open active-trip safety",
-      href: "#",
+      href: "#active-trip-safety",
       highlighted: false,
     },
     {
@@ -32,7 +32,7 @@ export default function SafetyDestinationsGrid() {
       title: "Report a safety incident",
       description: "Post-event or non-immediate serious concern.",
       linkText: "Report an incident",
-      href: "#",
+      href: "#report-incident",
       highlighted: false,
     },
     {
@@ -40,7 +40,7 @@ export default function SafetyDestinationsGrid() {
       title: "Case follow-up",
       description: "Understand next steps on an existing concern.",
       linkText: "Check safety case",
-      href: "#",
+      href: "#after-reporting",
       highlighted: false,
     },
     {
@@ -48,7 +48,7 @@ export default function SafetyDestinationsGrid() {
       title: "Claims / insurance",
       description: "Injury, damage or insurance-related follow-up.",
       linkText: "Open claims",
-      href: "#",
+      href: "#claims-restrictions",
       highlighted: false,
     },
     {
@@ -56,13 +56,13 @@ export default function SafetyDestinationsGrid() {
       title: "Appeal / human review",
       description: "Challenge an applicable adverse action.",
       linkText: "Request review",
-      href: "#",
+      href: "#claims-restrictions",
       highlighted: false,
     },
   ];
 
   return (
-    <section className="bg-white w-full flex items-center justify-center px-6 lg:px-20 py-16">
+    <section id="safety-destinations" className="bg-white w-full flex items-center justify-center px-6 lg:px-20 py-16 scroll-mt-20">
       <div className="max-w-6xl w-full flex flex-col items-start">
         {/* Section Header */}
         <div className="mb-12 text-left">
@@ -81,7 +81,7 @@ export default function SafetyDestinationsGrid() {
             return (
               <div
                 key={index}
-                className={`rounded-2xl p-8 flex flex-col border transition-all ${
+                className={`rounded-2xl p-8 flex flex-col justify-between border transition-all ${
                   card.highlighted
                     ? "bg-[#FFF3D9] border-[#fde68a] shadow-sm"
                     : "bg-white border-[#e5e7eb] hover:border-gray-300"
@@ -100,21 +100,21 @@ export default function SafetyDestinationsGrid() {
                   <h3 className="text-[#111827] text-lg font-bold mb-2">
                     {card.title}
                   </h3>
-                  <p className="text-[#4b5563] text-sm leading-relaxed mb-2">
+                  <p className="text-[#4b5563] text-sm leading-relaxed mb-4">
                     {card.description}
                   </p>
                 </div>
 
                 <div>
-                  <a
+                  <Link
                     href={card.href}
                     className="inline-flex items-center gap-1.5 text-[#2563eb] hover:underline text-sm font-semibold group"
                   >
-                    {card.linkText}
+                    <span>{card.linkText}</span>
                     <span className="inline-block transition-transform group-hover:translate-x-0.5">
                       →
                     </span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             );

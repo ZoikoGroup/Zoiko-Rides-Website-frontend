@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const JOURNEY_STEPS = [
@@ -53,7 +55,7 @@ export function TransportOnboardingJourneySection() {
                   className="flex flex-col items-center text-center gap-4"
                 >
                   {/* Step Number Circle/Box */}
-                  <div className="h-8 w-8  bg-white border border-black shadow-sm flex items-center justify-center text-2xl font-bold font-heading text-[#0F172A]">
+                  <div className="h-8 w-8 bg-white border border-black shadow-sm flex items-center justify-center text-2xl font-bold font-heading text-[#0F172A]">
                     {item.step}
                   </div>
 
@@ -70,6 +72,17 @@ export function TransportOnboardingJourneySection() {
               ))}
             </div>
           </div>
+
+          {/* Action Button */}
+          <ScrollReveal delay={0.25}>
+            <Link
+              href="/fleet-enquiries"
+              className="h-12 px-8 py-3.5 bg-[#245DFF] hover:bg-blue-600 active:bg-blue-700 text-white rounded-2xl text-base font-bold font-heading inline-flex items-center justify-center gap-2 transition-all duration-200 shadow-sm"
+            >
+              <span>Start onboarding enquiry</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </ScrollReveal>
         </div>
       </div>
     </section>

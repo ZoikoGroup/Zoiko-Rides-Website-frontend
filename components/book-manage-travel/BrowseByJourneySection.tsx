@@ -97,7 +97,7 @@ const journeyStages: JourneyStageItem[] = [
     },
     secondaryBtn: {
       text: "Scheduled travel",
-      href: "/schedule-ride",
+      href: "/business-scheduled-travel",
     },
   },
   {

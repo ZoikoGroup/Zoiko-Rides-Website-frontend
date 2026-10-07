@@ -18,7 +18,7 @@ const STATUS_CARDS = [
     title: "Review Only",
     description: "New applications are not being accepted at this time",
     cta: "Contact Partnerships \u2192",
-    href: "/fleet-enquiries",
+    href: "/fleet-contact-partnership",
   },
   {
     badge: "Paused",

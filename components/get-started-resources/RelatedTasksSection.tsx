@@ -9,13 +9,13 @@ const tasks = [
     title: "People & delegates",
     description: "Manage travelers, roles and who can book for whom.",
     icon: Users,
-    href: "/business-employee-travel",
+    href: "/business-people-delegates",
   },
   {
     title: "Policies & approvals",
     description: "Define travel policies and approval steps.",
     icon: FileText,
-    href: "/business-solutions",
+    href: "/policies-approvals",
   },
   {
     title: "Costs, billing & reporting",

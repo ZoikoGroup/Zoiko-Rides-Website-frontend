@@ -1,28 +1,16 @@
 import type { Metadata } from "next";
-import {
-  EnquiryHeroSection,
-  ChoosePartnershipPathSection,
-  WhatZoikoNeedsSection,
-  EnquiryRequirementsPreviewSection,
-  EnquiryFaqSection,
-  EnquiryFinalCtaSection,
-} from "@/components/fleet-enquiries";
+import { FleetContactClient } from "@/components/fleet-contact-partnership";
 
 export const metadata: Metadata = {
-  title: "Fleet Partner Enquiries and Support | Zoiko Rides",
+  title: "Contact Partnerships | Zoiko Rides Fleet & Transport Partners",
   description:
-    "Partner with Zoiko Rides as a fleet operator or transport partner. Submit a fleet enquiry to explore partnership, integration, and mobility opportunities.",
+    "Tell us about your organization, where you operate and what you want to discuss. We’ll route your fleet enquiry to the appropriate partnership team.",
 };
 
 export default function FleetEnquiriesPage() {
   return (
-    <div className="font-sans">
-      <EnquiryHeroSection />
-      <ChoosePartnershipPathSection />
-      <WhatZoikoNeedsSection />
-      <EnquiryRequirementsPreviewSection />
-      <EnquiryFaqSection />
-      <EnquiryFinalCtaSection />
-    </div>
+    <main className="w-full">
+      <FleetContactClient />
+    </main>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const STEPS = [
@@ -9,6 +10,7 @@ const STEPS = [
       "Shown only when the airport's service state permits — your final eligibility is always revalidated during booking.",
     button: "Schedule a ride",
     variant: "filled" as const,
+    href: "/schedule-ride",
   },
   {
     title: "Airport rides",
@@ -16,6 +18,7 @@ const STEPS = [
       "General education about how airport pickup and drop-off works on Zoiko Rides — not airport-specific.",
     button: "Learn more",
     variant: "outline" as const,
+    href: "/airport-rides",
   },
   {
     title: "Pickup guide",
@@ -23,6 +26,7 @@ const STEPS = [
       "Linked only when source-backed guidance exists for this airport — we never duplicate those instructions here.",
     button: "Open pickup guide",
     variant: "outline" as const,
+    href: "/pickup-guide",
   },
 ];
 
@@ -50,19 +54,19 @@ export function NextStepsSection() {
                   {step.description}
                 </p>
                 {step.variant === "filled" ? (
-                  <button
-                    type="button"
-                    className="rounded-full bg-[#2F5BFF] px-[22px] py-[10.5px] text-sm font-semibold font-heading text-white transition-colors hover:bg-[#2449d6]"
+                  <Link
+                    href={step.href}
+                    className="inline-flex items-center justify-center rounded-full bg-[#2F5BFF] px-[22px] py-[10.5px] text-sm font-semibold font-heading text-white transition-colors hover:bg-[#2449d6]"
                   >
                     {step.button}
-                  </button>
+                  </Link>
                 ) : (
-                  <button
-                    type="button"
-                    className="rounded-full border border-[#0E1320] px-[22px] py-[10.5px] text-sm font-semibold font-heading text-[#0E1320] transition-colors hover:bg-[#0E1320] hover:text-white"
+                  <Link
+                    href={step.href}
+                    className="inline-flex items-center justify-center rounded-full border border-[#0E1320] px-[22px] py-[10.5px] text-sm font-semibold font-heading text-[#0E1320] transition-colors hover:bg-[#0E1320] hover:text-white"
                   >
                     {step.button}
-                  </button>
+                  </Link>
                 )}
               </div>
             </ScrollReveal>
