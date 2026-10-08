@@ -40,21 +40,21 @@ const tasks = [
     description:
       "Set up recurring or scheduled rides for regular routes and commutes.",
     icon: CalendarDays,
-    href: "/schedule-ride",
+    href: "/business-scheduled-travel",
   },
   {
     title: "Policies & approvals",
     description:
       "Define travel policies and approval steps for your organization.",
     icon: FileCheck2,
-    href: "/business-solutions",
+    href: "/policies-approvals",
   },
   {
     title: "People & delegates",
     description:
       "Manage travelers, roles and delegated booking permissions.",
     icon: Users,
-    href: "/business-employee-travel",
+    href: "/business-people-delegates",
   },
   {
     title: "Costs, billing & reporting",
@@ -68,7 +68,7 @@ const tasks = [
     description:
       "Safety features, emergency guidance and accessibility support for teams.",
     icon: ShieldCheck,
-    href: "/rider-safety",
+    href: "/business-safety-accessibility",
   },
 ];
 

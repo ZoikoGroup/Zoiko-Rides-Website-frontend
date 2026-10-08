@@ -26,7 +26,7 @@ const LINKS = [
   { label: "Careers", href: "/careers" },
   { label: "Newsroom", href: "/newsroom" },
   { label: "Contact", href: "/contact" },
-  { label: "Group website", href: "/" },
+  { label: "Group website", href: "https://zoikotech.com/" },
   { label: "Regulatory disclosures", href: "/regulatory-disclosures" },
 ];
 

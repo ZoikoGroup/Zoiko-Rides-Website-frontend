@@ -1,4 +1,6 @@
 import React from "react";
+import Link from "next/link";
+import { PhoneCall, AlertTriangle } from "lucide-react";
 
 interface Step {
   number: number;
@@ -45,16 +47,36 @@ const steps: Step[] = [
 
 export default function EmergencyFlow() {
   return (
-    <div className="w-full bg-[#0C1323] text-slate-100 p-8 md:p-12 font-sans">
+    <div id="emergency-flow" className="w-full bg-[#0C1323] text-slate-100 p-8 md:p-12 lg:p-16 font-sans scroll-mt-20">
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Header Section */}
-        <div className="space-y-2">
-          <span className="text-amber-500 text-xs font-semibold tracking-widest uppercase">
-            Critical Flow
-          </span>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
-            Emergency / SOS, step by step
-          </h1>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-2">
+            <span className="text-amber-500 text-xs font-semibold tracking-widest uppercase">
+              Critical Flow
+            </span>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
+              Emergency / SOS, step by step
+            </h1>
+          </div>
+
+          {/* Direct Emergency Contact Link */}
+          <div className="flex items-center gap-3">
+            <a
+              href="tel:911"
+              className="inline-flex items-center gap-2 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] px-5 py-2.5 text-sm font-bold text-white shadow-lg transition-colors"
+            >
+              <PhoneCall className="w-4 h-4" />
+              <span>Call Local Emergency (911)</span>
+            </a>
+            <Link
+              href="/rider-safety"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800/60 hover:bg-slate-700 px-4 py-2.5 text-xs sm:text-sm font-medium text-slate-200 transition-colors"
+            >
+              <AlertTriangle className="w-4 h-4 text-amber-400" />
+              <span>Safety center</span>
+            </Link>
+          </div>
         </div>
 
         {/* Steps Grid */}

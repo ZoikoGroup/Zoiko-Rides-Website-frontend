@@ -1,8 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export function NoMatchSection() {
+  const handleSearchAgain = () => {
+    const el = document.getElementById("find-airport");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+      const input = el.querySelector("input");
+      if (input) input.focus();
+    }
+  };
+
   return (
     <section className="bg-white px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-20 xl:px-[140px]">
       <div className="mx-auto flex max-w-[1160px] flex-col gap-10">
@@ -35,23 +45,24 @@ export function NoMatchSection() {
             <div className="flex gap-3">
               <button
                 type="button"
-                className="whitespace-nowrap rounded-full border border-[#0E1320] px-[22px] py-[11px] text-sm font-semibold font-heading text-[#0E1320] transition-colors hover:bg-[#0E1320] hover:text-white"
+                onClick={handleSearchAgain}
+                className="whitespace-nowrap rounded-full border border-[#0E1320] px-[22px] py-[11px] text-sm font-semibold font-heading text-[#0E1320] transition-colors hover:bg-[#0E1320] hover:text-white cursor-pointer"
               >
                 Search again
               </button>
-              <button
-                type="button"
-                className="whitespace-nowrap rounded-full border border-[#0E1320] px-[22px] py-[11px] text-sm font-semibold font-heading text-[#0E1320] transition-colors hover:bg-[#0E1320] hover:text-white lg:hidden"
+              <Link
+                href="/airport-rides"
+                className="whitespace-nowrap rounded-full border border-[#0E1320] px-[22px] py-[11px] text-sm font-semibold font-heading text-[#0E1320] transition-colors hover:bg-[#0E1320] hover:text-white lg:hidden text-center"
               >
                 Airport rides
-              </button>
+              </Link>
             </div>
-            <button
-              type="button"
-              className="w-full whitespace-nowrap rounded-full bg-[#2F5BFF] px-[22px] py-[11px] text-sm font-semibold font-heading text-white transition-colors hover:bg-[#2449d6] lg:w-auto"
+            <Link
+              href="/rider-support"
+              className="w-full whitespace-nowrap rounded-full bg-[#2F5BFF] px-[22px] py-[11px] text-sm font-semibold font-heading text-white transition-colors hover:bg-[#2449d6] lg:w-auto text-center"
             >
               Rider support
-            </button>
+            </Link>
           </div>
         </ScrollReveal>
       </div>

@@ -70,7 +70,7 @@ const journeySteps = [
 
 export default function GuestJourneyWorkflowSection() {
   return (
-    <section id="journey" className="w-full bg-white py-16 sm:py-20 md:py-24">
+    <section id="journey" className="w-full scroll-mt-20 bg-white py-16 sm:py-20 md:py-24">
       <ScrollReveal className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="flex max-w-[850px] flex-col items-start gap-3">

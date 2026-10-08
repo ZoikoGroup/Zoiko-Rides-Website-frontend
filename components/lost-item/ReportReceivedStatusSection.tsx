@@ -45,7 +45,6 @@ export default function ReportReceivedStatusSection() {
             </Link>
             <button
               type="button"
-              onClick={() => alert("Tracking report details for ZR-LOST-•••156")}
               className="inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3.5 font-['Inter'] text-base font-semibold text-white shadow-md shadow-blue-600/25 transition-all hover:bg-blue-500 active:scale-95 cursor-pointer"
             >
               Track this report

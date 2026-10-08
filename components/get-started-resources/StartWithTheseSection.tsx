@@ -113,7 +113,14 @@ export default function StartWithTheseSection() {
                 </p>
               </div>
 
-              
+              <div className="pt-4">
+                <a
+                  href="#find-resource"
+                  className="inline-flex items-center gap-1 font-['Inter'] text-sm font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
+                >
+                  View checklist
+                </a>
+              </div>
             </div>
 
             {/* Right Card 2 */}

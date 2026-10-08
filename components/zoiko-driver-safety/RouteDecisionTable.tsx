@@ -1,36 +1,37 @@
 import React from "react";
+import Link from "next/link";
 
 export default function RouteDecisionTable() {
   const rows = [
     {
       question: "Immediate danger or severe safety threat?",
       action: "Emergency / SOS",
-      href: "#",
+      href: "#emergency-flow",
     },
     {
       question: "Currently on a trip with a safety concern?",
       action: "Active-trip safety",
-      href: "#",
+      href: "#active-trip-safety",
     },
     {
       question: "Incident already happened and no immediate danger remains?",
       action: "Report a safety incident",
-      href: "#",
+      href: "#report-incident",
     },
     {
       question: "Injury, damage or insurance follow-up?",
       action: "Claims / Insurance",
-      href: "#",
+      href: "#claims-restrictions",
     },
     {
       question: "Challenging a safety-related restriction or adverse action?",
       action: "Human Review / Appeal",
-      href: "#",
+      href: "#claims-restrictions",
     },
   ];
 
   return (
-    <section className="bg-white w-full min-h-[600px] flex items-center justify-center px-6 lg:px-20 py-16">
+    <section id="route-decision" className="bg-white w-full min-h-[600px] flex items-center justify-center px-6 lg:px-20 py-16 scroll-mt-20">
       <div className="max-w-6xl w-full flex flex-col items-start">
         {/* Section Header */}
         <div className="mb-10 text-left">
@@ -67,12 +68,13 @@ export default function RouteDecisionTable() {
                       {row.question}
                     </td>
                     <td className="py-5 px-8 text-base font-medium">
-                      <a
+                      <Link
                         href={row.href}
-                        className="text-[#2563eb] hover:underline font-medium"
+                        className="text-[#2563eb] hover:underline font-medium inline-flex items-center gap-1 group"
                       >
-                        {row.action}
-                      </a>
+                        <span>{row.action}</span>
+                        <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                      </Link>
                     </td>
                   </tr>
                 ))}

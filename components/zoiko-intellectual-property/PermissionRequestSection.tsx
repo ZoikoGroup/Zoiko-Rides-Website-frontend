@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function PermissionRequestSection() {
   return (
-    <section id="permission-request" className="w-full bg-[#fbfcff] py-16 lg:py-[70px]">
+    <section id="permission-request" className="w-full bg-[#fbfcff] py-16 lg:py-[70px] scroll-mt-20">
       <ScrollReveal className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 sm:px-10 lg:px-[140px]">
         {/* Mobile (lg:hidden) */}
         <div
@@ -20,12 +21,12 @@ export default function PermissionRequestSection() {
             Need to use Zoiko Rides brand assets commercially? Request
             explicit permission from our team.
           </p>
-          <button
-            type="button"
-            className="w-full rounded-md bg-[#5b5ff5] px-8 py-3 text-center font-['Inter'] text-base font-semibold text-white"
+          <Link
+            href="/contact"
+            className="w-full rounded-md bg-[#5b5ff5] px-8 py-3 text-center font-['Inter'] text-base font-semibold text-white transition-colors hover:bg-[#484ce0]"
           >
             Request Permission →
-          </button>
+          </Link>
           <span className="pt-2 text-[48px] leading-none">📋</span>
         </div>
 

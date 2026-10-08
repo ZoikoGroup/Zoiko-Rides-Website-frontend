@@ -14,12 +14,12 @@ export function TransportAlreadyOperatingSection() {
             </h2>
 
             <p className="text-base sm:text-lg font-normal text-[#64748B] font-sans max-w-[600px]">
-              Access your partner portal and support.
+              Access your partner portal and operational support.
             </p>
 
             <div className="mt-2">
               <Link
-                href="/drive/fleets/support"
+                href="/fleet-and-partner-support"
                 className="h-12 px-8 py-3.5 bg-[#245DFF] hover:bg-blue-600 active:bg-blue-700 text-white rounded-2xl text-base font-bold font-heading inline-flex items-center justify-center transition-all duration-200 shadow-sm"
               >
                 Go to partner support

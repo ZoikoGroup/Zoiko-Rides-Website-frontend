@@ -1,35 +1,41 @@
 "use client";
 
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const routingRows = [
   {
     situation: "Immediate threat or severe incident",
     goesTo: "Driver Safety / SOS",
+    href: "#urgent-safety-sos",
     why: "Priority ingress, independent of general support.",
     isUrgent: true,
   },
   {
     situation: "Non-emergency trip or service problem",
     goesTo: "Report an issue",
+    href: "/report-an-issue",
     why: "Standard support handling.",
     isUrgent: false,
   },
   {
     situation: "Earnings or payout question",
     goesTo: "Driver financial resources",
+    href: "/earnings-and-payments",
     why: "Handled by the earnings team, not Safety.",
     isUrgent: false,
   },
   {
     situation: "Account access issue",
     goesTo: "Driver account support",
+    href: "/driver-resources-account",
     why: "Standard account recovery flow.",
     isUrgent: false,
   },
   {
     situation: "Community concern",
     goesTo: "Community Guidelines / report path",
+    href: "/community-guidelines",
     why: "Kept distinct from Driver Safety.",
     isUrgent: false,
   },
@@ -80,15 +86,17 @@ export default function WhereToGoRoutingTableSection() {
                       {row.situation}
                     </td>
                     <td className="py-4.5 px-6 font-sans text-sm">
-                      {row.isUrgent ? (
-                        <span className="font-bold text-orange-500">
-                          {row.goesTo}
-                        </span>
-                      ) : (
-                        <span className="font-medium text-zinc-800">
-                          {row.goesTo}
-                        </span>
-                      )}
+                      <Link
+                        href={row.href}
+                        className={`inline-flex items-center gap-1 hover:underline ${
+                          row.isUrgent
+                            ? "font-bold text-orange-500"
+                            : "font-medium text-blue-600"
+                        }`}
+                      >
+                        <span>{row.goesTo}</span>
+                        <span>→</span>
+                      </Link>
                     </td>
                     <td className="py-4.5 px-6 font-sans text-xs text-gray-600">
                       {row.why}
@@ -114,15 +122,16 @@ export default function WhereToGoRoutingTableSection() {
                   <span className="font-sans text-xs font-bold uppercase tracking-wider text-gray-500">
                     Goes to:{" "}
                   </span>
-                  {row.isUrgent ? (
-                    <span className="font-sans text-sm font-bold text-orange-500">
-                      {row.goesTo}
-                    </span>
-                  ) : (
-                    <span className="font-sans text-sm font-medium text-zinc-800">
-                      {row.goesTo}
-                    </span>
-                  )}
+                  <Link
+                    href={row.href}
+                    className={`hover:underline ${
+                      row.isUrgent
+                        ? "font-sans text-sm font-bold text-orange-500"
+                        : "font-sans text-sm font-medium text-blue-600"
+                    }`}
+                  >
+                    {row.goesTo} →
+                  </Link>
                 </div>
 
                 <div className="font-sans text-xs text-gray-600">

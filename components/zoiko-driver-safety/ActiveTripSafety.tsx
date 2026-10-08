@@ -28,7 +28,7 @@ export default function ActiveTripSafety() {
   ];
 
   return (
-    <section className="w-full bg-[#F5F4F0] py-16 px-4 md:px-8 flex justify-center">
+    <section id="active-trip-safety" className="w-full bg-[#F5F4F0] py-16 px-4 md:px-8 flex justify-center scroll-mt-20">
       <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {/* Left Column: Image */}
         <motion.div

@@ -35,7 +35,7 @@ export default function HeroSection() {
               View open roles
             </Link>
             <Link
-              href="/about-us"
+              href="#explore-careers"
               className="inline-flex min-h-[44px] items-center justify-center rounded-lg border-2 border-[#2563eb] px-12 py-[14px] text-center font-['Space_Grotesk'] text-base font-semibold text-[#2563eb] transition-colors hover:bg-[#2563eb]/5"
             >
               Explore careers

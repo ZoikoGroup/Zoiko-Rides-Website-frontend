@@ -119,7 +119,7 @@ export function HelpDirectory() {
   return (
     <section
       id="directory"
-      className="w-full bg-stone-100 px-6 py-20 sm:px-12 lg:px-16 xl:px-36"
+      className="w-full bg-stone-100 px-6 py-20 sm:px-12 lg:px-16 xl:px-36 scroll-mt-20"
     >
       <ScrollReveal className="mx-auto mb-12 flex max-w-[640px] flex-col items-center gap-3 pt-[2.5px] text-center">
         <p className="text-xs font-bold uppercase leading-5 tracking-wide text-blue-600 font-['Inter']">

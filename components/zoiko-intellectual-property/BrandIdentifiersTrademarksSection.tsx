@@ -33,7 +33,7 @@ const cards = [
 
 export default function BrandIdentifiersTrademarksSection() {
   return (
-    <section className="w-full bg-white py-16 lg:py-[70px]">
+    <section id="brand-notices" className="w-full bg-white py-16 lg:py-[70px] scroll-mt-20">
       <ScrollReveal className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-8 px-6 sm:px-10 lg:px-[140px]">
         {/* Mobile heading (lg:hidden) */}
         <div className="flex w-full flex-col items-start gap-2 text-left lg:hidden">

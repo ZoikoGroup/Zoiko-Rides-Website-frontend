@@ -124,14 +124,15 @@ export default function GetStartedHero({ onSearch }: GetStartedHeroProps) {
               {/* Floating Step Badges */}
               <div className="absolute inset-x-4 bottom-4 flex flex-wrap gap-2 sm:gap-2.5">
                 {stepsBadges.map((badge) => (
-                  <div
+                  <a
                     key={badge.num}
-                    className="flex items-center gap-1.5 rounded-full bg-[#0B1528]/85 px-3 py-1.5 backdrop-blur-sm transition-transform duration-300 hover:scale-105"
+                    href="#five-steps"
+                    className="flex items-center gap-1.5 rounded-full bg-[#0B1528]/85 px-3 py-1.5 backdrop-blur-sm transition-transform duration-300 hover:scale-105 hover:bg-[#2563EB]"
                   >
                     <span className="font-['Inter'] text-xs font-semibold text-white">
                       {badge.num} {badge.label}
                     </span>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>

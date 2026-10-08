@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const NOT_MEANT = [
@@ -15,7 +16,7 @@ const DETAIL_ROWS = [
   { label: "Geography", value: "Springfield, Missouri, US" },
   { label: "Scope", value: "Standard rideshare pickup" },
   { label: "Limitation", value: "Accessible vehicles not confirmed" },
-  { label: "Pickup Guide", value: "Available →" },
+  { label: "Pickup Guide", value: "Available →", href: "/pickup-guide" },
 ];
 
 export function CoverageMeaningSection() {
@@ -72,19 +73,28 @@ export function CoverageMeaningSection() {
                 <span className="text-[13.5px] font-sans text-[#4B5468]">
                   {row.label}
                 </span>
-                <span className="text-[13.5px] font-sans text-[#0E1320]">
-                  {row.value}
-                </span>
+                {"href" in row && row.href ? (
+                  <Link
+                    href={row.href}
+                    className="text-[13.5px] font-sans font-medium text-[#2F5BFF] hover:underline"
+                  >
+                    {row.value}
+                  </Link>
+                ) : (
+                  <span className="text-[13.5px] font-sans text-[#0E1320]">
+                    {row.value}
+                  </span>
+                )}
               </div>
             ))}
           </div>
 
-          <button
-            type="button"
-            className="mt-2 rounded-full bg-[#2F5BFF] px-[22px] py-[10.5px] text-sm font-semibold font-heading text-white transition-colors hover:bg-[#2449d6]"
+          <Link
+            href="/schedule-ride"
+            className="mt-2 inline-flex items-center justify-center rounded-full bg-[#2F5BFF] px-[22px] py-[10.5px] text-sm font-semibold font-heading text-white transition-colors hover:bg-[#2449d6]"
           >
             Schedule a ride
-          </button>
+          </Link>
         </ScrollReveal>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const commonExamples = [
@@ -98,7 +99,21 @@ export default function CommonExamplesSection() {
             <line x1="12" y1="8" x2="12.01" y2="8" />
           </svg>
           <p className="font-sans text-xs text-slate-500 sm:text-sm">
-            Guest travel is distinct from Employee travel and Airport travel — each has its own policy and page.
+            Guest travel is distinct from{" "}
+            <Link
+              href="/business-employee-travel"
+              className="font-medium text-blue-600 underline hover:text-blue-700"
+            >
+              Employee travel
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/business-airport-travel"
+              className="font-medium text-blue-600 underline hover:text-blue-700"
+            >
+              Airport travel
+            </Link>{" "}
+            — each has its own policy and page.
           </p>
         </div>
       </ScrollReveal>

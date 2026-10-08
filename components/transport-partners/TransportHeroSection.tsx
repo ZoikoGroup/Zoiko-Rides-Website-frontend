@@ -23,7 +23,7 @@ export function TransportHeroSection() {
         <div className="mx-auto max-w-[1160px]">
           <ScrollReveal className="w-full max-w-[640px]">
             <h1 className="text-4xl sm:text-5xl lg:text-[42px] font-bold font-heading text-white leading-[1.1] tracking-tight">
-              Build supply with a partner-<br  />first platform.
+              Build supply with a partner-<br />first platform.
             </h1>
 
             <p className="mt-6 text-base sm:text-lg font-normal text-white/75 font-sans leading-relaxed">
@@ -33,7 +33,7 @@ export function TransportHeroSection() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
               <Link
-                href="/transport-partners/enquiry"
+                href="/fleet-enquiries"
                 className="h-12 px-8 py-3.5 bg-[#245DFF] hover:bg-blue-600 active:bg-blue-700 text-white rounded-2xl text-base font-bold font-heading inline-flex items-center justify-center gap-2 transition-all duration-200 shadow-sm"
               >
                 Start a partnership enquiry
@@ -41,7 +41,7 @@ export function TransportHeroSection() {
               </Link>
 
               <Link
-                href="/driver-requirements"
+                href="/fleet-and-partner-requirements"
                 className="h-12 px-8 py-3.5 bg-white hover:bg-slate-100 text-[#245DFF] rounded-2xl outline outline-2 outline-offset-[-2px] outline-[#245DFF] text-base font-bold font-heading inline-flex items-center justify-center transition-all duration-200"
               >
                 View requirements

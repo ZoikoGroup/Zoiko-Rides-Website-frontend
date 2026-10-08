@@ -37,7 +37,7 @@ export default function AfterReporting() {
   ];
 
   return (
-    <div className="w-full bg-white py-16 px-4 md:px-8 flex justify-center font-sans">
+    <div id="after-reporting" className="w-full bg-white py-16 px-4 md:px-8 flex justify-center font-sans scroll-mt-20">
       <div className="w-full max-w-6xl flex flex-col items-start">
         {/* Header Section */}
         <div className="mb-10 text-left">
@@ -54,7 +54,7 @@ export default function AfterReporting() {
           {cards.map((card, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-sm flex flex-col"
+              className="bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-sm flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <h3 className="text-sm font-bold text-neutral-900">

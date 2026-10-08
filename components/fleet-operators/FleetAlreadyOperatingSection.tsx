@@ -19,7 +19,7 @@ export function FleetAlreadyOperatingSection() {
 
             <div className="mt-2">
               <Link
-                href="/business/support"
+                href="/fleet-and-partner-support"
                 className="h-12 px-8 py-3.5 bg-[#245DFF] hover:bg-blue-600 active:bg-blue-700 text-white rounded-2xl text-base font-bold font-heading inline-flex items-center justify-center transition-all duration-200 shadow-sm"
               >
                 Go to fleet support

@@ -61,7 +61,7 @@ export function TransportRequirementsSection() {
           {/* Action Link Button */}
           <ScrollReveal delay={0.2}>
             <Link
-              href="/driver-requirements"
+              href="/fleet-and-partner-requirements"
               className="mt-2 h-12 px-8 py-3.5 bg-white hover:bg-slate-50 text-[#245DFF] rounded-2xl outline outline-2 outline-offset-[-2px] outline-[#245DFF] text-base font-bold font-heading inline-flex items-center justify-center gap-2 transition-all duration-200"
             >
               View full requirements

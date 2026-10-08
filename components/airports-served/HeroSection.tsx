@@ -51,7 +51,17 @@ export function HeroSection() {
           </p>
 
           {/* Search card */}
-          <div className="mt-6 flex w-full max-w-[938px] flex-row items-center gap-3 rounded-[14px] bg-white p-4 shadow-[0_20px_22px_rgba(0,0,0,0.35)]">
+          <div
+            onClick={() => {
+              const el = document.getElementById("find-airport");
+              if (el) {
+                el.scrollIntoView({ behavior: "smooth" });
+                const input = el.querySelector("input");
+                if (input) input.focus();
+              }
+            }}
+            className="mt-6 flex w-full max-w-[938px] cursor-pointer flex-row items-center gap-3 rounded-[14px] bg-white p-4 shadow-[0_20px_22px_rgba(0,0,0,0.35)] transition-all hover:ring-2 hover:ring-[#2F5BFF]/30"
+          >
             <span className="shrink-0 text-[15.5px] leading-[1.6]" aria-hidden>
               🔍
             </span>

@@ -36,7 +36,7 @@ export default function DriverAccountFinalCtaSection() {
             Open your driver account
           </Link>
           <Link
-            href="/drive/support"
+            href="/help"
             className="inline-flex min-w-[200px] items-center justify-center rounded-lg border-2 border-white bg-transparent px-8 py-3.5 font-sans text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-[#0A1128] active:translate-y-0"
           >
             Get account help

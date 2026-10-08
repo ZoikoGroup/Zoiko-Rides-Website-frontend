@@ -38,7 +38,7 @@ export function FleetRequirementsPreviewSection() {
                 className="h-full"
               >
                 <div className="h-full bg-white rounded-[20px] p-6 sm:p-8 outline outline-1 outline-offset-[-1px] outline-[#E2E8F0] hover:outline-[#CBD5E1] transition-all duration-200 shadow-sm flex items-center gap-4 sm:gap-6">
-                  <div className="h-8 w-8 shrink-0 text-emerald-600 flex items-center justify-center ">
+                  <div className="h-8 w-8 shrink-0 text-emerald-600 flex items-center justify-center">
                     <Check className="h-5 w-5 stroke-[2.5]" />
                   </div>
                   <span className="text-base sm:text-lg font-medium text-[#0F172A] font-sans">
@@ -52,7 +52,7 @@ export function FleetRequirementsPreviewSection() {
           {/* CTA Link Button */}
           <ScrollReveal delay={0.2}>
             <Link
-              href="/driver-requirements"
+              href="/fleet-and-partner-requirements"
               className="mt-4 h-12 px-8 py-3.5 bg-white hover:bg-slate-50 text-[#245DFF] rounded-2xl outline outline-2 outline-offset-[-2px] outline-[#245DFF] text-base font-bold font-heading inline-flex items-center justify-center gap-2 transition-all duration-200"
             >
               Review operator requirements
