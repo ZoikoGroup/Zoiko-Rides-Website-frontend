@@ -57,7 +57,7 @@ const journeyStages: JourneyStageItem[] = [
     },
     secondaryBtn: {
       text: "Who can book for whom",
-      href: "/business-solutions",
+      href: "/business-people-delegates",
     },
   },
   {
@@ -172,7 +172,7 @@ const journeyStages: JourneyStageItem[] = [
     },
     secondaryBtn: {
       text: "Cancellation policy",
-      href: "/business-solutions",
+      href: "/policies-approvals",
     },
   },
   {
@@ -245,7 +245,7 @@ export default function BrowseByJourneySection() {
     <section
       id="browse-by-journey"
       ref={sectionRef}
-      className={`w-full bg-[#F8FAFC] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`w-full scroll-mt-20 bg-[#F8FAFC] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
       }`}
     >

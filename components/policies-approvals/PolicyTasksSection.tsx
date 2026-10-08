@@ -77,18 +77,21 @@ const TABS: TabData[] = [
         badge2: "Current",
         badge2Type: "green",
         title: "How business travel policies work",
+        href: "/business-solutions",
       },
       {
         badge1: "Guide",
         badge2: "Current",
         badge2Type: "green",
         title: "Reading your organization’s policy",
+        href: "/business-solutions",
       },
       {
         badge1: "Product route",
         badge2: "Sign-in required",
         badge2Type: "blue",
         title: "View your policies",
+        href: "/create-business-account",
       },
     ],
     buttonText: "View your policies",
@@ -137,18 +140,21 @@ const TABS: TabData[] = [
         badge2: "Current",
         badge2Type: "green",
         title: "Before you create a travel policy",
+        href: "/business-solutions",
       },
       {
         badge1: "Guide",
         badge2: "Current",
         badge2Type: "green",
         title: "Writing a clear travel policy",
+        href: "/business-solutions",
       },
       {
         badge1: "Product route",
         badge2: "Sign-in required",
         badge2Type: "blue",
         title: "Create a policy",
+        href: "/create-business-account",
       },
     ],
     buttonText: "Create a policy",
@@ -193,18 +199,21 @@ const TABS: TabData[] = [
         badge2: "Current",
         badge2Type: "green",
         title: "Setting up approval steps",
+        href: "/business-solutions",
       },
       {
         badge1: "Explainer",
         badge2: "Current",
         badge2Type: "green",
         title: "Who can approve a ride",
+        href: "/business-people-delegates",
       },
       {
         badge1: "Product route",
         badge2: "Sign-in required",
         badge2Type: "blue",
         title: "Configure approvals",
+        href: "/create-business-account",
       },
     ],
     buttonText: "Configure approvals",
@@ -249,12 +258,14 @@ const TABS: TabData[] = [
         badge2: "Current",
         badge2Type: "green",
         title: "Approval and blocked results explained",
+        href: "/business-solutions",
       },
       {
         badge1: "Guide",
         badge2: "Current",
         badge2Type: "green",
         title: "What to do when a ride is blocked",
+        href: "/business-support",
       },
       {
         badge1: "Support route",
@@ -306,18 +317,21 @@ const TABS: TabData[] = [
         badge2: "Current",
         badge2Type: "green",
         title: "Requesting a policy exception",
+        href: "/create-business-account",
       },
       {
         badge1: "Explainer",
         badge2: "Current",
         badge2Type: "green",
         title: "When to review a policy",
+        href: "/business-solutions",
       },
       {
         badge1: "Product route",
         badge2: "Sign-in required",
         badge2Type: "blue",
         title: "Exception requests",
+        href: "/create-business-account",
       },
     ],
     buttonText: "Request an exception",
@@ -331,7 +345,7 @@ export default function PolicyTasksSection() {
   const currentTab = TABS.find((t) => t.id === activeTab) || TABS[0];
 
   return (
-    <section id="tasks-section" className="w-full bg-white py-16 lg:py-24 border-b border-slate-200/80">
+    <section id="tasks-section" className="w-full scroll-mt-20 bg-white py-16 lg:py-24 border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         {/* Section Heading */}
         <div className="mb-8">
@@ -411,31 +425,43 @@ export default function PolicyTasksSection() {
               </div>
 
               {/* Resource Cards */}
-              {currentTab.resources.map((res, idx) => (
-                <div
-                  key={idx}
-                  className="p-4.5 rounded-2xl bg-[#F8FAFC] border border-slate-100 flex flex-col items-start gap-2.5 transition-all hover:bg-slate-50"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-semibold font-['Inter']">
-                      {res.badge1}
-                    </span>
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-xs font-semibold font-['Inter'] ${
-                        res.badge2Type === "blue"
-                          ? "bg-blue-50 text-[#2563EB] border border-blue-200"
-                          : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                      }`}
-                    >
-                      {res.badge2}
-                    </span>
-                  </div>
+              {currentTab.resources.map((res, idx) => {
+                const cardInner = (
+                  <div
+                    key={idx}
+                    className="p-4.5 rounded-2xl bg-[#F8FAFC] border border-slate-100 flex flex-col items-start gap-2.5 transition-all hover:bg-slate-50 hover:border-slate-200"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-semibold font-['Inter']">
+                        {res.badge1}
+                      </span>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-xs font-semibold font-['Inter'] ${
+                          res.badge2Type === "blue"
+                            ? "bg-blue-50 text-[#2563EB] border border-blue-200"
+                            : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        }`}
+                      >
+                        {res.badge2}
+                      </span>
+                    </div>
 
-                  <div className="text-base font-bold font-['Space_Grotesk'] text-[#0B1528] leading-snug">
-                    {res.title}
+                    <div className="text-base font-bold font-['Space_Grotesk'] text-[#0B1528] leading-snug group-hover:text-[#2563EB] transition-colors">
+                      {res.title}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+
+                if (res.href) {
+                  return (
+                    <Link key={idx} href={res.href} className="group block transition-transform hover:-translate-y-0.5">
+                      {cardInner}
+                    </Link>
+                  );
+                }
+
+                return cardInner;
+              })}
 
               {/* CTA Button */}
               <div className="pt-2">

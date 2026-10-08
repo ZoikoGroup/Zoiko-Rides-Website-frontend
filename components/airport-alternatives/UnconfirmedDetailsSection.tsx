@@ -100,8 +100,8 @@ export function UnconfirmedDetailsSection() {
                   disabled={isChecking}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold font-sans text-[#2457FF] hover:text-blue-700 transition-colors disabled:opacity-50 cursor-pointer"
                 >
-                  <RotateCw className={`w-4 h-4 ${isChecking ? "animate-spin" : ""}`} />
-                  <span>{isChecking ? "Checking..." : "Check again"}</span>
+                  <RotateCw className="w-4 h-4" />
+                  <span>Check again"</span>
                 </button>
               </div>
             </div>

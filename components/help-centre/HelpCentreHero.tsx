@@ -16,6 +16,28 @@ const chips = [
 export function HelpCentreHero() {
   const [query, setQuery] = useState("");
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    if (q.includes("trip") || q.includes("ride")) {
+      document.getElementById("trip-help")?.scrollIntoView({ behavior: "smooth" });
+    } else if (q.includes("pay") || q.includes("price") || q.includes("fare") || q.includes("refund") || q.includes("charge")) {
+      document.getElementById("quick-help")?.scrollIntoView({ behavior: "smooth" });
+    } else if (q.includes("account") || q.includes("sign") || q.includes("login") || q.includes("password") || q.includes("app")) {
+      document.getElementById("account-help")?.scrollIntoView({ behavior: "smooth" });
+    } else if (q.includes("faq") || q.includes("question")) {
+      document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" });
+    } else if (q.includes("lost")) {
+      window.location.href = "/lost-item";
+    } else {
+      document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section
       className="relative w-full overflow-hidden bg-[#0C1323] px-6 pt-20 pb-16 sm:px-12 lg:px-16 xl:px-36 bg-cover bg-center bg-no-repeat"
@@ -45,7 +67,7 @@ export function HelpCentreHero() {
         <div className="w-full max-w-2xl flex flex-col items-center gap-5 pt-4">
           {/* Search pill */}
           <form
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSearch}
             className="relative flex w-full items-center gap-3 rounded-[999px] bg-white py-2 pr-2 pl-6 shadow-[0px_30px_60px_-20px_rgba(0,0,0,0.50)]"
           >
             <Search className="size-4 shrink-0 text-[#5A5C6B]" />
@@ -60,16 +82,16 @@ export function HelpCentreHero() {
             <button
               type="submit"
               suppressHydrationWarning
-              className="shrink-0 rounded-[999px] bg-blue-600 px-6 py-3 text-sm font-bold text-white font-['Inter'] transition-colors hover:bg-blue-700"
+              className="shrink-0 rounded-[999px] bg-blue-600 px-6 py-3 text-sm font-bold text-white font-['Inter'] transition-colors hover:bg-blue-700 cursor-pointer"
             >
               Search
             </button>
           </form>
 
           <div className="self-stretch pt-3 inline-flex justify-center text-[#8FB0FF] items-start gap-2.5">
-            <Link href="#trip-help" className="flex items-center gap-1">
+            <Link href="#trip-help" className="flex items-center gap-1 transition-colors hover:text-white">
               <p>Get help with a trip</p>
-              <ArrowRight className="mt-1"/>
+              <ArrowRight className="mt-1 size-4"/>
             </Link>
           </div>
         </div>

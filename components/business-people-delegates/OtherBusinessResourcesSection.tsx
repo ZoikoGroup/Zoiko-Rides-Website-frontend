@@ -27,7 +27,7 @@ const OTHER_RESOURCES: OtherResource[] = [
     icon: FileCheck2,
     title: "Policies & approvals",
     description: "Travel rules that apply to every booking",
-    href: "/business-solutions",
+    href: "/policies-approvals",
   },
   {
     icon: ShieldCheck,

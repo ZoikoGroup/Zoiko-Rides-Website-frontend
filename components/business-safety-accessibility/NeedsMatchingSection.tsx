@@ -50,7 +50,7 @@ export default function NeedsMatchingSection() {
   return (
     <section
       id="matching-section"
-      className="w-full bg-[#F4F6F8] px-4 py-16 sm:px-6 sm:py-20 lg:px-12 xl:px-24"
+      className="w-full scroll-mt-20 bg-[#F4F6F8] px-4 py-16 sm:px-6 sm:py-20 lg:px-12 xl:px-24"
     >
       <div className="mx-auto max-w-[1240px]">
         

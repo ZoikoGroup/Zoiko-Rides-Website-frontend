@@ -24,6 +24,7 @@ interface AccordionItemData {
   badges: {
     tag: string;
     text: string;
+    href?: string;
   }[];
   buttonText: string;
   buttonHref: string;
@@ -65,14 +66,16 @@ const accordionItems: AccordionItemData[] = [
       {
         tag: "Checklist",
         text: "Preparing an accessible business ride",
+        href: "#matching-section",
       },
       {
         tag: "Guide",
         text: "Adding assistance needs to a booking",
+        href: "/book-manage-travel",
       },
     ],
     buttonText: "Open booking accessibility",
-    buttonHref: "/book-manage-travel",
+    buttonHref: "/create-business-account",
   },
   {
     id: "02",
@@ -105,10 +108,12 @@ const accordionItems: AccordionItemData[] = [
       {
         tag: "Explainer",
         text: "How capability matching works",
+        href: "#matching-section",
       },
       {
         tag: "Guide",
         text: "Guest accessibility requests",
+        href: "/business-guest-travel",
       },
     ],
     buttonText: "See assistance options",
@@ -145,10 +150,12 @@ const accordionItems: AccordionItemData[] = [
       {
         tag: "Guide",
         text: "Ride safety basics for business travelers",
+        href: "/rider-safety",
       },
       {
         tag: "Explainer",
         text: "Safety help vs support",
+        href: "/business-support",
       },
     ],
     buttonText: "Open your trips",
@@ -188,6 +195,7 @@ const accordionItems: AccordionItemData[] = [
       {
         tag: "Guide",
         text: "What to do during a ride",
+        href: "/rider-safety",
       },
     ],
     buttonText: "Open live trip support",
@@ -228,14 +236,16 @@ const accordionItems: AccordionItemData[] = [
       {
         tag: "Support route",
         text: "Report an accessibility issue",
+        href: "/report-an-issue",
       },
       {
         tag: "Safety route",
         text: "Report a safety incident",
+        href: "/rider-safety",
       },
     ],
     buttonText: "Report an issue",
-    buttonHref: "/business-support",
+    buttonHref: "/report-an-issue",
   },
   {
     id: "06",
@@ -264,10 +274,12 @@ const accordionItems: AccordionItemData[] = [
       {
         tag: "Support route",
         text: "Business travel support",
+        href: "/business-support",
       },
       {
         tag: "Guide",
         text: "Getting help with a business ride",
+        href: "/help-center",
       },
     ],
     buttonText: "Get non-emergency help",
@@ -296,7 +308,7 @@ export default function AccessibilityTasksAccordion() {
   return (
     <section
       id="tasks-section"
-      className="w-full bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-12 xl:px-24"
+      className="w-full scroll-mt-20 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-12 xl:px-24"
     >
       <div className="mx-auto flex max-w-[1240px] flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
         
@@ -411,19 +423,34 @@ export default function AccessibilityTasksAccordion() {
                     {/* Related Resources Badges */}
                     {item.badges.length > 0 && (
                       <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                        {item.badges.map((b) => (
-                          <div
-                            key={b.text}
-                            className="inline-flex items-center gap-2 rounded-xl bg-gray-100 px-3.5 py-2 text-sm text-[#0B1528]"
-                          >
-                            <span className="rounded-full bg-white px-2 py-0.5 font-['Inter'] text-xs font-semibold text-[#475569] shadow-sm">
-                              {b.tag}
-                            </span>
-                            <span className="font-['Inter'] font-semibold">
-                              {b.text}
-                            </span>
-                          </div>
-                        ))}
+                        {item.badges.map((b) =>
+                          b.href ? (
+                            <Link
+                              key={b.text}
+                              href={b.href}
+                              className="group inline-flex items-center gap-2 rounded-xl bg-gray-100 px-3.5 py-2 text-sm text-[#0B1528] transition-all hover:bg-gray-200"
+                            >
+                              <span className="rounded-full bg-white px-2 py-0.5 font-['Inter'] text-xs font-semibold text-[#475569] shadow-sm">
+                                {b.tag}
+                              </span>
+                              <span className="font-['Inter'] font-semibold transition-colors group-hover:text-[#2457FF]">
+                                {b.text}
+                              </span>
+                            </Link>
+                          ) : (
+                            <div
+                              key={b.text}
+                              className="inline-flex items-center gap-2 rounded-xl bg-gray-100 px-3.5 py-2 text-sm text-[#0B1528]"
+                            >
+                              <span className="rounded-full bg-white px-2 py-0.5 font-['Inter'] text-xs font-semibold text-[#475569] shadow-sm">
+                                {b.tag}
+                              </span>
+                              <span className="font-['Inter'] font-semibold">
+                                {b.text}
+                              </span>
+                            </div>
+                          )
+                        )}
                       </div>
                     )}
 

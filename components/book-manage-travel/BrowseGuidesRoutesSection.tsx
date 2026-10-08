@@ -38,7 +38,7 @@ const allGuideResources: GuideResource[] = [
     description: "How roles and delegation affect booking.",
     audience: "For: Admin, Delegate, Traveler",
     actionText: "Read guide",
-    href: "/business-solutions",
+    href: "/business-people-delegates",
   },
   {
     id: "3",
@@ -117,7 +117,7 @@ const allGuideResources: GuideResource[] = [
     description: "How cancellation works under your policy.",
     audience: "For: Admin, Delegate, Traveler",
     actionText: "Read guide",
-    href: "/business-solutions",
+    href: "/policies-approvals",
   },
   {
     id: "10",
@@ -139,7 +139,7 @@ const allGuideResources: GuideResource[] = [
     description: "Replacement bookings and record keeping.",
     audience: "For: Admin, Delegate",
     actionText: "Read guide",
-    href: "/business-solutions",
+    href: "/policies-approvals",
   },
   {
     id: "12",
@@ -256,7 +256,7 @@ export default function BrowseGuidesRoutesSection({
     <section
       id="browse-guides"
       ref={sectionRef}
-      className={`w-full bg-[#F8FAFC] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`w-full scroll-mt-20 bg-[#F8FAFC] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
       }`}
     >

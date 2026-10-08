@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const topics = [
@@ -22,7 +23,7 @@ export function ReportIssueForm() {
   return (
     <section
       id="report-issue"
-      className="w-full bg-[#0C1323] px-6 py-20 sm:px-12 lg:px-16 xl:px-36 bg-cover bg-center bg-no-repeat"
+      className="w-full bg-[#0C1323] px-6 py-20 sm:px-12 lg:px-16 xl:px-36 bg-cover bg-center bg-no-repeat scroll-mt-20"
       style={{
         backgroundImage:
           "url('/images/help-centre/SUPPORT STATUS.png')",
@@ -138,7 +139,14 @@ export function ReportIssueForm() {
               </p>
               <p className="text-base leading-6 text-gray-600 font-['Inter']">
                 We&apos;re restoring the service. Please try again shortly —
-                urgent safety issues should always use the safety flow.
+                urgent safety issues should always use the{" "}
+                <Link
+                  href="/report-an-issue"
+                  className="font-semibold text-blue-600 underline hover:text-blue-700"
+                >
+                  safety flow
+                </Link>
+                .
               </p>
               <button
                 type="button"

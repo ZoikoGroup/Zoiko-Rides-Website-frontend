@@ -64,20 +64,23 @@ const scheduledTasks: ScheduledTask[] = [
         badge: "Guide",
         subBadge: "Current",
         title: "Scheduling a single business ride",
+        href: "/schedule-ride",
       },
       {
         badge: "Checklist",
         subBadge: "Current",
         title: "Before you schedule a ride",
+        href: "/schedule-ride",
       },
       {
         badge: "Product route",
         subBadge: "Sign-in required",
         title: "Scheduled & recurring transport",
+        href: "/create-business-account",
       },
     ],
     ctaText: "Schedule a ride",
-    ctaHref: "/book-manage-travel",
+    ctaHref: "/schedule-ride",
   },
   {
     id: "task-02",
@@ -120,20 +123,23 @@ const scheduledTasks: ScheduledTask[] = [
         badge: "Guide",
         subBadge: "Current",
         title: "Setting up a recurring commute",
+        href: "/business-employee-travel",
       },
       {
         badge: "Explainer",
         subBadge: "Current",
         title: "How capacity is planned for repeat rides",
+        href: "/business-solutions",
       },
       {
         badge: "Product route",
         subBadge: "Sign-in required",
         title: "Create a recurring schedule",
+        href: "/create-business-account",
       },
     ],
     ctaText: "Set up a series",
-    ctaHref: "/book-manage-travel",
+    ctaHref: "/create-business-account",
   },
   {
     id: "task-03",
@@ -170,20 +176,23 @@ const scheduledTasks: ScheduledTask[] = [
         badge: "Guide",
         subBadge: "Current",
         title: "Viewing and managing schedules",
+        href: "/book-manage-travel",
       },
       {
         badge: "Explainer",
         subBadge: "Current",
         title: "Who can manage a schedule",
+        href: "/business-people-delegates",
       },
       {
         badge: "Product route",
         subBadge: "Sign-in required",
         title: "Your schedules",
+        href: "/create-business-account",
       },
     ],
     ctaText: "Manage schedules",
-    ctaHref: "/book-manage-travel",
+    ctaHref: "/create-business-account",
   },
   {
     id: "task-04",
@@ -221,20 +230,23 @@ const scheduledTasks: ScheduledTask[] = [
         badge: "Guide",
         subBadge: "Current",
         title: "Changing one ride vs a whole series",
+        href: "/book-manage-travel",
       },
       {
         badge: "Explainer",
         subBadge: "Current",
         title: "Cancellation and your travel policy",
+        href: "/policies-approvals",
       },
       {
         badge: "Product route",
         subBadge: "Sign-in required",
         title: "Change or cancel a schedule",
+        href: "/create-business-account",
       },
     ],
     ctaText: "Change a schedule",
-    ctaHref: "/book-manage-travel",
+    ctaHref: "/create-business-account",
   },
   {
     id: "task-05",
@@ -270,11 +282,13 @@ const scheduledTasks: ScheduledTask[] = [
         badge: "Guide",
         subBadge: "Current",
         title: "When a scheduled ride is at risk",
+        href: "/report-an-issue",
       },
       {
         badge: "Support route",
         subBadge: "Current",
         title: "Business travel support",
+        href: "/business-support",
       },
       {
         badge: "Safety route",
@@ -300,7 +314,7 @@ export default function ScheduledTasksSection() {
   return (
     <section
       id="tasks-section"
-      className="w-full bg-[#0B1328] px-4 py-16 sm:px-6 sm:py-20 lg:px-12 xl:px-20"
+      className="w-full scroll-mt-20 bg-[#0B1328] px-4 py-16 sm:px-6 sm:py-20 lg:px-12 xl:px-20"
     >
       <div className="mx-auto max-w-[1240px]">
         {/* Section Heading */}

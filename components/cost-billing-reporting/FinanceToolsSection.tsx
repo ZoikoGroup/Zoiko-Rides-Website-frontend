@@ -55,8 +55,9 @@ export default function FinanceToolsSection() {
 
   return (
     <section
+      id="finance-tools"
       ref={sectionRef}
-      className={`w-full bg-white px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`w-full scroll-mt-20 bg-white px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
       }`}
     >

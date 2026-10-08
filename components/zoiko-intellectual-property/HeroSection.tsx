@@ -1,14 +1,14 @@
-import { Link } from "lucide-react";
+import Link from "next/link";
 import Image from "next/image";
 
 const legalLinks = [
-  { label: "Terms", current: false },
-  { label: "Privacy", current: false },
-  { label: "Cookies", current: false },
-  { label: "Cookie settings", current: false },
-  { label: "Accessibility statement", current: false },
-  { label: "Regulatory disclosures", current: false },
-  { label: "Intellectual property", current: true },
+  { label: "Terms", href: "/terms-of-service", current: false },
+  { label: "Privacy", href: "/privacy-policy", current: false },
+  { label: "Cookies", href: "/cookie-policy", current: false },
+  { label: "Cookie settings", href: "/cookie-settings", current: false },
+  { label: "Accessibility statement", href: "/accessibility-statement", current: false },
+  { label: "Regulatory disclosures", href: "/regulatory-disclosures", current: false },
+  { label: "Intellectual property", href: "/zoiko-intellectual-property", current: true },
 ];
 
 export default function HeroSection() {
@@ -33,27 +33,23 @@ export default function HeroSection() {
           notices, and intellectual property information.
         </p>
         <div className="flex w-full flex-col gap-4 pt-4">
-          <button
-            type="button"
-            className="w-full rounded-md bg-[#5b5ff5] px-8 py-3 text-center font-['Inter'] text-base font-bold text-white"
+          <Link
+            href="#brand-notices"
+            className="w-full rounded-md bg-[#5b5ff5] px-8 py-3 text-center font-['Inter'] text-base font-bold text-white transition-colors hover:bg-[#484ce0]"
           >
             📋 Brand &amp; Content Notices
-          </button>
-          <Link href="#third-party-notices">
-            <button
-              type="button"
-              className="w-full rounded-md border-2 border-white px-8 py-3 text-center font-['Inter'] text-base font-bold text-white"
-            >
-              🔗 Third-Party Notices
-            </button>
           </Link>
-          <Link href="#permission-request">
-          <button
-            type="button"
-            className="w-full rounded-md bg-[#5b5ff5] px-8 py-3 text-center font-['Inter'] text-base font-bold text-white"
+          <Link
+            href="#third-party-notices"
+            className="w-full rounded-md border-2 border-white px-8 py-3 text-center font-['Inter'] text-base font-bold text-white transition-colors hover:bg-white/10"
+          >
+            🔗 Third-Party Notices
+          </Link>
+          <Link
+            href="#permission-request"
+            className="w-full rounded-md bg-[#5b5ff5] px-8 py-3 text-center font-['Inter'] text-base font-bold text-white transition-colors hover:bg-[#484ce0]"
           >
             ✉️ Request Permission
-          </button>
           </Link>
         </div>
       </div>
@@ -67,18 +63,19 @@ export default function HeroSection() {
             </span>
             <nav className="flex w-full flex-col pt-6">
               {legalLinks.map((link) => (
-                <span
+                <Link
                   key={link.label}
-                  className={`w-full py-[7.5px] font-['Inter'] text-[14.5px] ${
+                  href={link.href}
+                  className={`w-full py-[7.5px] font-['Inter'] text-[14.5px] transition-colors ${
                     link.current
                       ? "font-semibold text-white"
                       : link.label === "Privacy"
-                        ? "font-semibold text-[#9d97c4]"
-                        : "font-normal text-[#9d97c4]"
+                        ? "font-semibold text-[#9d97c4] hover:text-white"
+                        : "font-normal text-[#9d97c4] hover:text-white"
                   }`}
                 >
                   {link.label}
-                </span>
+                </Link>
               ))}
             </nav>
           </aside>
@@ -96,18 +93,18 @@ export default function HeroSection() {
             </p>
 
             <div className="flex w-full flex-wrap items-stretch gap-3 pt-3">
-              <button
-                type="button"
+              <Link
+                href="#third-party-notices"
                 className="inline-flex items-center rounded-full bg-[#2457ff] px-6 py-[13px] font-['Inter'] text-base font-bold text-white transition-colors hover:bg-[#1d4ed8]"
               >
                 Third-Party Notices
-              </button>
-              <button
-                type="button"
+              </Link>
+              <Link
+                href="#permission-request"
                 className="inline-flex items-center rounded-full border border-[#e4e2dc] bg-white px-6 py-[13px] font-['Inter'] text-[14.5px] font-semibold text-[#12131c] transition-colors hover:bg-[#f5f4f1]"
               >
                 Request Permission
-              </button>
+              </Link>
             </div>
 
             <div className="flex w-full max-w-[680px] flex-col gap-5 rounded-2xl border border-[#e4e2dc] px-6 py-[22px] sm:flex-row sm:items-start sm:justify-center">

@@ -11,7 +11,7 @@ export function TripHelp() {
   return (
     <section
       id="trip-help"
-      className="w-full bg-white px-6 py-16 sm:px-12 lg:px-16 xl:px-36"
+      className="w-full bg-white px-6 py-16 sm:px-12 lg:px-16 xl:px-36 scroll-mt-20"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 lg:flex-row lg:items-center lg:gap-14">
         <ScrollReveal className="flex flex-1 flex-col gap-5 pt-[3px]">
@@ -28,14 +28,14 @@ export function TripHelp() {
           </div>
           <div className="flex flex-wrap items-center gap-4 pt-3">
             <Link
-              href="/contact"
+              href="#"
               className="rounded-[999px] bg-blue-600 px-7 py-3.5 text-center text-base font-semibold text-white font-['Inter'] transition-colors hover:bg-blue-700"
             >
               Sign in
             </Link>
             <Link
               href="#report-issue"
-              className="text-sm font-semibold text-blue-600 underline font-['Inter']"
+              className="text-sm font-semibold text-blue-600 underline font-['Inter'] hover:text-blue-800 transition-colors"
             >
               Preview signed-in view
             </Link>
@@ -78,14 +78,13 @@ export function TripHelp() {
                   </div>
                 </div>
               </div>
-              <Link
-                href="/rider-support"
+              <button
                 className="shrink-0 px-4 py-2 bg-white rounded-[999px] inline-flex flex-col justify-center items-center transition-colors hover:bg-stone-200"
               >
                 <span className="text-center justify-center text-zinc-900 text-xs font-semibold font-['Inter']">
                   Get help
                 </span>
-              </Link>
+              </button>
             </div>
           ))}
         </ScrollReveal>

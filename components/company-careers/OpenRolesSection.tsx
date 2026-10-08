@@ -37,7 +37,7 @@ export default function OpenRolesSection() {
   return (
     <section
       id="open-roles"
-      className="w-full bg-[#f3f4f6] px-6 py-16 lg:bg-[#fbfcff] lg:px-[100px] lg:py-28"
+      className="w-full bg-[#f3f4f6] px-6 py-16 lg:bg-[#fbfcff] lg:px-[100px] lg:py-28 scroll-mt-20"
     >
       <div className="mx-auto flex w-full max-w-[1200px] flex-col items-start gap-8 lg:gap-12">
         <div className="flex w-full flex-col items-start gap-2 lg:flex-row lg:items-center lg:justify-between">
@@ -96,7 +96,7 @@ export default function OpenRolesSection() {
                 </div>
               </div>
               <Link
-                href="/company-careers"
+                href="/contact"
                 className="inline-flex w-full items-center justify-center rounded-lg bg-[#2563eb] px-8 py-4 text-center font-['Space_Grotesk'] text-[15.2px] font-semibold text-white transition-colors hover:bg-[#1d4ed8] lg:w-auto lg:shrink-0"
               >
                 View role

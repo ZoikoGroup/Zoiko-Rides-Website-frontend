@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function BeforeAndDuringRideSection() {
   return (
     <section className="w-full bg-[#0B1328] px-4 py-16 sm:px-6 sm:py-20 lg:px-12 xl:px-24">
@@ -72,9 +74,12 @@ export default function BeforeAndDuringRideSection() {
                 <span className="font-['Inter'] text-base font-bold text-red-400">
                   Immediate danger
                 </span>
-                <span className="inline-flex w-fit items-center rounded-full bg-[#C4362B] px-3.5 py-1.5 font-['Inter'] text-xs font-semibold text-white shadow-sm">
+                <Link
+                  href="/rider-safety"
+                  className="inline-flex w-fit items-center rounded-full bg-[#C4362B] px-3.5 py-1.5 font-['Inter'] text-xs font-semibold text-white shadow-sm transition-all hover:bg-red-700 hover:scale-105 active:scale-95"
+                >
                   Safety / SOS
-                </span>
+                </Link>
               </div>
 
               {/* Assistance need not met */}
@@ -82,9 +87,12 @@ export default function BeforeAndDuringRideSection() {
                 <span className="font-['Inter'] text-base font-bold text-white">
                   Assistance need not met, no danger
                 </span>
-                <span className="inline-flex w-fit items-center rounded-full border border-blue-700/50 bg-[#162C4E] px-3.5 py-1.5 font-['Inter'] text-xs font-semibold text-blue-200">
+                <Link
+                  href="/report-an-issue"
+                  className="inline-flex w-fit items-center rounded-full border border-blue-700/50 bg-[#162C4E] px-3.5 py-1.5 font-['Inter'] text-xs font-semibold text-blue-200 transition-all hover:bg-blue-900/60 hover:text-white"
+                >
                   Accessibility support
-                </span>
+                </Link>
               </div>
 
               {/* Route or pickup confusion */}
@@ -92,9 +100,12 @@ export default function BeforeAndDuringRideSection() {
                 <span className="font-['Inter'] text-base font-bold text-white">
                   Route or pickup confusion
                 </span>
-                <span className="inline-flex w-fit items-center rounded-full border border-blue-700/50 bg-[#162C4E] px-3.5 py-1.5 font-['Inter'] text-xs font-semibold text-blue-200">
+                <Link
+                  href="/rider-safety"
+                  className="inline-flex w-fit items-center rounded-full border border-blue-700/50 bg-[#162C4E] px-3.5 py-1.5 font-['Inter'] text-xs font-semibold text-blue-200 transition-all hover:bg-blue-900/60 hover:text-white"
+                >
                   Live trip support
-                </span>
+                </Link>
               </div>
 
               {/* Driver or vehicle doesn't match */}
@@ -102,9 +113,12 @@ export default function BeforeAndDuringRideSection() {
                 <span className="font-['Inter'] text-base font-bold text-white">
                   Driver or vehicle doesn’t match
                 </span>
-                <span className="inline-flex w-fit items-center rounded-full border border-blue-700/50 bg-[#162C4E] px-3.5 py-1.5 font-['Inter'] text-xs font-semibold text-blue-200">
+                <Link
+                  href="/book-manage-travel"
+                  className="inline-flex w-fit items-center rounded-full border border-blue-700/50 bg-[#162C4E] px-3.5 py-1.5 font-['Inter'] text-xs font-semibold text-blue-200 transition-all hover:bg-blue-900/60 hover:text-white"
+                >
                   Live trip view
-                </span>
+                </Link>
               </div>
 
               {/* General service concern */}
@@ -112,9 +126,12 @@ export default function BeforeAndDuringRideSection() {
                 <span className="font-['Inter'] text-base font-bold text-white">
                   General service concern
                 </span>
-                <span className="inline-flex w-fit items-center rounded-full border border-blue-700/50 bg-[#162C4E] px-3.5 py-1.5 font-['Inter'] text-xs font-semibold text-blue-200">
+                <Link
+                  href="/business-support"
+                  className="inline-flex w-fit items-center rounded-full border border-blue-700/50 bg-[#162C4E] px-3.5 py-1.5 font-['Inter'] text-xs font-semibold text-blue-200 transition-all hover:bg-blue-900/60 hover:text-white"
+                >
                   Non-emergency support
-                </span>
+                </Link>
               </div>
             </div>
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const recoveryCards = [
@@ -14,6 +15,7 @@ const recoveryCards = [
     ),
     title: "Payer & cost center",
     description: "Shown only when configured — never a hard-coded rate, discount or tax treatment.",
+    href: "/cost-billing-reporting",
   },
   {
     icon: (
@@ -95,23 +97,35 @@ export default function BillingChangesRecoverySection() {
 
         {/* 6 Cards Grid */}
         <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {recoveryCards.map((item, index) => (
-            <div
-              key={index}
-              className="flex flex-col justify-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm"
-            >
-              {item.icon}
+          {recoveryCards.map((item, index) => {
+            const cardEl = (
+              <div
+                key={index}
+                className="flex flex-col justify-start gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm"
+              >
+                {item.icon}
 
-              <div className="flex flex-col gap-1.5">
-                <h3 className="font-['Space_Grotesk'] text-sm font-bold text-gray-900 sm:text-base">
-                  {item.title}
-                </h3>
-                <p className="font-sans text-xs leading-relaxed text-slate-500">
-                  {item.description}
-                </p>
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="font-['Space_Grotesk'] text-sm font-bold text-gray-900 sm:text-base">
+                    {item.title}
+                  </h3>
+                  <p className="font-sans text-xs leading-relaxed text-slate-500">
+                    {item.description}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+
+            if (item.href) {
+              return (
+                <Link key={index} href={item.href} className="block transition-transform hover:-translate-y-0.5">
+                  {cardEl}
+                </Link>
+              );
+            }
+
+            return cardEl;
+          })}
         </div>
       </ScrollReveal>
     </section>

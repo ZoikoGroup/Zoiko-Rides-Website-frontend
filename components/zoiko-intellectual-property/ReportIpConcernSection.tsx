@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function ReportIpConcernSection() {
@@ -23,12 +24,12 @@ export default function ReportIpConcernSection() {
             Found trademark misuse, counterfeit content, or impersonation?
             Help us protect our brand.
           </p>
-          <button
-            type="button"
-            className="w-full rounded-md bg-white px-8 py-3 text-center font-['Inter'] text-base font-semibold text-[#d32f2f]"
+          <Link
+            href="/contact"
+            className="w-full rounded-md bg-white px-8 py-3 text-center font-['Inter'] text-base font-semibold text-[#d32f2f] transition-colors hover:bg-white/90"
           >
             Report Abuse →
-          </button>
+          </Link>
           <span className="pt-2 text-[48px] leading-none">🚨</span>
         </div>
       </ScrollReveal>

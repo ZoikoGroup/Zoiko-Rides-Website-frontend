@@ -44,7 +44,7 @@ export default function ReadyToScheduleBanner() {
           {/* Action Buttons */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/book-manage-travel"
+              href="/create-business-account"
               className="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-[#2457FF] px-8 py-3.5 font-['Inter'] text-base font-bold text-white shadow-lg transition-all duration-200 hover:bg-blue-700 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-zinc-900"
             >
               Open scheduled transport

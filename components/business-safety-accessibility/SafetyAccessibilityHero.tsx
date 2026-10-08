@@ -42,7 +42,7 @@ export default function SafetyAccessibilityHero({
               Find what you need
             </button>
             <Link
-              href="/book-manage-travel"
+              href="/create-business-account"
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#D1D5DB] bg-white px-7 py-3 text-base font-semibold text-[#0B1528] transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300"
             >
               <span>Add assistance needs</span>

@@ -9,7 +9,7 @@ const exceptionCards = [
     description:
       "The ride isn’t fully confirmed yet. Check its current status after signing in.",
     linkText: "Check your schedule",
-    href: "/book-manage-travel",
+    href: "/create-business-account",
     isRed: false,
   },
   {
@@ -17,7 +17,7 @@ const exceptionCards = [
     description:
       "A different driver or vehicle may take over. Your schedule shows the current details.",
     linkText: "View your ride",
-    href: "/book-manage-travel",
+    href: "/create-business-account",
     isRed: false,
   },
   {
@@ -33,7 +33,7 @@ const exceptionCards = [
     description:
       "See your rebooking options. The original booking record is kept.",
     linkText: "Rebooking guidance",
-    href: "/book-manage-travel",
+    href: "/policies-approvals",
     isRed: false,
   },
   {

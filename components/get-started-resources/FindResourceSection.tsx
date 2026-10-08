@@ -50,6 +50,7 @@ const allResources: ResourceItem[] = [
     audience: "Business admin",
     category: "Account",
     actionText: "Sign in",
+    href: "/create-business-account",
   },
   {
     id: "4",
@@ -105,6 +106,7 @@ const allResources: ResourceItem[] = [
     audience: "Business admin",
     category: "Travelers",
     actionText: "Sign in",
+    href: "/create-business-account",
   },
   {
     id: "9",
@@ -247,7 +249,7 @@ export default function FindResourceSection({
     <section
       id="find-resource"
       ref={sectionRef}
-      className={`w-full bg-white px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`w-full scroll-mt-20 bg-white px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
       }`}
     >

@@ -4,7 +4,8 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 export function StillStuckCta() {
   return (
     <section
-      className="w-full overflow-hidden bg-[#12131C] py-20 bg-cover bg-center bg-no-repeat"
+      id="still-stuck"
+      className="w-full overflow-hidden bg-[#12131C] py-20 bg-cover bg-center bg-no-repeat scroll-mt-20"
       style={{
         backgroundImage: "url('/images/help-centre/Section - 13 STILL NEED A HAND.png')",
       }}
@@ -32,7 +33,7 @@ export function StillStuckCta() {
               Contact support
             </Link>
             <Link
-              href="/business-overview"
+            href="#"
               className="rounded-[999px] border border-white/40 px-6 py-3 text-base font-semibold text-white font-['Inter'] transition-colors hover:bg-white/10"
             >
               Business sign in

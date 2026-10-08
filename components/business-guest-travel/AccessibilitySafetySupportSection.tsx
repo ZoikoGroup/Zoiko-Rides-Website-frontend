@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 export default function AccessibilitySafetySupportSection() {
@@ -55,6 +56,16 @@ export default function AccessibilitySafetySupportSection() {
                   Additional time at pickup
                 </span>
               </div>
+
+              <div className="mt-6 pt-4 border-t border-white/10">
+                <Link
+                  href="/business-safety-accessibility"
+                  className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-blue-400 transition-colors hover:text-blue-300"
+                >
+                  <span>Explore accessibility features</span>
+                  <span>→</span>
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -77,6 +88,23 @@ export default function AccessibilitySafetySupportSection() {
                 <span className="rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 font-sans text-xs text-slate-200">
                   General support, separate queue
                 </span>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-4">
+                <Link
+                  href="/rider-safety"
+                  className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-red-400 transition-colors hover:text-red-300"
+                >
+                  <span>Safety guidance</span>
+                  <span>→</span>
+                </Link>
+                <Link
+                  href="/business-support"
+                  className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-blue-400 transition-colors hover:text-blue-300"
+                >
+                  <span>Support queue</span>
+                  <span>→</span>
+                </Link>
               </div>
             </div>
           </div>

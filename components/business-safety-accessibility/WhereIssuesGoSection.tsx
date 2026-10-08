@@ -8,13 +8,13 @@ const issueRoutes = [
     issue: "Assistance request wasn’t met",
     destination: "Accessibility issue report",
     isRed: false,
-    href: "/business-support",
+    href: "/report-an-issue",
   },
   {
     issue: "Vehicle didn’t match the need",
     destination: "Accessibility issue report",
     isRed: false,
-    href: "/business-support",
+    href: "/report-an-issue",
   },
   {
     issue: "Refused or canceled because of accessibility",
@@ -96,7 +96,7 @@ export default function WhereIssuesGoSection() {
         {/* Action Buttons */}
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
-            href="/business-support"
+            href="/report-an-issue"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#2457FF] px-7 py-3 text-base font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md"
           >
             Report an issue

@@ -86,7 +86,7 @@ export function HelpCentreFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="w-full bg-white py-28 px-6 sm:px-12 lg:px-16 xl:px-36">
+    <section id="faq" className="w-full bg-white py-28 px-6 sm:px-12 lg:px-16 xl:px-36 scroll-mt-20">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-16">
         <ScrollReveal className="flex max-w-[600px] flex-col items-center gap-3 pt-[3px] text-center">
           <p className="text-xs font-bold uppercase leading-5 tracking-wide text-blue-600 font-['Inter']">
