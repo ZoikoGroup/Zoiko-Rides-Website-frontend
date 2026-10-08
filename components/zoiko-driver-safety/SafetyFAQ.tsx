@@ -50,7 +50,7 @@ export default function SafetyFAQ() {
   };
 
   return (
-    <div className="w-full bg-[#F5F4F1] py-16 px-4 md:px-8 flex justify-center font-sans">
+    <div id="safety-faq" className="w-full bg-[#F5F4F1] py-16 px-4 md:px-8 flex justify-center font-sans scroll-mt-20">
       <div className="w-full max-w-6xl flex flex-col items-start">
         {/* Header Section */}
         <div className="mb-12 text-left">

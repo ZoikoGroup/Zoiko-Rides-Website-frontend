@@ -37,7 +37,7 @@ export default function LostItemFinalCtaSection() {
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center justify-center gap-4 pt-6">
               <Link
-                href="#step-2"
+                href="#step-1"
                 className="inline-flex items-center justify-center rounded-full bg-blue-600 px-7 py-3.5 font-['Inter'] text-base font-semibold text-white shadow-lg shadow-blue-600/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 active:translate-y-0"
               >
                 Report a lost item

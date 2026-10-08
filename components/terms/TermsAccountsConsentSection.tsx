@@ -48,7 +48,7 @@ export function TermsAccountsConsentSection() {
               </span>
               <p className="mt-1 text-sm text-gray-600 font-['Inter'] leading-6">
                 Privacy consent is handled and versioned separately from Terms acceptance — it&apos;s never bundled with marketing consent.{" "}
-                <Link href="/privacy" className="text-blue-600 hover:underline font-semibold inline-flex items-center gap-1">
+                <Link href="/privacy-policy" className="text-blue-600 hover:underline font-semibold inline-flex items-center gap-1">
                   Read Privacy →
                 </Link>
               </p>

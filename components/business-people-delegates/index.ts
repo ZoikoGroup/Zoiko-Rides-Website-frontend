@@ -1,0 +1,10 @@
+export { default as PeopleDelegatesClient } from "./PeopleDelegatesClient";
+export { default as PeopleDelegatesHero } from "./PeopleDelegatesHero";
+export { default as WhatAreYouTryingToDoSection } from "./WhatAreYouTryingToDoSection";
+export { default as FourKindsOfPeopleSection } from "./FourKindsOfPeopleSection";
+export { default as DelegationRelationshipSection } from "./DelegationRelationshipSection";
+export { default as JoiningToLeavingSection } from "./JoiningToLeavingSection";
+export { default as ReadyToMakeChangeSection } from "./ReadyToMakeChangeSection";
+export { default as AccessPrinciplesSection } from "./AccessPrinciplesSection";
+export { default as OtherBusinessResourcesSection } from "./OtherBusinessResourcesSection";
+export { default as PeopleDelegatesFaqSection } from "./PeopleDelegatesFaqSection";

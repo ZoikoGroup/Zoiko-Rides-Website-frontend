@@ -9,14 +9,14 @@ const PROTECTION_CARDS = [
     description:
       "The canonical driver experience includes a dedicated Safety / SOS entry. Emergency processes and integrations are market-policy controlled.",
     linkText: "Explore Safety",
-    href: "/safety/driver-safety",
+    href: "/safety",
   },
   {
     title: "Account status",
     description:
       "The canonical Account Status surface shows your account context, restrictions, and decision basis. You can understand why any restrictions exist.",
     linkText: "Explore Account",
-    href: "/drive/account",
+    href: "/driver-resources-account",
   },
   {
     title: "Human review & appeal",

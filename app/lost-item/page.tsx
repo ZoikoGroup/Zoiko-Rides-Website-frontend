@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function LostItemPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white scroll-smooth">
       <LostItemHeroSection />
       <UnsafeIncidentBannerSection />
       <BeforeYouReportSection />

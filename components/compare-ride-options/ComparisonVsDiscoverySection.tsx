@@ -56,7 +56,7 @@ export function ComparisonVsDiscoverySection() {
 
               <div className="flex flex-wrap items-center gap-3">
                 <Link
-                  href="/ride/schedule"
+                  href="/schedule-a-ride"
                   className="px-6 py-3.5 rounded-full outline outline-1 outline-offset-[-1px] outline-zinc-900 text-zinc-900 text-base font-bold font-sans hover:bg-zinc-50 transition-colors inline-flex items-center"
                 >
                   Schedule a ride

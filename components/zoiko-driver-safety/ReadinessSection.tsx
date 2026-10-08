@@ -20,7 +20,7 @@ export default function ReadinessSection() {
   ];
 
   return (
-    <section className="bg-white w-full flex items-center justify-center px-6 lg:px-20 py-16">
+    <section id="readiness" className="bg-white w-full flex items-center justify-center px-6 lg:px-20 py-16 scroll-mt-20">
       <div className="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         {/* Left Content Area */}
         <div className="flex flex-col items-start text-left">

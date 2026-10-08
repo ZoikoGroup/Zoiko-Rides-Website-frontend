@@ -27,7 +27,7 @@ const FEATURES = [
 
 export function SafetyBuiltInSection() {
   return (
-    <section className="bg-white text-white">
+    <section className="bg-black text-white">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         {/* Heading + description — full width, no image */}
         <ScrollReveal>

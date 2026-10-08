@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RideHelpPage() {
   return (
-    <main>
+    <main className="scroll-smooth">
       <HelpCentreHero />
       <SafetyBanner />
       <HelpCategories />

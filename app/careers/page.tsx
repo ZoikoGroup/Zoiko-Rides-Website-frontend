@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function CompanyCareersPage() {
   return (
-    <main className="w-full overflow-hidden">
+    <main className="w-full overflow-hidden scroll-smooth">
       <HeroSection />
       <WhyWorkHereSection />
       <RecruitmentProcessSection />

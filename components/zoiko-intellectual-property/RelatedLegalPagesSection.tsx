@@ -1,4 +1,5 @@
-  import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import Link from "next/link";
+import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const pages = [
   {
@@ -7,12 +8,14 @@ const pages = [
     description:
       "Complete terms governing use of Zoiko Rides platform and services.",
     cta: "Read Terms →",
+    href: "/terms-of-service",
   },
   {
     emoji: "🔒",
     title: "Privacy Policy",
     description: "How we collect, use, and protect your personal data.",
     cta: "Read Privacy Policy →",
+    href: "/privacy-policy",
   },
   {
     emoji: "🍪",
@@ -20,6 +23,7 @@ const pages = [
     description:
       "Information about cookies and tracking technologies we use.",
     cta: "Read Cookie Policy →",
+    href: "/cookie-policy",
   },
   {
     emoji: "♿",
@@ -27,18 +31,21 @@ const pages = [
     description:
       "Our commitment to digital accessibility and WCAG compliance.",
     cta: "Read Statement →",
+    href: "/accessibility-statement",
   },
   {
     emoji: "⚖️",
     title: "Regulatory Disclosures",
     description: "Required regulatory notices and compliance information.",
     cta: "View Disclosures →",
+    href: "/regulatory-disclosures",
   },
   {
     emoji: "🤝",
     title: "Partnership Terms",
     description: "Terms for business partners and integration agreements.",
     cta: "View Partnership Terms →",
+    href: "/terms-of-service",
   },
 ];
 
@@ -61,9 +68,10 @@ export default function RelatedLegalPagesSection() {
         </div>
         <div className="flex w-full flex-col gap-6">
           {pages.map((page) => (
-            <div
+            <Link
               key={page.title}
-              className="w-full rounded-lg border border-[#e8e8e8] p-6 text-center"
+              href={page.href}
+              className="w-full rounded-lg border border-[#e8e8e8] p-6 text-center transition-shadow hover:shadow-md block"
             >
               <h3 className="font-['Inter'] text-[18.7px] font-bold text-[#1a1a1a]">
                 {page.emoji} {page.title}
@@ -74,7 +82,7 @@ export default function RelatedLegalPagesSection() {
               <span className="mt-2 inline-block font-['Inter'] text-base font-semibold text-[#5b5ff5]">
                 {page.cta}
               </span>
-            </div>
+            </Link>
           ))}
         </div>
       </ScrollReveal>

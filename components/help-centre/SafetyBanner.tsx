@@ -42,7 +42,7 @@ export function SafetyBanner() {
           href="/report-an-issue"
           className="flex shrink-0 items-center gap-2 rounded-[999px] bg-orange-500 px-7 py-3.5 text-base font-bold text-white font-['Inter'] transition-colors hover:bg-orange-600"
         >
-           <span>Get safety help</span>
+          <span>Get safety help</span>
           <ArrowRight className="size-4" />
         </Link>
       </div>

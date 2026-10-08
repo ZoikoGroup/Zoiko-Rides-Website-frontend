@@ -54,7 +54,10 @@ const workAreas: WorkArea[] = [
 
 export default function WhyWorkHereSection() {
   return (
-    <section className="w-full px-6 py-16 lg:px-[140px] lg:py-[84px]">
+    <section
+      id="explore-careers"
+      className="w-full px-6 py-16 lg:px-[140px] lg:py-[84px] scroll-mt-20"
+    >
       <div className="mx-auto flex w-full max-w-[1200px] flex-col items-start gap-8 lg:items-center lg:gap-12">
         <div className="flex flex-col items-start gap-2 lg:items-center">
           <h2 className="text-left font-['Space_Grotesk'] text-[32px] leading-[51.2px] font-bold text-[#1f2937] lg:text-center lg:text-[40px] lg:leading-[64px]">

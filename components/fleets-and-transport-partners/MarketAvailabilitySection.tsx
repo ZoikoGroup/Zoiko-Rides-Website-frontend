@@ -18,7 +18,7 @@ const STATUS_CARDS = [
     title: "Review Only",
     description: "New applications are not being accepted at this time",
     cta: "Contact Partnerships \u2192",
-    href: "/fleet-enquiries",
+    href: "/fleet-contact-partnership",
   },
   {
     badge: "Paused",
@@ -26,7 +26,7 @@ const STATUS_CARDS = [
     title: "Acquisition Paused",
     description: "Partnership acquisition is temporarily paused in your market",
     cta: "Notify Me \u2192",
-    href: "/contact",
+    href: "/fleets-notify-me",
   },
   {
     badge: "Unavailable",
@@ -34,7 +34,7 @@ const STATUS_CARDS = [
     title: "Unsupported Market",
     description: "Partnerships not available in this jurisdiction at this time",
     cta: "Learn More \u2192",
-    href: "/fleet-and-partner-requirements",
+    href: "/fleets-learn-more",
   },
 ];
 

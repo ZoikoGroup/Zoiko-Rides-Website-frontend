@@ -8,12 +8,12 @@ const tasks = [
   {
     title: "Scheduled travel",
     description: "Recurring and future rides.",
-    href: "/schedule-ride",
+    href: "/business-scheduled-travel",
   },
   {
     title: "People & delegates",
     description: "Who can book for whom.",
-    href: "/business-employee-travel",
+    href: "/business-people-delegates",
   },
   {
     title: "Costs, billing & reporting",
@@ -23,7 +23,7 @@ const tasks = [
   {
     title: "Safety & accessibility",
     description: "Assistance needs and ride safety.",
-    href: "/safety-overview",
+    href: "/business-safety-accessibility",
   },
 ];
 

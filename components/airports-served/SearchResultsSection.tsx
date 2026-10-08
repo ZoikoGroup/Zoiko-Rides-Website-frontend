@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const CARDS = [
@@ -12,8 +13,8 @@ const CARDS = [
     scope:
       "Scope: standard rideshare pickup only. Accessible vehicles and every product type may not be available for this airport.",
     actions: [
-      { label: "Airport rides", variant: "outline" as const },
-      { label: "Schedule a ride", variant: "filled" as const },
+      { label: "Airport rides", variant: "outline" as const, href: "/airport-rides" },
+      { label: "Schedule a ride", variant: "filled" as const, href: "/schedule-ride" },
     ],
   },
   {
@@ -24,7 +25,7 @@ const CARDS = [
     statusColor: "#B4790A",
     scope:
       "Scope: arrivals pickup only, curbside zone B. Departure drop-off is not currently published for this airport.",
-    actions: [{ label: "Check ride options", variant: "outline" as const }],
+    actions: [{ label: "Check ride options", variant: "outline" as const, href: "/ride-options" }],
   },
   {
     code: "—",
@@ -33,13 +34,13 @@ const CARDS = [
     status: "— Not listed",
     statusColor: "#4B5468",
     scope: "We can't confirm this airport from the published directory.",
-    actions: [{ label: "Airport rides", variant: "outline" as const }],
+    actions: [{ label: "Airport rides", variant: "outline" as const, href: "/airport-rides" }],
   },
 ];
 
 export function SearchResultsSection() {
   return (
-    <section className="bg-white px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-20 xl:px-[140px]">
+    <section id="search-results" className="bg-white px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-20 xl:px-[140px]">
       <div className="mx-auto flex max-w-[1160px] flex-col gap-5">
         <ScrollReveal className="flex items-end justify-between gap-6 lg:flex-col lg:items-start lg:gap-3">
           <div className="flex w-[34%] shrink-0 flex-col gap-2 lg:w-auto lg:gap-3">
@@ -88,21 +89,21 @@ export function SearchResultsSection() {
                 <div className="flex shrink-0 gap-2.5">
                   {card.actions.map((action) =>
                     action.variant === "filled" ? (
-                      <button
+                      <Link
                         key={action.label}
-                        type="button"
+                        href={action.href}
                         className="whitespace-nowrap rounded-full bg-[#2F5BFF] px-[22px] py-[11px] text-sm font-semibold font-heading text-white transition-colors hover:bg-[#2449d6]"
                       >
                         {action.label}
-                      </button>
+                      </Link>
                     ) : (
-                      <button
+                      <Link
                         key={action.label}
-                        type="button"
+                        href={action.href}
                         className="whitespace-nowrap rounded-full border border-[#0E1320] px-[22px] py-[11px] text-sm font-semibold font-heading text-[#0E1320] transition-colors hover:bg-[#0E1320] hover:text-white"
                       >
                         {action.label}
-                      </button>
+                      </Link>
                     )
                   )}
                 </div>

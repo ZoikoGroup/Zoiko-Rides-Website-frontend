@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 
 const ROADMAP_STEPS = [
@@ -79,12 +81,19 @@ export function FleetWhatHappensNextSection() {
 
           {/* Important Callout */}
           <ScrollReveal delay={0.2} className="w-full">
-            <div className="w-full bg-[#F8FAFC] rounded-2xl p-6 sm:p-8 border border-slate-100">
+            <div className="w-full bg-[#F8FAFC] rounded-2xl p-6 sm:p-8 border border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <p className="text-sm sm:text-base font-normal text-[#64748B] font-sans leading-relaxed">
                 <strong className="font-bold text-[#0F172A]">Important:</strong> Each step depends
                 on market policy, contract readiness and integration compliance. Approval and
                 enablement remain conditional and subject to onboarding review.
               </p>
+              <Link
+                href="/fleet-enquiries"
+                className="shrink-0 h-11 px-6 py-2.5 bg-[#245DFF] hover:bg-blue-600 active:bg-blue-700 text-white rounded-xl text-sm font-bold font-heading inline-flex items-center justify-center gap-2 transition-all duration-200 shadow-sm"
+              >
+                <span>Start Step 1: Enquire</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </ScrollReveal>
         </div>

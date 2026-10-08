@@ -17,7 +17,7 @@ const destinations: Destination[] = [
     title: "Newsroom",
     description:
       "Read the latest news, announcements, and updates about Zoiko Rides.",
-    href: "/about-us",
+    href: "/newsroom",
   },
   {
     title: "Contact",

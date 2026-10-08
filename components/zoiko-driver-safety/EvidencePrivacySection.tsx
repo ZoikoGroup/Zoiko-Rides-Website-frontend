@@ -25,7 +25,7 @@ export default function EvidencePrivacySection() {
   ];
 
   return (
-    <div className="w-full bg-[#F5F4F1] py-16 px-4 md:px-8 flex justify-center font-sans">
+    <div id="evidence-privacy" className="w-full bg-[#F5F4F1] py-16 px-4 md:px-8 flex justify-center font-sans scroll-mt-20">
       <div className="w-full max-w-6xl flex flex-col items-start">
         {/* Header Section */}
         <div className="mb-10 text-left">

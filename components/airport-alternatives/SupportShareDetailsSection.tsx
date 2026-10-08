@@ -119,19 +119,12 @@ export function SupportShareDetailsSection() {
                   disabled={isSending || isSent}
                   className="h-12 px-7 bg-[#2457FF] hover:bg-blue-600 active:bg-blue-700 disabled:bg-emerald-600 text-white rounded-full text-sm sm:text-base font-semibold font-sans inline-flex items-center justify-center gap-2 transition-all duration-200 shadow-md shadow-blue-600/20 cursor-pointer"
                 >
-                  {isSending ? (
-                    "Sending to Support..."
-                  ) : isSent ? (
-                    <>
-                      <Check className="w-4 h-4 stroke-[2.5]" />
-                      Request Sent
-                    </>
-                  ) : (
-                    <>
+               
+                 
                       Send to Rider Support
                       <Send className="w-4 h-4" />
-                    </>
-                  )}
+                    
+                  
                 </button>
 
                 <span className="text-xs font-normal font-sans text-neutral-400">

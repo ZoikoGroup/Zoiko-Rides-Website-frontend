@@ -62,7 +62,7 @@ const issueList: IssueItem[] = [
       "Your records and ours don’t agree. The reconciliation process compares them properly.",
     handledBy: "Reconciliation process",
     btnText: "Start reconciliation",
-    btnHref: "/business-solutions",
+    btnHref: "/business-support",
   },
   {
     id: "report-figure",
@@ -108,7 +108,7 @@ export default function FindRightPlaceSection() {
     <section
       id="find-right-place"
       ref={sectionRef}
-      className={`w-full bg-[#F5F5F7] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`w-full scroll-mt-20 bg-[#F5F5F7] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
       }`}
     >

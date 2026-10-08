@@ -9,6 +9,7 @@ interface MatrixRow {
   meaning: string;
   where: string;
   whereType?: "blue" | "orange";
+  whereHref?: string;
 }
 
 interface BottomChip {
@@ -42,12 +43,14 @@ const tabsData: TabData[] = [
           "A trip’s price isn’t the same as how it’s allocated to a cost center or shown on your balance.",
         where: "Your statement",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Adjustments",
         meaning: "A change creates a new record. The original stays.",
         where: "Billing & statements",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Taxes and fees",
@@ -55,6 +58,7 @@ const tabsData: TabData[] = [
           "Shown on the statement or receipt itself. They vary by market.",
         where: "Your statement",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Currency",
@@ -62,12 +66,14 @@ const tabsData: TabData[] = [
           "Each document’s currency follows its market and billing entity. Nothing is silently converted.",
         where: "Billing & statements",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Disputes",
         meaning: "Depends on what’s wrong.",
         where: "Discrepancy guide",
         whereType: "orange",
+        whereHref: "#find-right-place",
       },
     ],
     chips: [
@@ -75,13 +81,13 @@ const tabsData: TabData[] = [
         type: "Glossary",
         title: "Business finance terms",
         status: "Current",
-        href: "/business-solutions",
+        href: "#financial-records",
       },
       {
         type: "Guide",
         title: "Trip price, posting, statement and report",
         status: "Current",
-        href: "/business-solutions",
+        href: "#financial-records",
       },
     ],
   },
@@ -98,30 +104,35 @@ const tabsData: TabData[] = [
           "A way to allocate costs within your organization, where supported.",
         where: "Cost centers & budgets",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Budget",
         meaning: "A way to monitor or control spending, where supported.",
         where: "Cost centers & budgets",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Billing entity",
         meaning: "The organization details used for billing.",
         where: "Billing entities",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Travel policy",
         meaning: "Decides who can book and at whose cost.",
         where: "Policies & approvals",
         whereType: "orange",
+        whereHref: "/policies-approvals",
       },
       {
         topic: "Set up or change",
         meaning: "Always in your signed-in cost tools.",
         where: "Cost centers & budgets",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
     ],
     chips: [
@@ -129,13 +140,13 @@ const tabsData: TabData[] = [
         type: "Guide",
         title: "Setting up cost centers",
         status: "Current",
-        href: "/business-solutions",
+        href: "/create-business-account",
       },
       {
         type: "Explainer",
         title: "How policy and cost centers connect",
         status: "Current",
-        href: "/business-solutions",
+        href: "/policies-approvals",
       },
     ],
   },
@@ -150,18 +161,21 @@ const tabsData: TabData[] = [
         meaning: "Authorized users find them in billing.",
         where: "Billing & statements",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Line items",
         meaning: "Use the labels and glossary on the document itself.",
         where: "Your statement",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Billing period",
         meaning: "Shown on the statement where it applies.",
         where: "Your statement",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Who issues and who pays",
@@ -169,12 +183,14 @@ const tabsData: TabData[] = [
           "Set by commercial agreements, not by your org structure.",
         where: "Billing & statements",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Download",
         meaning: "Available formats are shown in billing.",
         where: "Billing & statements",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Something’s wrong",
@@ -182,6 +198,7 @@ const tabsData: TabData[] = [
           "Raise it with billing support. Documents aren’t edited here.",
         where: "Business support",
         whereType: "orange",
+        whereHref: "/business-support",
       },
     ],
     chips: [
@@ -189,13 +206,13 @@ const tabsData: TabData[] = [
         type: "Statement help",
         title: "Reading your business statement",
         status: "Current",
-        href: "/business-solutions",
+        href: "#financial-records",
       },
       {
         type: "Glossary",
         title: "Statement terms explained",
         status: "Current",
-        href: "/business-solutions",
+        href: "#financial-records",
       },
     ],
   },
@@ -212,18 +229,21 @@ const tabsData: TabData[] = [
         meaning: "See how and when your organization travels.",
         where: "Reports",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Spend analysis",
         meaning: "A summary view. Not your ledger balance.",
         where: "Reports",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Policy monitoring",
         meaning: "Uses current, approved definitions.",
         where: "Reports",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Breakdowns",
@@ -231,12 +251,14 @@ const tabsData: TabData[] = [
           "By traveler, guest or scheduled ride, where the report offers it.",
         where: "Reports",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Data freshness",
         meaning: "Each report shows when it was last refreshed.",
         where: "Reports",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Fixing issues",
@@ -244,6 +266,7 @@ const tabsData: TabData[] = [
           "Reports can flag problems. Fixes happen in the right tool.",
         where: "Owning product area",
         whereType: "orange",
+        whereHref: "/business-support",
       },
     ],
     chips: [
@@ -251,13 +274,13 @@ const tabsData: TabData[] = [
         type: "Reporting help",
         title: "Choosing the right report",
         status: "Current",
-        href: "/business-solutions",
+        href: "#finance-tools",
       },
       {
         type: "Explainer",
         title: "Why reports can differ from statements",
         status: "Current",
-        href: "/business-solutions",
+        href: "#financial-records",
       },
     ],
   },
@@ -272,6 +295,7 @@ const tabsData: TabData[] = [
         meaning: "Formats and scopes are listed in billing.",
         where: "Billing & statements",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Why reconcile",
@@ -279,6 +303,7 @@ const tabsData: TabData[] = [
           "To check our documents against your accounting and payment records.",
         where: "Your statement",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "A mismatch",
@@ -286,18 +311,21 @@ const tabsData: TabData[] = [
           "Goes to the reconciliation process. Values are never netted or edited.",
         where: "Discrepancy guide",
         whereType: "orange",
+        whereHref: "#find-right-place",
       },
       {
         topic: "Accounting software",
         meaning: "Ask support which integrations are available.",
         where: "Business support",
         whereType: "orange",
+        whereHref: "/business-support",
       },
       {
         topic: "Records",
         meaning: "Exports and corrections keep their version history.",
         where: "Billing & statements",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
     ],
     chips: [
@@ -305,13 +333,13 @@ const tabsData: TabData[] = [
         type: "Checklist",
         title: "Monthly reconciliation checklist",
         status: "Current",
-        href: "/business-solutions",
+        href: "#find-right-place",
       },
       {
         type: "Guide",
         title: "Exporting billing data",
         status: "Current",
-        href: "/business-solutions",
+        href: "/create-business-account",
       },
     ],
   },
@@ -330,36 +358,42 @@ const tabsData: TabData[] = [
         meaning: "Check the booking or receipt, then contact support.",
         where: "Booking & receipt",
         whereType: "blue",
+        whereHref: "/book-manage-travel",
       },
       {
         topic: "Wrong cost center",
         meaning: "Fix it in your cost tools.",
         where: "Cost centers & budgets",
         whereType: "blue",
+        whereHref: "/create-business-account",
       },
       {
         topic: "Statement or invoice",
         meaning: "Billing support.",
         where: "Business support",
         whereType: "orange",
+        whereHref: "/business-support",
       },
       {
         topic: "Payment, refund or chargeback",
         meaning: "Payments and finance support.",
         where: "Finance support",
         whereType: "orange",
+        whereHref: "/business-support",
       },
       {
         topic: "Our records vs yours",
         meaning: "The reconciliation process.",
         where: "Reconciliation",
         whereType: "orange",
+        whereHref: "#find-right-place",
       },
       {
         topic: "Report figure",
         meaning: "Reporting support. Check the statement first.",
         where: "Reporting support",
         whereType: "orange",
+        whereHref: "/business-support",
       },
     ],
     chips: [
@@ -373,7 +407,7 @@ const tabsData: TabData[] = [
         type: "Guide",
         title: "When figures don’t match",
         status: "Current",
-        href: "/business-solutions",
+        href: "#find-right-place",
       },
     ],
   },
@@ -408,7 +442,7 @@ export default function UnderstandOrResolveSection() {
     <section
       id="understand-resolve"
       ref={sectionRef}
-      className={`w-full bg-[#F5F5F7] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
+      className={`w-full scroll-mt-20 bg-[#F5F5F7] px-5 py-16 transition-all duration-1000 ease-out sm:px-8 md:px-10 lg:px-12 lg:py-20 xl:px-0 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
       }`}
     >
@@ -504,15 +538,28 @@ export default function UnderstandOrResolveSection() {
                       {row.meaning}
                     </span>
                     <div>
-                      <span
-                        className={`inline-block rounded-full px-3 py-1 font-['Inter'] text-xs font-semibold ${
-                          row.whereType === "orange"
-                            ? "bg-amber-100 text-amber-800"
-                            : "bg-[#0B1528] text-white"
-                        }`}
-                      >
-                        {row.where}
-                      </span>
+                      {row.whereHref ? (
+                        <Link
+                          href={row.whereHref}
+                          className={`inline-block rounded-full px-3 py-1 font-['Inter'] text-xs font-semibold transition-transform hover:scale-105 active:scale-95 ${
+                            row.whereType === "orange"
+                              ? "bg-amber-100 text-amber-800 hover:bg-amber-200"
+                              : "bg-[#0B1528] text-white hover:bg-blue-900"
+                          }`}
+                        >
+                          {row.where}
+                        </Link>
+                      ) : (
+                        <span
+                          className={`inline-block rounded-full px-3 py-1 font-['Inter'] text-xs font-semibold ${
+                            row.whereType === "orange"
+                              ? "bg-amber-100 text-amber-800"
+                              : "bg-[#0B1528] text-white"
+                          }`}
+                        >
+                          {row.where}
+                        </span>
+                      )}
                     </div>
                   </div>
                 ))}

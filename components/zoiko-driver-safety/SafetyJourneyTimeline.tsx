@@ -1,17 +1,18 @@
 import React from "react";
+import Link from "next/link";
 import { AlertCircle } from "lucide-react";
 
 export default function SafetyJourneyTimeline() {
   const steps = [
-    { label: "Before", icon: "1", type: "number", active: false },
-    { label: "During a trip", icon: "2", type: "number", active: false },
-    { label: "Emergency", icon: "!", type: "alert", active: true },
-    { label: "Report", icon: "3", type: "number", active: false },
-    { label: "Follow-up", icon: "4", type: "number", active: false },
+    { label: "Before", icon: "1", type: "number", active: false, href: "#readiness" },
+    { label: "During a trip", icon: "2", type: "number", active: false, href: "#active-trip-safety" },
+    { label: "Emergency", icon: "!", type: "alert", active: true, href: "#emergency-flow" },
+    { label: "Report", icon: "3", type: "number", active: false, href: "#report-incident" },
+    { label: "Follow-up", icon: "4", type: "number", active: false, href: "#after-reporting" },
   ];
 
   return (
-    <section className="bg-[#F5F4F1] w-full flex items-center justify-center px-6 lg:px-20 py-16">
+    <section id="safety-journey" className="bg-[#F5F4F1] w-full flex items-center justify-center px-6 lg:px-20 py-16 scroll-mt-20">
       <div className="max-w-6xl w-full flex flex-col items-start">
         {/* Header */}
         <div className="mb-14 text-left">
@@ -29,15 +30,16 @@ export default function SafetyJourneyTimeline() {
           <div className="absolute top-[42%] left-12 right-12 h-[2px] bg-[#e5e7eb] -translate-y-1/2 z-0 hidden sm:block" />
 
           {steps.map((step, index) => (
-            <div
+            <Link
               key={index}
-              className="relative z-10 flex flex-col items-center bg-[#F5F4F1] px-2"
+              href={step.href}
+              className="relative z-10 flex flex-col items-center bg-[#F5F4F1] px-2 group transition-transform hover:-translate-y-0.5"
             >
               <div
-                className={`w-12 h-12 rounded-full flex items-center justify-center font-medium text-sm shadow-sm transition-all ${
+                className={`w-12 h-12 rounded-full flex items-center justify-center font-medium text-sm shadow-sm transition-all group-hover:scale-105 ${
                   step.active
                     ? "bg-[#fef3c7] text-[#d97706] border border-[#f59e0b]"
-                    : "bg-white text-[#2563eb] border border-[#2563eb]"
+                    : "bg-white text-[#2563eb] border border-[#2563eb] group-hover:bg-blue-50"
                 }`}
               >
                 {step.type === "alert" ? (
@@ -46,10 +48,10 @@ export default function SafetyJourneyTimeline() {
                   step.icon
                 )}
               </div>
-              <span className="mt-4 text-[#111827] text-sm font-medium text-center whitespace-nowrap">
+              <span className="mt-4 text-[#111827] text-sm font-medium text-center whitespace-nowrap group-hover:text-blue-600 transition-colors">
                 {step.label}
               </span>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

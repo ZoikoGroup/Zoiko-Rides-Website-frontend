@@ -178,11 +178,11 @@ export default function RideIssuesSection() {
               </p>
             </div>
             <Link
-            href="/business-solutions"
-            className="flex min-h-12  items-center justify-center rounded-full border border-gray-300 bg-white px-8 py-2 font-['Inter'] text-sm font-semibold text-[#0B1528] shadow-sm transition-all duration-200 hover:border-gray-400 hover:bg-gray-50 "
-          >
-            Policies &amp; approvals
-          </Link>
+              href="/policies-approvals"
+              className="flex min-h-12 items-center justify-center rounded-full border border-gray-300 bg-white px-8 py-2 font-['Inter'] text-sm font-semibold text-[#0B1528] shadow-sm transition-all duration-200 hover:border-gray-400 hover:bg-gray-50"
+            >
+              Policies &amp; approvals
+            </Link>
           </div>
 
           
