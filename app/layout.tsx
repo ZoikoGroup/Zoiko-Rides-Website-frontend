@@ -19,9 +19,6 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Ride-Hailing, Scheduled & Airport Rides | Zoiko Rides",
   description: "Your ride, right when you need it.",
-  verification: {
-    google: "2S8GNgYHCXNCMEVpHF9c_t_5DahHUW9qLxOPIlPltiE",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
