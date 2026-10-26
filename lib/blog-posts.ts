@@ -6,6 +6,7 @@ export type BlogPostMeta = {
   description: string;
   excerpt: string;
   category: string;
+  coverImage: string;
   dateISO: string;
   dateDisplay: string;
   readTime: string;
@@ -21,6 +22,7 @@ export const BLOG_POSTS: BlogPostMeta[] = [
     excerpt:
       "Ride-hailing services are transforming urban transportation in 2027 by making everyday travel more convenient, flexible, and accessible — from advance scheduling to airport transfers and driver opportunities.",
     category: "Urban Mobility",
+    coverImage: "/images/newsroom/Happy passengers in a ride.png",
     dateISO: "2026-10-21",
     dateDisplay: "October 21, 2026",
     readTime: "9 min read",

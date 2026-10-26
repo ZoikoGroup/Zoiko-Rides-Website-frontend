@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { PostHero, BlogFinalCta } from "@/components/blog";
@@ -97,6 +98,19 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
         dateDisplay={post.dateDisplay}
         readTime={post.readTime}
       />
+
+      <div className="mx-auto max-w-3xl px-6 pt-10 sm:px-0">
+        <div className="relative h-56 w-full overflow-hidden rounded-2xl shadow-sm sm:h-80">
+          <Image
+            src={post.coverImage}
+            alt={post.title}
+            fill
+            priority
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 768px"
+          />
+        </div>
+      </div>
 
       <div className="px-6 py-14 sm:px-12 sm:py-16 lg:px-20 xl:px-36">
         <Content />

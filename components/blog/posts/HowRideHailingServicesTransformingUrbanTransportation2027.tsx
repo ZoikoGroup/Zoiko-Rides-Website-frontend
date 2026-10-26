@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 
@@ -109,6 +110,19 @@ function ArticleTable({
         </tbody>
       </table>
     </div>
+  );
+}
+
+function ArticleImage({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+  return (
+    <figure className="mt-6">
+      <div className="relative h-56 w-full overflow-hidden rounded-2xl sm:h-72">
+        <Image src={src} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 768px" />
+      </div>
+      {caption && (
+        <figcaption className="mt-2 text-center text-sm text-brand-navy/50">{caption}</figcaption>
+      )}
+    </figure>
   );
 }
 
@@ -346,6 +360,11 @@ export function HowRideHailingServicesTransformingUrbanTransportation2027() {
       </P>
 
       <H2>5. Simplifying Airport Transportation</H2>
+      <ArticleImage
+        src="/images/airport-alternatives/Two travelers with suitcases meeting their ride at the airport curb.png"
+        alt="Travelers with suitcases meeting their ride at the airport curb"
+        caption="A dedicated airport pickup can simplify one of the most time-sensitive parts of a trip."
+      />
       <P>
         Airport journeys often require more planning than ordinary trips. Travellers must consider
         flight departure times, luggage, traffic conditions, terminal locations, and the
@@ -402,6 +421,11 @@ export function HowRideHailingServicesTransformingUrbanTransportation2027() {
       </P>
 
       <H2>6. Creating Flexible Opportunities for Ride-Hailing Drivers</H2>
+      <ArticleImage
+        src="/images/driver-resource-driver-app/Driver using the Zoiko Rides.png"
+        alt="Driver using the Zoiko Rides app"
+        caption="Digital platforms give eligible drivers access to booking opportunities without having to find every customer independently."
+      />
       <P>
         Ride-hailing services are not only changing the passenger experience. They are also
         creating alternative ways for drivers to connect with people who need transportation.
