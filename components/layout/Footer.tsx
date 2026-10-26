@@ -122,6 +122,7 @@ const COLUMNS: FooterColumn[] = [
       { label: "About", href: "/about-us" },
       { label: "Careers", href: "/careers" },
       { label: "Newsroom", href: "/newsroom" },
+      { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
       { label: "Group website", href: "https://zoikotech.com/" },
     ],
