@@ -1,0 +1,196 @@
+/**
+ * Rykko answer endpoint. One pipeline for every free-text question:
+ *
+ *   1. Safety gate (deterministic)           → { mode: "safety" }
+ *   2. AI layer, if enabled (Groq or Claude, see lib/rykko/llm.ts), answers from the approved
+ *      answers + retrieved passages and must quote its evidence; the verifier rejects any
+ *      unquoted fact or number                → { mode: "ai" }
+ *   3. Approved answer library (rule engine) → { mode: "rules" } (rendered in the browser)
+ *   4. Website / Doc 02 search, quoted verbatim with its page link → { mode: "source" }
+ *   5. Nothing reliable found                → { mode: "rules" } (honest "not sure" + help links)
+ *
+ * Every failure falls through to the next step, so the visitor always gets an answer that came
+ * from a source.
+ */
+import { z } from "zod";
+import { KNOWN_IDS, RYKKO_COMPACT_PROMPT, RYKKO_SYSTEM_PROMPT, passagesBlock } from "@/lib/rykko/ai-prompt";
+import { multiPartAnswers } from "@/lib/rykko/conversation";
+import { MAX_MESSAGE_LENGTH } from "@/lib/rykko/copy";
+import { resolve } from "@/lib/rykko/intents";
+import { KNOWLEDGE } from "@/lib/rykko/knowledge";
+import { LlmError, aiModel, aiProvider, generateAnswer, type ChatTurn, type Provider } from "@/lib/rykko/llm";
+import { pickSourcedPassage, specificTerms, terms, type Passage } from "@/lib/rykko/retrieval";
+import { isSafetyRisk, redactSensitive } from "@/lib/rykko/safety";
+import { liveStatus } from "@/lib/rykko/live";
+import { SOURCE_REGISTRY, getSearcher } from "@/lib/rykko/sources";
+import type { AiReply, RykkoLink } from "@/lib/rykko/types";
+import { fixBrand, verifyAnswer } from "@/lib/rykko/verify";
+
+export const dynamic = "force-dynamic";
+
+const MAX_HISTORY = 6;
+const RETRIEVE = 8;
+const RETRIEVE_COMPACT = 6;
+const RATE_LIMIT = { windowMs: 60_000, max: 20 };
+
+// Simple per-IP limiter. Per process only; use a shared store (e.g. Redis) if this runs on several servers.
+const hits = new Map<string, { count: number; reset: number }>();
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = hits.get(ip);
+  if (!entry || entry.reset < now) {
+    hits.set(ip, { count: 1, reset: now + RATE_LIMIT.windowMs });
+    if (hits.size > 5000) for (const [k, v] of hits) if (v.reset < now) hits.delete(k);
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_LIMIT.max;
+}
+
+const RequestSchema = z.object({
+  text: z.string().min(1).max(MAX_MESSAGE_LENGTH),
+  history: z
+    .array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().max(800) }))
+    .max(20)
+    .default([]),
+});
+
+const RULES: AiReply = { mode: "rules" };
+
+function linkFor(p: Passage): RykkoLink {
+  if (p.kind === "kb") return KNOWLEDGE.find((e) => e.id === p.id)?.links[0] ?? { label: "Help Center", href: "/help-center" };
+  if (p.kind === "page") return { label: p.title || "Open page", href: p.href };
+  return { label: "Help Center", href: "/help-center" };
+}
+
+/** Step 2: grounded, verified AI answer, or null to fall through. */
+async function aiAnswer(provider: Provider, question: string, history: ChatTurn[]): Promise<AiReply | null> {
+  const { searcher } = getSearcher();
+  // Claude: the whole approved library is in the (cached) system prompt, so retrieve the rest.
+  // Groq: token-limited, so send only the most relevant sources of every kind.
+  const compact = provider === "groq";
+  const retrieved = searcher
+    .search(question, RETRIEVE * 2)
+    .map((h) => h.passage)
+    .filter((p) => compact || p.kind !== "kb")
+    .slice(0, compact ? RETRIEVE_COMPACT : RETRIEVE);
+  const allowed = new Map<string, Passage>(retrieved.map((p) => [p.id, p]));
+  // The model may only cite what it was actually given (title + text, e.g. question + answer).
+  const sourceText = (id: string): string | undefined => {
+    const p = allowed.get(id);
+    if (p) return `${p.title}. ${p.text}`;
+    if (compact || !KNOWN_IDS.has(id)) return undefined;
+    const e = KNOWLEDGE.find((k) => k.id === id);
+    return e ? `${e.question} ${e.answer} ${(e.details ?? []).join(" ")}` : undefined;
+  };
+
+  const out = await generateAnswer(provider, compact ? RYKKO_COMPACT_PROMPT : RYKKO_SYSTEM_PROMPT, [
+    ...history,
+    { role: "user", content: `${passagesBlock(retrieved)}\n\nVisitor question: ${question}` },
+  ]);
+  if (!out || !out.grounded) return null;
+  // Models sometimes misspell the brand ("Zoho Rides", "Zozo Rides"). Fix it before checking.
+  out.answer = fixBrand(out.answer);
+
+  // Approved answers' curated keywords count for the subject check ("laptop" → lost-item answer).
+  const aliases = (id: string) => KNOWLEDGE.find((e) => e.id === id)?.keywords.join(" ") ?? "";
+  const verdict = verifyAnswer(out.answer, out.evidence, sourceText, specificTerms(searcher, question), aliases);
+  if (!verdict.ok) {
+    console.warn(`[rykko] ${provider} answer rejected by verifier: ${verdict.reason}`);
+    return null;
+  }
+
+  const links = verdict.sourceIds
+    .map((id) => (KNOWN_IDS.has(id) ? KNOWLEDGE.find((e) => e.id === id)?.links[0] : linkFor(allowed.get(id)!)))
+    .filter((l): l is RykkoLink => Boolean(l))
+    .filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i)
+    .slice(0, 3);
+
+  return {
+    mode: "ai",
+    // Links come only from cited sources; strip any URL the model wrote anyway.
+    answer: out.answer.replace(/https?:\/\/\S+/g, "").trim().slice(0, 1400),
+    sourceIds: verdict.sourceIds.filter((id) => KNOWN_IDS.has(id)),
+    followUpIds: out.follow_up_ids.filter((id) => KNOWN_IDS.has(id)).slice(0, 3),
+    needsHuman: out.needs_human,
+    links,
+  };
+}
+
+/**
+ * Short questions the approved library already answers exactly ("refund", "how do I book a cab")
+ * get that approved text instantly and for free. The AI layer is used for longer, multi-part,
+ * unclear or uncovered questions, where it adds real value (and saves the provider's quota).
+ */
+function needsAi(question: string): boolean {
+  const r = resolve(question);
+  if (r.kind === "greeting" || r.kind === "thanks" || r.kind === "menu") return false;
+  if (r.kind === "answer" && terms(question).length <= 4 && !/\b(and|also|or)\b/i.test(question)) return false;
+  return true;
+}
+
+/** Step 4: best verbatim passage from the website or Doc 02 guidance, or null. */
+function sourcedAnswer(question: string): AiReply | null {
+  const { searcher } = getSearcher();
+  const picked = pickSourcedPassage(searcher, question);
+  if (!picked) return null;
+  const p = picked.passage;
+  return {
+    mode: "source",
+    kind: p.kind,
+    sourceId: p.id,
+    title: p.kind === "doc" ? p.title : p.heading || p.title,
+    text: picked.text,
+    link: linkFor(p),
+  };
+}
+
+export async function GET() {
+  const { siteGeneratedAt } = getSearcher();
+  const provider = aiProvider();
+  return Response.json({
+    ai: provider !== null,
+    provider,
+    model: provider ? aiModel(provider) : null,
+    siteIndex: siteGeneratedAt,
+    live: liveStatus(),
+    sources: SOURCE_REGISTRY.map(({ id, label, status }) => ({ id, label, status })),
+  });
+}
+
+export async function POST(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (rateLimited(ip)) return Response.json(RULES);
+
+  let body: z.infer<typeof RequestSchema>;
+  try {
+    body = RequestSchema.parse(await request.json());
+  } catch {
+    return Response.json({ error: "Invalid request" }, { status: 400 });
+  }
+
+  // Never trust the browser: redact again and re-run the safety gate server-side.
+  const question = redactSensitive(body.text).text;
+  if (isSafetyRisk(question)) return Response.json({ mode: "safety" } satisfies AiReply);
+
+  const provider = aiProvider();
+  if (provider && needsAi(question)) {
+    const history: ChatTurn[] = body.history
+      .slice(-MAX_HISTORY)
+      .map((m) => ({ role: m.role, content: redactSensitive(m.text).text }));
+    while (history.length > 0 && history[0].role !== "user") history.shift();
+    try {
+      const reply = await aiAnswer(provider, question, history);
+      if (reply) return Response.json(reply);
+    } catch (error) {
+      if (error instanceof LlmError) console.error(`[rykko] ${error.message}`);
+      else console.error("[rykko] AI answer failed", error instanceof Error ? error.message : error);
+    }
+  }
+
+  // The approved answer library handles everything it recognises, including multi-part
+  // questions it can answer part by part (rendered in the browser).
+  if (resolve(question).kind !== "fallback" || multiPartAnswers(question).length > 0) return Response.json(RULES);
+
+  return Response.json(sourcedAnswer(question) ?? RULES);
+}

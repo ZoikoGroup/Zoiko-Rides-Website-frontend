@@ -226,6 +226,93 @@ body {
   animation: checkIn 220ms ease-out;
 }
 
+/* Rykko chat assistant theme (light by default, dark via data-theme) */
+.rykko {
+  --rk-bg: #ffffff;
+  --rk-surface: #f7f6fa;
+  --rk-elevated: #ffffff;
+  --rk-text: #180f2e;
+  --rk-muted: #4f4a63;
+  --rk-subtle: #7d7893;
+  --rk-border: rgba(24, 15, 46, 0.12);
+  --rk-accent: #2457ff;
+  --rk-accent-soft: rgba(36, 87, 255, 0.08);
+  --rk-bot: #f4f1ec;
+  --rk-strong: #180f2e;
+  --rk-on-strong: #ffffff;
+  --rk-danger: #c0263f;
+  /* Doc 01 wireframe palette */
+  --rk-header: #0a1a33;
+  --rk-header-sub: #c3d1e6;
+  --rk-ink: #14213d;
+  --rk-chip: #eef3fe;
+  --rk-chip-border: #c9d8f6;
+  --rk-chip-text: #2457ff;
+  --rk-card-cyan: #e8f6fb;
+  --rk-card-blue: #edf3fe;
+  --rk-field: #f5f8fc;
+  --rk-panel-border: #d7e1ee;
+  /* Doc 02 question / answer cards */
+  --rk-q-bg: #f4f6fb;
+  --rk-q-border: #d9e2ef;
+  --rk-a-bg: #f1f7fe;
+  --rk-a-border: #cfe0f4;
+  --rk-warn-bg: #fff8ee;
+  --rk-warn-border: #f0cf95;
+  --rk-sos-bg: #fdf3f3;
+  --rk-sos-border: #e8b4b4;
+  --rk-sos-title: #9b2226;
+  color-scheme: light;
+}
+
+.rykko[data-theme="dark"] {
+  --rk-bg: #110b21;
+  --rk-surface: #1a1330;
+  --rk-elevated: #201838;
+  --rk-text: #f4f1ec;
+  --rk-muted: #c9c3dc;
+  --rk-subtle: #9a93b5;
+  --rk-border: rgba(255, 255, 255, 0.13);
+  --rk-accent: #7d98ff;
+  --rk-accent-soft: rgba(125, 152, 255, 0.14);
+  --rk-bot: #221a3c;
+  --rk-strong: #2457ff;
+  --rk-on-strong: #ffffff;
+  --rk-danger: #ff8a9c;
+  --rk-header: #060f20;
+  --rk-header-sub: #9fb0c9;
+  --rk-ink: #f4f1ec;
+  --rk-chip: rgba(125, 152, 255, 0.14);
+  --rk-chip-border: rgba(125, 152, 255, 0.35);
+  --rk-chip-text: #9db2ff;
+  --rk-card-cyan: rgba(56, 189, 248, 0.12);
+  --rk-card-blue: rgba(125, 152, 255, 0.14);
+  --rk-field: #1a1330;
+  --rk-panel-border: rgba(255, 255, 255, 0.13);
+  --rk-q-bg: #1d1636;
+  --rk-q-border: rgba(255, 255, 255, 0.14);
+  --rk-a-bg: rgba(125, 152, 255, 0.1);
+  --rk-a-border: rgba(125, 152, 255, 0.3);
+  --rk-warn-bg: rgba(244, 183, 64, 0.1);
+  --rk-warn-border: rgba(244, 183, 64, 0.4);
+  --rk-sos-bg: rgba(217, 45, 74, 0.12);
+  --rk-sos-border: rgba(255, 138, 156, 0.45);
+  --rk-sos-title: #ff9aa9;
+  color-scheme: dark;
+}
+
+/* Rykko chat panel entrance */
+@keyframes rykko-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .safety-reveal,
   .safety-reveal.is-visible,
