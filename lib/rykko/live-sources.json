@@ -1,0 +1,5 @@
+{
+  "_note": "Live data store for Rykko. Add pages Rykko may answer from (help articles, status, policy pages). Each is fetched on the server, refreshed every refreshMinutes, and quoted word for word with a link. Only add pages Zoiko Rides owns or has approved. Example entry: { \"url\": \"https://help.example.com/article/refunds\", \"label\": \"Refund policy\" }",
+  "refreshMinutes": 360,
+  "urls": []
+}

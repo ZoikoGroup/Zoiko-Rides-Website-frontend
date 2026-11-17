@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Search, MapPin, ChevronDown, CheckCircle2 } from "lucide-react";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
+import { ACTIVE_CITIES, COMING_SOON_CITIES, findCity } from "@/lib/rykko/cities";
 
 const POPULAR_CITIES = [
   "Bengaluru",
@@ -14,18 +15,10 @@ const POPULAR_CITIES = [
   "Chennai",
 ];
 
+// Shared with the Rykko chatbot so the city search and its answers always agree.
 const AVAILABLE_CITIES = [
-  { name: "Bengaluru", state: "Karnataka" },
-  { name: "Hyderabad", state: "Telangana" },
-  { name: "Pune", state: "Maharashtra" },
-  { name: "Mumbai", state: "Maharashtra" },
-  { name: "Delhi NCR", state: "Delhi" },
-  { name: "Chennai", state: "Tamil Nadu" },
-  { name: "Nagpur", state: "Maharashtra" },
-  { name: "Ahmedabad", state: "Gujarat (Coming Soon)" },
-  { name: "Jaipur", state: "Rajasthan (Coming Soon)" },
-  { name: "Kolkata", state: "West Bengal (Coming Soon)" },
-  { name: "Lucknow", state: "Uttar Pradesh (Coming Soon)" },
+  ...ACTIVE_CITIES.map((c) => ({ name: c.name, state: c.state })),
+  ...COMING_SOON_CITIES.map((c) => ({ name: c.name, state: `${c.state} (Coming Soon)` })),
 ];
 
 export function LocationsHeroSection() {
@@ -43,17 +36,7 @@ export function LocationsHeroSection() {
     }
 
     const cityLower = target.toLowerCase();
-    const isAvailable = [
-      "bengaluru",
-      "bangalore",
-      "hyderabad",
-      "pune",
-      "mumbai",
-      "delhi",
-      "delhi ncr",
-      "chennai",
-      "nagpur",
-    ].some((c) => cityLower.includes(c));
+    const isAvailable = findCity(cityLower)?.status === "active";
 
     if (isAvailable) {
       setStatusMessage(`Great news! Zoiko Rides is active and available in ${target}.`);
