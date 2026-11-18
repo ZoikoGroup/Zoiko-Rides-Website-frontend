@@ -2566,7 +2566,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     question: "What happens to what I type here?",
     chip: "Is my chat private?",
     answer:
-      "Your chat stays in this browser tab, and Rykko never asks for passwords, codes or card details, so please don't share them. The Privacy Policy explains how Zoiko Rides uses and keeps data.",
+      "Your chats are saved only in this browser on your device until you clear them from Chat history, and Rykko never asks for passwords, codes or card details, so please don't share them. The Privacy Policy explains how Zoiko Rides uses and keeps data.",
     details: [
       "Rykko can't see your account, trips or payments.",
       "Rykko isn't a person, and it answers from Zoiko Rides' published information.",

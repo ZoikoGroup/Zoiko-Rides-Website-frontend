@@ -73,6 +73,7 @@ export function RykkoWidget() {
   const online = useOnline();
 
   const [view, setView] = useState<View>("chat");
+  const [confirmClear, setConfirmClear] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const launcherRef = useRef<HTMLButtonElement>(null);
@@ -333,21 +334,50 @@ export function RykkoWidget() {
             <div className="flex items-center justify-between">
               <button
                 type="button"
-                onClick={() => setView("chat")}
+                onClick={() => {
+                  setConfirmClear(false);
+                  setView("chat");
+                }}
                 className="flex items-center gap-1.5 rounded-lg px-1 py-1 text-sm font-semibold text-(--rk-accent) hover:underline"
               >
                 <ArrowLeft aria-hidden="true" className="size-4" /> Back to chat
               </button>
-              {history.length > 0 && (
+              {history.length > 0 && !confirmClear && (
                 <button
                   type="button"
-                  onClick={rykko.clearHistory}
+                  onClick={() => setConfirmClear(true)}
                   className="flex items-center gap-1.5 rounded-lg px-1 py-1 text-xs text-(--rk-subtle) hover:text-[#d92d4a]"
                 >
                   <Trash2 aria-hidden="true" className="size-3.5" /> {COPY.historyClear}
                 </button>
               )}
             </div>
+            {/* History is kept permanently, so deleting it asks first: it can't be undone. */}
+            {confirmClear && history.length > 0 && (
+              <div role="alertdialog" aria-label={COPY.historyClearConfirm} className="flex flex-col gap-2.5 rounded-xl border border-(--rk-sos-border) bg-(--rk-sos-bg) px-3.5 py-3">
+                <p className="text-sm font-semibold text-(--rk-text)">{COPY.historyClearConfirm}</p>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    autoFocus
+                    onClick={() => {
+                      rykko.clearHistory();
+                      setConfirmClear(false);
+                    }}
+                    className="rounded-full bg-[#d92d4a] px-4 py-1.5 text-sm font-semibold text-white hover:bg-[#b8233d]"
+                  >
+                    {COPY.historyClearYes}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClear(false)}
+                    className="rounded-full border border-(--rk-border) px-4 py-1.5 text-sm font-semibold text-(--rk-text) hover:border-(--rk-accent)"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
             <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-(--rk-subtle)">
               {COPY.historyLabel}
             </h3>
@@ -385,7 +415,7 @@ export function RykkoWidget() {
               </ul>
             )}
             <p className="mt-auto text-center text-[11px] text-(--rk-subtle)">
-              History stays in this browser tab only and is cleared when you close it.
+              {COPY.historyNote}
             </p>
           </div>
         ) : (

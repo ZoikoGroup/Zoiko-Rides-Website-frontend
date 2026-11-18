@@ -92,7 +92,7 @@ export type AiReply =
       links: RykkoLink[];
     };
 
-/** A finished conversation kept in this browser tab's history list. */
+/** A finished conversation kept in this browser's history list (localStorage). */
 export type SavedChat = {
   id: string;
   title: string;

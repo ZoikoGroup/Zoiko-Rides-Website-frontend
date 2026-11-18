@@ -148,7 +148,7 @@ policies. It always offers a route to safety and to human support.
 - **Privacy:** card numbers, one-time codes and passwords are masked before they are shown, saved
   or sent.
 - **Voice input:** works in Chrome, Edge and Safari. The visitor reviews the text before sending.
-- **Other tools:** chat history (this browser tab only), transcript download, light and dark themes.
+- **Other tools:** chat history (kept in this browser's localStorage until the visitor clears it; up to 50 past chats; never stored on the server), transcript download, light and dark themes.
 - **Accessibility:** keyboard and screen-reader support, and reduced-motion support.
 
 **4. Monitoring: quality checks.**
