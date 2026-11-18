@@ -2,6 +2,7 @@
  * Rule-based intent matching (Doc 12 "deterministic reference mode").
  * Maps free text to a knowledge entry without any AI service.
  */
+import { findCity } from "./cities";
 import { KNOWLEDGE } from "./knowledge";
 import type { KnowledgeEntry } from "./types";
 
@@ -100,14 +101,14 @@ function withinOneEdit(a: string, b: string): boolean {
 }
 
 const GREETING = /^(hi|hello|hey|hiya|good (morning|afternoon|evening)|namaste|yo)\b/;
-const THANKS = /^(thanks|thank you|thx|ty|cheers|great thanks|ok thanks|okay thanks|i (love|like) (this|the|your) (app|service|chat))\b/;
+const THANKS = /^(thanks|thank you|thx|ty|cheers|shukriya|dhanyavaad|dhanyavad|dhanyawad|great thanks|ok thanks|okay thanks|i (love|like) (this|the|your) (app|service|chat))\b/;
 
 /**
  * Polite openers that carry no question: "Hello Rykko, I was wondering whether...", "Hey, quick
  * question: ...". They are removed before matching so the real question is answered, not "hello".
  */
 const PREAMBLE =
-  /^((hi|hello|hey|hiya|yo|namaste|good (morning|afternoon|evening))( there)?( rykko| team| zoiko( rides)?)?|quick question|one question|a question|i have a question|just wondering|i (was|am) wondering (whether|if)?|im wondering (whether|if)?|i wonder (whether|if)|id like to know|i would like to know|(can|could) you (please )?tell me|please tell me|(can|could) you please|please|kindly|is there any way to|im writing to|i am writing to)\b\s*/;
+  /^((hi|hello|hey|hiya|yo|namaste|good (morning|afternoon|evening))( there)?( rykko| team| zoiko( rides)?)?|quick question|quick one|one quick question|one question|a question|i have a question|just wondering|i (was|am) wondering (whether|if)?|im wondering (whether|if)?|i wonder (whether|if)|id like to know|i would like to know|(can|could) you (please )?tell me|please tell me|(can|could) you please|please|kindly|is there any way to|im writing to|i am writing to)\b\s*/;
 
 function stripPreamble(norm: string): string {
   let out = norm;
@@ -118,14 +119,14 @@ function stripPreamble(norm: string): string {
   }
   return out;
 }
-const MENU = /^(menu|main menu|start over|restart|back|go back|home|options|topics|show (me )?(the |all )?(options|topics))$/;
+const MENU = /^(menu|main menu|start over|restart|back|go back|home|options|topics|(go )?back to (the )?(main )?menu|show (me )?(the |all )?(options|topics))$/;
 const ACCOUNT =
   // "my account" alone is NOT here: "is my account secure" / "delete my account" are general questions.
-  /\b(status of|check|where is|(?<!you )track) my\b|\bmy (refund|charge|receipt|order)\b|\b(was|been|got) charged\b|\bwhere is (my|the) driver\b|\bmy (account |wallet )?balance\b|\b(refu?n?d|payment|booking|trip) status\b/;
+  /\bhow much (did )?i (spent|spend|paid)\b|\bwhat i (paid|spent) (for|on) my\b|\bmy (last|past|recent) ([0-9]+ )?(trips|rides)\b|\b(status of|check|where is|(?<!you )track) my\b|\bmy (refund|charge|receipt|order)\b|\b(was|been|got) charged\b|\bwhere is (my|the) driver\b|\bmy (account |wallet )?balance\b|\b(refu?n?d|payment|booking|trip) status\b/;
 
 /** Not a Zoiko Rides question: "write code for me", "translate hello", bike or rickshaw rides. */
 const OFF_TOPIC =
-  /^(please |can you |could you )?(write|compose|translate|generate)\b(?!.*\b(review|complaint|feedback)\b)|\b(bike|scooter|rickshaw) (rides?|taxis?)\b|\b(kids?|child|childrens?|baby|infant|booster) (car )?seats?\b|\bhow old are you\b|\b(work|job|jobs|careers?) at zoiko\b/;
+  /\b(rent|hire|book) (a )?(car|cab|taxi|vehicle) with (a )?(driver|chauffeur)\b|\bchauffeur\b|\bfor (a |the )?(full|whole) day\b|^(please |can you |could you )?(write|compose|translate|generate)\b(?!.*\b(review|complaint|feedback)\b)|\b(bike|scooter|rickshaw) (rides?|taxis?)\b|\b(kids?|child|childrens?|baby|infant|booster) (car )?seats?\b|\bhow old are you\b|\b(work|job|jobs|careers?) at zoiko\b/;
 
 /** The thing being booked is not a ride: "book a flight", "order food", "reserve a hotel". */
 const OTHER_SERVICE =
@@ -133,7 +134,7 @@ const OTHER_SERVICE =
 
 /** "Are you in New York?", "do you operate in India?": always the coverage answer (never a guess about a city). */
 const COVERAGE =
-  /\b(are you (in|available in|operating in)|do you (operate|work|serve|run) in|is (zoiko|it|this) available in|is zoiko( rides)? in|available in my|launch(ing)? in|coming to my|operate in my|will you (come|launch|expand) (to|in))\b/;
+  /\b(are you (in|available in|operating in)|do you (operate|work|serve|run) in|is (zoiko|it|this) available in|is zoiko( rides)? in|available in my|launch(ing)? in|coming to my|operate in my|will you (come|launch|expand) (to|in)|(can i |could i )?use (zoiko|it|the app)( rides)? (in|there)|^available in|service (is )?(available )?in|mein service|service hai|(is|are) [a-z]+( [a-z]+)? live yet|do you cover|is there zoiko in|zoiko (available|live) in)\b/;
 
 /**
  * "How it works", "how zoiko rides works", "how does this work": asking how the service works.
@@ -160,7 +161,7 @@ export function asksAboutPets(text: string): boolean {
 }
 
 const LIVE_TRIP =
-  /\bwhere is (my|the) driver\b|\bwhere (my|the) driver is\b|(?<!you )\btrack my\b|(?<!you )\btrack the (car|cab|taxi|ride|driver)\b|\b(has|have) my (complaint|report|case|ticket) been\b|\bmy (complaint|case|ticket) status\b|\bmy (ride|driver|cab|taxi) is (late|delayed|not here)\b|\bhas my (driver|ride|cab|taxi) (arrived|come|reached)\b|\bstatus of my\b|\bmy (driver|cab|taxi|ride|car) on (the|its|his|her|their) way\b|\bhow far (away )?is my\b|\blook up my\b/;
+  /\bwhere is (my|the) driver\b|\bwhere (my|the) driver is\b|(?<!you )\btrack my\b|(?<!you )\btrack the (car|cab|taxi|ride|driver)\b|\b(has|have) my (complaint|report|case|ticket) been\b|\bmy (complaint|case|ticket) status\b|\bmy (ride|driver|cab|taxi) is (late|delayed|not here)\b|\bhas my (driver|ride|cab|taxi) (arrived|come|reached)\b|\bstatus of my\b|\bmy (driver|cab|taxi|ride|car) on (the|its|his|her|their) way\b|\bhow far (away )?is my\b|\blook up my\b|\bhas (the )?driver found my\b|\b(did|has) my [a-z]+( [a-z]+)? (get|been) (reviewed|approved|resolved|answered)\b|\bhas support (replied|responded|answered)\b/;
 
 /**
  * Words that carry no subject on their own ("take", "get"...). They don't count when measuring
@@ -182,6 +183,24 @@ const GENERIC = new Set(
     // Hinglish helper words ("ride cancel kaise kare", "refund kab milega").
     "kaise kare karna karu hai kya kab milega mera meri mujhe ka ki ke se mein gaya hoga").split(" "),
 );
+
+/**
+ * Grammar and Hinglish helper words that show up in longer, natural questions ("but", "if",
+ * "instead", "chahiye", "liye", "nahi aa raha"). They never name a topic. A word that some answer
+ * uses in its keywords ("what if", "only have a bike") is never treated as filler.
+ */
+const GRAMMAR = new Set(
+  ("chahiye pe liye kar sakte sakta sakti mere karte karni karna hain kitna kitne lagega aayega aayenge tak dikh raha rahi rahe " +
+    "ho hua hui ab ek baar ne ko bhi aur ya wala wali kuch abhi aa aya aaya aati aata hota hoti hote padega batao bata " +
+    "nahi phir hu hun hoon kaun kaunsa lagenge lagega milegi milega milta milti hogi hoga paas saath kitni kahan sab " +
+    "but if up after instead one out has through nothing about than been then their them him her he she his " +
+    "hers its theyre these those all each every both once already yet even though since until while again only too ever " +
+    "theres heres thats isnt wasnt didnt havent hasnt arent werent so lot lots bit literally " +
+    "gets got say put away into onto via per kind sort").split(" "),
+);
+/** Every word used in any answer's keywords: a grammar word there carries meaning. */
+const KEYWORD_WORDS = new Set(KNOWLEDGE.flatMap((e) => e.keywords.flatMap((k) => normalize(k).split(" "))));
+const isFiller = (t: string) => GENERIC.has(t) || (GRAMMAR.has(t) && !KEYWORD_WORDS.has(t));
 
 const FILLER_TYPOS = ["ride", "rides", "zoiko", "rykko"];
 /** Real words one letter away from "ride" that must NOT be read as a typo of it ("my driver was rude"). */
@@ -244,7 +263,7 @@ function contentTokens(toks: string[]): string[] {
     ...new Set(
       toks.filter(
         (t) =>
-          !GENERIC.has(t) &&
+          !isFiller(t) &&
           !/^\d+(am|pm|st|nd|rd|th)?$/.test(t) && // numbers and times ("6am", "20") set details, not the topic
           !(!NOT_TYPOS.has(t) && FILLER_TYPOS.some((f) => withinOneEdit(t, f))),
       ),
@@ -320,6 +339,17 @@ export function resolve(input: string): Resolution {
   }
 
   if (strong.length === 0) {
+    // "can i book a ride in chennai right now", "I'm visiting Bangalore, can I use zoiko there":
+    // a listed city plus a ride or service word, and no other answer fits.
+    // "pune mein driver ki job hai kya", "can i drive in hyderabad": where drivers can drive.
+    if (findCity(norm) && /\b(drive|driver|drivers|driving)\b/.test(norm) && !/\b(earn|earning|earnings|pay|paid|safe|safety|worried|protected)\b/.test(norm)) {
+      const entry = KNOWLEDGE.find((e) => e.id === "drive-where");
+      if (entry) return { kind: "answer", entry };
+    }
+    if (findCity(norm) && /\b(ride|rides|book|use|available|service|live|cover|operate|cab|taxi)\b/.test(norm)) {
+      const entry = KNOWLEDGE.find((e) => e.id === "where-we-operate");
+      if (entry) return { kind: "answer", entry };
+    }
     if (GREETING.test(norm)) return { kind: "greeting" };
     if (THANKS.test(norm)) return { kind: "thanks" };
     // Only the brand is asked about ("use of the zoikoRides", "zoiko rides?", "what is the use of rykko"):

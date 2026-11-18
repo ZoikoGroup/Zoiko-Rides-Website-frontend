@@ -305,6 +305,8 @@ function entryFor(r: ReturnType<typeof resolve>): KnowledgeEntry | undefined {
  * answered ("will I be charged" + "Lost item" → the lost-item fee answer). Parts that still have no
  * confirmed answer are returned as `missed`, so the reply can say so instead of silently dropping them.
  */
+const REFERS_BACK = /^(and |so )?(how long|how much|how soon|when|what|is|does|do|will|can|would|should)\b.*\b(it|that|this|those|them)\b/;
+
 export function analyseParts(text: string): { answers: KnowledgeEntry[]; missed: string[] } {
   const parts = text
     .split(/\?|;|,|\band also\b|\balso\b|\band\b|\bplus\b|\bbut\b|\bso\b/i)
@@ -314,7 +316,10 @@ export function analyseParts(text: string): { answers: KnowledgeEntry[]; missed:
   const answers: KnowledgeEntry[] = [];
   const missed: string[] = [];
   for (const p of parts) {
-    let entry = entryFor(resolve(p));
+    // "…, how long does it take", "is that a problem": a short part that only points back at the
+    // previous part is answered in that context, never as a question of its own.
+    const refersBack = REFERS_BACK.test(normalize(p)) && p.split(/\s+/).length <= 7;
+    let entry = refersBack ? undefined : entryFor(resolve(p));
     if (!entry) {
       for (const prior of [...answers].reverse()) {
         const inContext = entryFor(resolve(`${p} ${prior.chip ?? prior.question}`));
