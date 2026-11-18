@@ -1398,5 +1398,15 @@
   ["is there a fee to return a lost item","lost-item-fee"],
   ["do I have to pay to get my phone back","lost-item-fee"],
   ["how much does it cost to get my bag back from the driver","lost-item-fee","lost-item-driver"],
-  ["I left my laptop in the car and will I be charged to get it back?","lost-item","lost-item-fee","multi:"]
+  ["I left my laptop in the car and will I be charged to get it back?","lost-item","lost-item-fee","multi:"],
+  ["how it works zoiko rides","what-is-zoiko"],
+  ["how zoiko rides works","what-is-zoiko"],
+  ["how it works","what-is-zoiko"],
+  ["how does it work","what-is-zoiko"],
+  ["zoiko rides how it works","what-is-zoiko"],
+  ["working of zoiko rides","what-is-zoiko"],
+  ["how does the app work","what-is-zoiko"],
+  ["explain how zoiko rides works","what-is-zoiko"],
+  ["how does rykko work","about-rykko"],
+  ["how it works for drivers","become-driver","driver-earnings","clarify:become-driver","fallback"]
 ]

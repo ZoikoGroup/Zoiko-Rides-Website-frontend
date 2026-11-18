@@ -16,7 +16,7 @@ import { z } from "zod";
 import { KNOWN_IDS, RYKKO_COMPACT_PROMPT, RYKKO_SYSTEM_PROMPT, passagesBlock } from "@/lib/rykko/ai-prompt";
 import { multiPartAnswers } from "@/lib/rykko/conversation";
 import { MAX_MESSAGE_LENGTH } from "@/lib/rykko/copy";
-import { resolve } from "@/lib/rykko/intents";
+import { asksAboutPets, resolve } from "@/lib/rykko/intents";
 import { KNOWLEDGE } from "@/lib/rykko/knowledge";
 import { LlmError, aiModel, aiProvider, generateAnswer, type ChatTurn, type Provider } from "@/lib/rykko/llm";
 import { pickSourcedPassage, specificTerms, terms, type Passage } from "@/lib/rykko/retrieval";
@@ -123,6 +123,8 @@ async function aiAnswer(provider: Provider, question: string, history: ChatTurn[
  * unclear or uncovered questions, where it adds real value (and saves the provider's quota).
  */
 function needsAi(question: string): boolean {
+  // No published pet policy: the AI must not stretch the service-animal rule into a "yes".
+  if (asksAboutPets(question)) return false;
   const r = resolve(question);
   if (r.kind === "greeting" || r.kind === "thanks" || r.kind === "menu") return false;
   if (r.kind === "answer" && terms(question).length <= 4 && !/\b(and|also|or)\b/i.test(question)) return false;
