@@ -35,16 +35,28 @@ const RATE_LIMIT = { windowMs: 60_000, max: 20 };
 
 // Simple per-IP limiter. Per process only; use a shared store (e.g. Redis) if this runs on several servers.
 const hits = new Map<string, { count: number; reset: number }>();
-function rateLimited(ip: string): boolean {
+/**
+ * Who is asking, for the limiter: the visitor's IP from the proxy headers (nginx sets x-real-ip or
+ * x-forwarded-for). If the proxy passes neither, every visitor looks the same, so they share one
+ * bucket with a much higher limit instead of all being cut off after 20 messages.
+ */
+const SHARED = "shared";
+const SHARED_MAX = RATE_LIMIT.max * 25;
+function clientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || request.headers.get("x-real-ip")?.trim() || SHARED;
+}
+
+function rateLimited(key: string): boolean {
   const now = Date.now();
-  const entry = hits.get(ip);
+  const entry = hits.get(key);
   if (!entry || entry.reset < now) {
-    hits.set(ip, { count: 1, reset: now + RATE_LIMIT.windowMs });
+    hits.set(key, { count: 1, reset: now + RATE_LIMIT.windowMs });
     if (hits.size > 5000) for (const [k, v] of hits) if (v.reset < now) hits.delete(k);
     return false;
   }
   entry.count += 1;
-  return entry.count > RATE_LIMIT.max;
+  return entry.count > (key === SHARED ? SHARED_MAX : RATE_LIMIT.max);
 }
 
 const RequestSchema = z.object({
@@ -161,8 +173,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (rateLimited(ip)) return Response.json(RULES);
+  if (rateLimited(clientKey(request))) return Response.json(RULES);
 
   let body: z.infer<typeof RequestSchema>;
   try {

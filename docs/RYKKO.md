@@ -5,9 +5,9 @@ design documents 01–12 (scope R0/T0: public, anonymous help) and works in two 
 
 | Layer | Always on? | What it does |
 |---|---|---|
-| **Rules engine** | Yes | Matches questions to 50 approved answers (synonyms, typos, follow-ups). Instant, free, works offline. |
-| **Source search** | Yes | For anything the 50 answers don't cover, it searches the whole website (83 pages) and the Doc 02 answer library, then shows the exact sentence with its page link. |
-| **AI layer (Claude)** | Opt-in | Understands free-form and multi-part questions. Every fact must be quoted from a source and verified before it is shown. Falls back to the steps above on any failure. |
+| **Rules engine** | Yes | Matches questions to 57 approved answers (synonyms, typos, Hinglish, follow-ups, multi-part questions). Instant, free, works offline. |
+| **Source search** | Yes | For anything the approved answers don't cover, it searches the whole website (83 pages) and the Doc 02 answer library, then shows the exact sentence with its page link. |
+| **AI layer (Groq or Claude)** | Opt-in | Understands free-form and multi-part questions. Every fact must be quoted from a source and verified before it is shown. Falls back to the steps above on any failure. |
 
 Safety detection, secret redaction and the safety links never depend on the AI layer.
 
@@ -15,7 +15,7 @@ Safety detection, secret redaction and the safety links never depend on the AI l
 
 | Source | Status | How it is used |
 |---|---|---|
-| Answer library: `lib/rykko/knowledge.ts`, 50 entries | Draft, pending approval | First choice; shown directly |
+| Answer library: `lib/rykko/knowledge.ts`, 57 entries, each with 3–5 detail points | Draft, pending approval | First choice; shown directly |
 | Website pages: `lib/rykko/site-index.json` | **Live**: rebuilt after every `npm run build` | Quoted word for word with a link to the page |
 | Doc 02 answer library: `lib/rykko/doc-kernels.ts`, F001–F072 | Draft, pending approval | Conservative general guidance; never market values |
 | Approved document replies: `lib/rykko/doc-replies.ts`, R01–R15 | Draft, pending approval | Exact wording from Docs 01, 02, 03, 04 and 08 for fares, refunds, holds, fare reviews, card fraud and account limits. Only replies that hold without a live trip; anything with a server placeholder is left out |
@@ -250,14 +250,31 @@ How it works and what protects it:
   "How Rykko avoids made-up answers").
 - **Safety and privacy:** safety questions and redaction are checked again on the server, and never
   go to the model.
-- **Limits:** 20 questions per minute per visitor IP, a 20-second timeout, and one retry on server
+- **Limits:** 20 questions per minute per visitor IP (read from `x-forwarded-for` or `x-real-ip`; if the proxy sends neither, all visitors share one bucket of 500 per minute), a 20-second timeout, and one retry on server
   errors. Any failure falls back to the next answer step without the visitor noticing.
 - **Data sent:** the redacted question and the last six turns. Nothing is stored server-side.
 
 ## Before launch
 
 - [ ] Business approves every answer in `lib/rykko/knowledge.ts` and the wording in `lib/rykko/copy.ts` (Doc 02).
-- [ ] Resolve the conflicts between website pages: driver approval time ("24–48 hours" vs "1–3 business days"), the airport scheduling window, and ride type names.
+- [ ] Resolve the conflicts between website pages. Rykko leaves these facts out until they are confirmed: driver approval time ("24–48 hours" vs "1–2 business days"), advance booking ("up to 30 days" vs no fixed window), eligible vehicle types (motorcycles/scooters/auto-rickshaws vs sedans/SUVs/minivans), minimum driver age (18 vs varies by market), and the unsupported promises "24/7 support", "investigation within 7–14 business days" and "pickup within 10 minutes".
 - [ ] Legal and privacy approve the chat notice and the "Rykko" name (Docs 01, 04).
 - [ ] Decide whether to enable the AI layer: model, monthly budget, data-processing agreement (Doc 12).
 - [ ] Optional: install Google Tag Manager to collect the `rykko_*` events.
+
+### Go-live on zoikorides.com
+
+- [ ] **GitHub Actions billing.** Deploys run from `.github/workflows/deploy.yml` on every push to
+      `main`. They currently fail before starting: "recent account payments have failed or your
+      spending limit needs to be increased". An organization owner must fix this under
+      Settings → Billing & plans, then re-run the latest "Deploy to GCP VM" run.
+- [ ] **Deploy time.** Earlier deploys (#54, #55) ran out of time at 40 and 90 minutes. Check the
+      VM build time if the next deploy times out.
+- [ ] **Proxy headers.** Make sure nginx passes the visitor IP (`proxy_set_header X-Forwarded-For
+      $proxy_add_x_forwarded_for;` or `X-Real-IP $remote_addr;`) so the per-visitor limit works.
+- [ ] **AI keys on the server.** Create `/var/www/zoiko-rides/app/.env` (see "Turning on the AI
+      layer"). Without it the chatbot still works, but only from approved answers and website quotes.
+- [ ] **Rotate the Groq key** used in development (it was shared in chat) and put a fresh key on
+      the server only.
+- [ ] **Check after deploy:** open `https://zoikorides.com/api/rykko/chat`. It should return JSON
+      with `"ai": true` (if enabled), and the Z button should appear at the bottom right of every page.
