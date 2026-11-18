@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ShieldAlert, Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, ShieldAlert, Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
 import { COPY } from "@/lib/rykko/copy";
 import type { ChatMessage, Chip, RykkoLink } from "@/lib/rykko/types";
 
@@ -56,7 +56,8 @@ function SenderLine({ who, ts, align = "left" }: { who: string; ts: number; alig
 const pillBase =
   "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 py-1.5 text-left text-[15px] leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--rk-chip-text) disabled:cursor-not-allowed disabled:opacity-50";
 const pill = `${pillBase} border-(--rk-chip-border) bg-(--rk-chip) text-(--rk-chip-text) hover:border-(--rk-chip-text) hover:bg-(--rk-chip-text) hover:text-white`;
-const pillQuiet = `${pillBase} border-transparent text-(--rk-subtle) hover:text-(--rk-chip-text)`;
+// "Main menu": a real outlined button, a little quieter than topic chips so it reads as navigation.
+const pillMenu = `${pillBase} font-medium border-(--rk-panel-border) bg-(--rk-field) text-(--rk-ink) hover:border-(--rk-chip-text) hover:bg-(--rk-chip-text) hover:text-white`;
 // Doc 02: action pills inside answer cards are bold; the first safety action is tinted pink.
 const actionPill = `${pill} font-semibold`;
 const sosPill = `${pillBase} font-semibold border-(--rk-sos-border) bg-(--rk-sos-bg) text-(--rk-chip-text) hover:bg-(--rk-chip-text) hover:text-white`;
@@ -87,8 +88,9 @@ function ChipRow({ chips, disabled, onChoose, label = "Suggested replies", layou
           type="button"
           disabled={disabled}
           onClick={() => onChoose(chip)}
-          className={chip.kind === "menu" ? pillQuiet : pill}
+          className={chip.kind === "menu" ? pillMenu : pill}
         >
+          {chip.kind === "menu" && <LayoutGrid aria-hidden="true" className="size-4 shrink-0" />}
           {chip.label}
         </button>
       ))}
