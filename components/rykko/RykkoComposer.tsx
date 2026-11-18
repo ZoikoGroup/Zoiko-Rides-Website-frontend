@@ -1,11 +1,18 @@
 "use client";
 
-import { forwardRef, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowRight, Mic, Square, Trash2 } from "lucide-react";
+import { forwardRef, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { ArrowRight, Mic, Search, Square, Trash2 } from "lucide-react";
 import { COPY, MAX_MESSAGE_LENGTH } from "@/lib/rykko/copy";
+import { suggestQuestions } from "@/lib/rykko/suggest";
 import { track } from "@/lib/rykko/telemetry";
+import type { KnowledgeEntry } from "@/lib/rykko/types";
 
-type Props = { disabled: boolean; onSend: (text: string) => void };
+type Props = {
+  disabled: boolean;
+  onSend: (text: string) => void;
+  /** A type-ahead suggestion was picked: answer that approved question. */
+  onPick?: (entry: KnowledgeEntry) => void;
+};
 
 // Minimal typing for the Web Speech API (not in TypeScript's DOM lib).
 type SpeechResultEvent = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
@@ -28,7 +35,7 @@ function getRecognition(): RecognitionCtor | null {
 }
 
 export const RykkoComposer = forwardRef<HTMLTextAreaElement, Props>(function RykkoComposer(
-  { disabled, onSend },
+  { disabled, onSend, onPick },
   ref,
 ) {
   const [value, setValue] = useState("");
@@ -37,6 +44,17 @@ export const RykkoComposer = forwardRef<HTMLTextAreaElement, Props>(function Ryk
   const recognition = useRef<Recognition | null>(null);
   const remaining = MAX_MESSAGE_LENGTH - value.length;
   const canSend = value.trim().length > 0 && !disabled;
+  // Hidden while listening to voice input: the transcript is still changing.
+  const suggestions = useMemo(
+    () => (onPick && !listening && !disabled ? suggestQuestions(value) : []),
+    [value, listening, disabled, onPick],
+  );
+
+  const pick = (entry: KnowledgeEntry) => {
+    if (!onPick) return;
+    onPick(entry);
+    setValue("");
+  };
 
   useEffect(() => {
     // Feature detection needs the browser, so it runs after mount.
@@ -90,6 +108,27 @@ export const RykkoComposer = forwardRef<HTMLTextAreaElement, Props>(function Ryk
   return (
     // Doc 01 WF-01: one rounded field, send arrow inside it.
     <form onSubmit={submit}>
+      {suggestions.length > 0 && (
+        <div className="mb-2 flex flex-col gap-1" aria-label={COPY.suggestionsLabel}>
+          <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-(--rk-subtle)">
+            {COPY.suggestionsLabel}
+          </p>
+          <ul className="flex flex-col gap-1">
+            {suggestions.map((entry) => (
+              <li key={entry.id}>
+                <button
+                  type="button"
+                  onClick={() => pick(entry)}
+                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm text-(--rk-ink) transition-colors hover:bg-(--rk-chip) hover:text-(--rk-chip-text) focus-visible:outline-2 focus-visible:outline-(--rk-chip-text)"
+                >
+                  <Search aria-hidden="true" className="size-3.5 shrink-0 text-(--rk-subtle)" />
+                  <span className="truncate">{entry.question}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <label htmlFor="rykko-input" className="sr-only">
         {COPY.composerLabel}
       </label>

@@ -277,6 +277,23 @@ for (const [q, want] of [
   check(`multi-part "${q}"`, JSON.stringify(got) === JSON.stringify(want), `got ${got.join(",") || "fallback"}`);
 }
 
+// 5d2. Type-ahead suggestions (lib/rykko/suggest.ts) ---------------------------------
+{
+  const { suggestQuestions } = load("suggest");
+  const ids = (q) => suggestQuestions(q).map((e) => e.id);
+  check("suggest: refund first for 'refund'", ids("refund")[0] === "refunds", ids("refund").join(","));
+  check("suggest: airport answers first for 'airport'", ids("airport")[0] === "airport-rides", ids("airport").join(","));
+  check("suggest: half-typed word works ('how do i bo')", ids("how do i bo").includes("how-to-book"), ids("how do i bo").join(","));
+  check("suggest: at most 3", ["help", "driver", "pay", "ride"].every((q) => suggestQuestions(q).length <= 3));
+  check("suggest: nothing for very short input", ids("re").length === 0);
+  check("suggest: nothing for gibberish", ids("xyzqw").length === 0);
+  // Emergencies must be sent and get safety help, never be steered to a topic.
+  for (const q of ["the driver is drunk", "i feel unsafe", "help me please", "driver touching me"]) {
+    check(`suggest: nothing for emergency "${q}"`, ids(q).length === 0, ids(q).join(","));
+  }
+  check("suggest: nothing for pets (no pet policy)", ids("can i bring my dog").length === 0, ids("can i bring my dog").join(","));
+}
+
 // 5e. Live URL store ---------------------------------------------------------------
 {
   const { htmlToChunks } = load("html-text");

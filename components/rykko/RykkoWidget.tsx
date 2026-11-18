@@ -450,6 +450,10 @@ export function RykkoWidget() {
               setView("chat");
               send(text);
             }}
+            onPick={(entry) => {
+              setView("chat");
+              choose({ kind: "entry", id: entry.id, label: entry.question });
+            }}
           />
           {/* WF-01 marker 4: AI notice + "not live fare/booking", privacy link, help alternative. */}
           <p className="mt-2.5 text-[12px] leading-4 text-(--rk-subtle)">{COPY.footerNote}</p>

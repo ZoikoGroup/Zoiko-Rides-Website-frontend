@@ -38,6 +38,7 @@ export const COPY = {
   historyLabel: "Chat history",
   historyEmpty: "No saved chats in this browser yet.",
   historyNote: "Chats are saved in this browser on this device until you clear them. They aren't stored by Zoiko Rides.",
+  suggestionsLabel: "Suggested questions",
   historyClear: "Clear history",
   historyClearConfirm: "Delete all saved chats from this browser? This can't be undone.",
   historyClearYes: "Delete all",
