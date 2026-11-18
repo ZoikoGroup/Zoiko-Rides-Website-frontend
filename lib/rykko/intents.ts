@@ -135,6 +135,30 @@ const OTHER_SERVICE =
 const COVERAGE =
   /\b(are you (in|available in|operating in)|do you (operate|work|serve|run) in|is (zoiko|it|this) available in|is zoiko( rides)? in|available in my|launch(ing)? in|coming to my|operate in my|will you (come|launch|expand) (to|in))\b/;
 
+/**
+ * "How it works", "how zoiko rides works", "how does this work": asking how the service works.
+ * Matched when the question has nothing but these words, so "how does it work for drivers" is not.
+ */
+const HOW_IT_WORKS_WORDS = new Set(
+  ("how does do did is it this that zoiko rides ride rykko works work working worked operate operates operating " +
+    "of the app service platform website so explain process basically exactly actually please tell me about whole " +
+    "can you").split(" "),
+);
+function asksHowItWorks(norm: string): boolean {
+  return /\b(works?|working|operates?|operating)\b/.test(norm) && norm.split(" ").every((w) => HOW_IT_WORKS_WORDS.has(w));
+}
+
+/**
+ * Pets ("can I bring my dog?"). The website publishes no pet policy, only that service animals can
+ * be requested as an accessibility need, so a pet question must never get an AI "yes".
+ */
+const PETS = /\b(dogs?|puppy|puppies|cats?|kittens?|pets?|parrots?|birds?|rabbits?|hamsters?|goldfish|fish|animals?)\b/;
+const SERVICE_ANIMAL = /\b(service|guide|assistance|support|seeing eye) (animals?|dogs?)\b/;
+export function asksAboutPets(text: string): boolean {
+  const norm = normalize(text);
+  return PETS.test(norm) && !SERVICE_ANIMAL.test(norm);
+}
+
 const LIVE_TRIP =
   /\bwhere is (my|the) driver\b|\bwhere (my|the) driver is\b|(?<!you )\btrack my\b|(?<!you )\btrack the (car|cab|taxi|ride|driver)\b|\b(has|have) my (complaint|report|case|ticket) been\b|\bmy (complaint|case|ticket) status\b|\bmy (ride|driver|cab|taxi) is (late|delayed|not here)\b|\bhas my (driver|ride|cab|taxi) (arrived|come|reached)\b|\bstatus of my\b|\bmy (driver|cab|taxi|ride|car) on (the|its|his|her|their) way\b|\bhow far (away )?is my\b|\blook up my\b/;
 
@@ -144,7 +168,7 @@ const LIVE_TRIP =
  * they ask for a specific value, and an answer that doesn't address them hasn't answered.
  */
 const GENERIC = new Set(
-  ("take get make use does work way like want need please plz pls also just really more some here able ok okay " +
+  ("take get make use does work works working worked way like want need please plz pls also just really more some here able ok okay " +
     "possible tell know explain info information details me us any should could would yesterday today tonight " +
     "now still happened happen happens help guide hey hi hello exactly actually basically right whats hows wheres " +
     "am go going getting very because during let had last took month needs see before " +
@@ -274,6 +298,13 @@ export function resolve(input: string): Resolution {
   if (COVERAGE.test(norm)) {
     const id = /\b(launch|coming to)/.test(norm) ? "waitlist" : "where-we-operate";
     const entry = KNOWLEDGE.find((e) => e.id === id);
+    if (entry) return { kind: "answer", entry };
+  }
+
+  if (asksHowItWorks(norm)) {
+    // "How does Rykko work?" / "how do you work?" ask about the assistant itself.
+    const aboutRykko = /\brykko\b/.test(norm) || (/\byou\b/.test(norm) && !/\bzoiko\b/.test(norm));
+    const entry = KNOWLEDGE.find((e) => e.id === (aboutRykko ? "about-rykko" : "what-is-zoiko"));
     if (entry) return { kind: "answer", entry };
   }
 
