@@ -53,6 +53,23 @@ const CANON: [string, string][] = [
   ["increased|gone up|got higher", "went up"],
   ["travell?ers?", "rider"],
   ["wheel chair", "wheelchair"],
+  // Texting shorthand: "cn u help", "what r ur fees", "wanna cancel", "hw do i bok".
+  ["u", "you"],
+  ["ur", "your"],
+  ["r", "are"],
+  ["cn", "can"],
+  ["hw", "how"],
+  ["wat|wht", "what"],
+  ["whr", "where"],
+  ["wit|wid", "with"],
+  ["bok|buk", "book"],
+  ["wanna", "want to"],
+  ["gimme", "give me"],
+  ["pls|plz|plzz", "please"],
+  ["acc|acct", "account"],
+  ["pymt|pmt", "payment"],
+  ["abt", "about"],
+  ["tmrw|tmr|tmrrw", "tomorrow"],
   // Typos seen in real chats.
   ["recieve", "receive"],
   ["re?cie?pt|reciept|reciet", "receipt"],
@@ -196,7 +213,7 @@ const GRAMMAR = new Set(
     "but if up after instead one out has through nothing about than been then their them him her he she his " +
     "hers its theyre these those all each every both once already yet even though since until while again only too ever " +
     "theres heres thats isnt wasnt didnt havent hasnt arent werent so lot lots bit literally " +
-    "gets got say put away into onto via per kind sort").split(" "),
+    "gets got say put away into onto via per kind sort guys asap yo hey ok okay super sucks").split(" "),
 );
 /** Every word used in any answer's keywords: a grammar word there carries meaning. */
 const KEYWORD_WORDS = new Set(KNOWLEDGE.flatMap((e) => e.keywords.flatMap((k) => normalize(k).split(" "))));

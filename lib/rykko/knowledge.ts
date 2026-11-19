@@ -522,6 +522,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Once you accept a quote, operational changes like which driver is assigned don't change the price basis you agreed to.",
     ],
     keywords: [
+      "how much to airport",
+      "how much to the airport",
       "cheaper",
       "is it cheaper",
       "cheaper to book in advance",
@@ -659,6 +661,11 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "You can browse rider help without an account, and sign-in is only asked for when a specific ride needs to be found.",
     ],
     keywords: [
+      "ne zyada paise",
+      "jyada paise",
+      "zyada paisa",
+      "more than the quote",
+      "way more than the quote",
       "fare shown was different",
       "paid more than shown",
       "pay more",
@@ -941,6 +948,9 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Your receipt shows the full breakdown of the fare, fees and any adjustments.",
     ],
     keywords: [
+      "receipt for office",
+      "office receipt",
+      "receipt for my office",
       "past receipts",
       "old receipts",
       "receipt for a cancelled ride",
@@ -1303,6 +1313,10 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Your ride has been accepted only once you get a ride confirmation through the app or website.",
     ],
     keywords: [
+      "where are you available",
+      "where available",
+      "me ho",
+      "mein ho",
       "which states",
       "states do you cover",
       "cities are you live in",
@@ -1402,6 +1416,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "For urgent safety situations, use the safety flow instead of general help.",
     ],
     keywords: [
+      "wont let me login",
+      "app wont let me login",
       "nahi aa raha",
       "otp nahi",
       "logging me out",
@@ -2370,6 +2386,11 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "If something needs attention, you'll be told exactly what, and how to appeal a restriction if one applies.",
     ],
     keywords: [
+      "driver kaise bane",
+      "driver kaise banu",
+      "start driving",
+      "drive on weekends",
+      "earn extra",
       "driver banna hai",
       "driver banna",
       "driver banana hai",
@@ -2489,6 +2510,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Individual drivers submit their own vehicle, while fleet drivers can use an approved fleet vehicle where fleet partnerships exist.",
     ],
     keywords: [
+      "vehicle age",
+      "car age limit",
       "wifes car",
       "husbands car",
       "family members car",
@@ -3162,6 +3185,10 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "No onboarding step duration is guaranteed, since each step depends on market policy and contract readiness.",
     ],
     keywords: [
+      "become a zoiko partner",
+      "zoiko partnership",
+      "zoiko partner",
+      "become a partner",
       "taxi fleet",
       "own a taxi fleet",
       "i have cars",
