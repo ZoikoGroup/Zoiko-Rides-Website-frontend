@@ -231,13 +231,19 @@ RYKKO_AI_MODEL=openai/gpt-oss-120b
 - `openai/gpt-oss-120b` is the best model available on the account. It is the largest model,
   with a 131K context, and it supports strict JSON output. The others available are
   `openai/gpt-oss-20b` and `qwen/qwen3.8-27b`.
-- **Free-tier limits:** 8,000 tokens per minute and 1,000 requests per day. To stay inside them:
-  - Groq gets a compact prompt: the rules plus only the 6 most relevant sources (about 2K tokens).
-  - Short questions the answer library already covers are answered from that library, free and
-    instantly.
+- **Free-tier limits:** 8,000 tokens per minute, 1,000 requests per day and, the one that binds,
+  **200,000 tokens per day** for `openai/gpt-oss-120b`. One AI answer uses about 3,000–5,000 tokens
+  (rules, sources and the model's reasoning), so the free tier covers only **about 40–60 AI answers a
+  day for the whole site**, and about 2 a minute. Live testing on 2026-11-19 used up the daily
+  allowance after roughly 50 AI answers. To make it last:
+  - Groq gets a compact prompt: the rules plus only the 6 most relevant sources.
+  - The AI is used only where the approved library can't answer: uncovered or unclear questions,
+    multi-part questions with an unanswered part, and personal-account questions with no general
+    answer. Questions the library answers, and questions with a verified website or Doc 02 quote,
+    never reach the AI. This cut AI use on 600 test questions from 429 to 225.
   - After a 429 response, the AI layer pauses until Groq's retry-after time has passed. Visitors
-    get sourced answers meanwhile.
-  - For real public traffic, upgrade to Groq's paid Developer tier for higher limits.
+    get approved or sourced answers meanwhile, so nothing breaks when the allowance runs out.
+  - **For real public traffic, use Groq's paid Dev tier** (console.groq.com/settings/billing).
 
 **Alternative: Claude**
 
@@ -282,6 +288,9 @@ How it works and what protects it:
       $proxy_add_x_forwarded_for;` or `X-Real-IP $remote_addr;`) so the per-visitor limit works.
 - [ ] **AI keys on the server.** Create `/var/www/zoiko-rides/app/.env` (see "Turning on the AI
       layer"). Without it the chatbot still works, but only from approved answers and website quotes.
+- [ ] **Groq paid tier.** The free tier allows only about 40–60 AI answers a day for the whole
+      site (200,000 tokens per day). Without the Dev tier, the AI layer is effectively off for most
+      of the day; Rykko still answers from the approved library and website quotes.
 - [ ] **Rotate the Groq key** used in development (it was shared in chat) and put a fresh key on
       the server only.
 - [ ] **Check after deploy:** open `https://zoikorides.com/api/rykko/chat`. It should return JSON
