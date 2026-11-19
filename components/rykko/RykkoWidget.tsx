@@ -115,11 +115,12 @@ export function RykkoWidget() {
     if (window.matchMedia("(max-width: 639px)").matches) close();
   }, [pathname, close]);
 
-  // Escape closes the menu first, then minimizes the panel.
+  // Escape closes the menu first, then minimizes the panel. An Escape already handled inside the
+  // panel (hiding the input's suggestions) is left alone.
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
+      if (e.key !== "Escape" || e.defaultPrevented) return;
       if (menuOpen) setMenuOpen(false);
       else close();
     };

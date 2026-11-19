@@ -5,7 +5,7 @@ design documents 01–12 (scope R0/T0: public, anonymous help) and works in two 
 
 | Layer | Always on? | What it does |
 |---|---|---|
-| **Rules engine** | Yes | Matches questions to 57 approved answers (synonyms, typos, Hinglish, follow-ups, multi-part questions). Instant, free, works offline. |
+| **Rules engine** | Yes | Matches questions to 60 approved answers (synonyms, typos, Hinglish, follow-ups, multi-part questions). Instant, free, works offline. |
 | **Source search** | Yes | For anything the approved answers don't cover, it searches the whole website (83 pages) and the Doc 02 answer library, then shows the exact sentence with its page link. |
 | **AI layer (Groq or Claude)** | Opt-in | Understands free-form and multi-part questions. Every fact must be quoted from a source and verified before it is shown. Falls back to the steps above on any failure. |
 
@@ -15,7 +15,7 @@ Safety detection, secret redaction and the safety links never depend on the AI l
 
 | Source | Status | How it is used |
 |---|---|---|
-| Answer library: `lib/rykko/knowledge.ts`, 57 entries, each with 3–5 detail points | Draft, pending approval | First choice; shown directly |
+| Answer library: `lib/rykko/knowledge.ts`, 60 entries, each with 3–5 detail points | Draft, pending approval | First choice; shown directly |
 | Website pages: `lib/rykko/site-index.json` | **Live**: rebuilt after every `npm run build` | Quoted word for word with a link to the page |
 | Doc 02 answer library: `lib/rykko/doc-kernels.ts`, F001–F072 | Draft, pending approval | Conservative general guidance; never market values |
 | Approved document replies: `lib/rykko/doc-replies.ts`, R01–R15 | Draft, pending approval | Exact wording from Docs 01, 02, 03, 04 and 08 for fares, refunds, holds, fare reviews, card fraud and account limits. Only replies that hold without a live trip; anything with a server placeholder is left out |
@@ -147,15 +147,20 @@ policies. It always offers a route to safety and to human support.
   show emergency guidance. The "I need safety help" link is always visible.
 - **Privacy:** card numbers, one-time codes and passwords are masked before they are shown, saved
   or sent.
+- **Suggestions while typing:** after 3+ letters, up to 3 approved questions that match appear above the text box (`lib/rykko/suggest.ts`). Tap one, or use ↓/↑ and Enter, to get that answer; Escape hides them. Never shown for emergencies (the message must be sent to get safety help) or pet questions (no pet policy).
 - **Voice input:** works in Chrome, Edge and Safari. The visitor reviews the text before sending.
 - **Other tools:** chat history (kept in this browser's localStorage until the visitor clears it; up to 50 past chats; never stored on the server), transcript download, light and dark themes.
 - **Accessibility:** keyboard and screen-reader support, and reduced-motion support.
 
 **4. Monitoring: quality checks.**
-- `npm run test:rykko` runs more than 3,000 checks:
+- `npm run test:rykko` runs more than 3,600 checks:
   - Knowledge integrity: every link points to a real page, all ids are valid, answers stay short,
     and no answer contains a URL or phone number.
-  - A golden set of real questions with the answer each should get.
+  - A golden set of 1,966 real questions (typos, Hinglish, long messages, trick questions) with the
+    answer each should get, run without AI.
+  - Type-ahead suggestions, including that emergencies and pet questions get none.
+- `scripts/rykko-ai-cases.json` holds the questions only the AI step can answer. Test them live
+  against a running server with AI on (they use Groq quota).
   - Safety detection, both phrases it must catch and phrases it must not.
   - Redaction of codes, card numbers and passwords.
 - Usage events (ids only, never message text) are sent as `rykko:event` DOM events and to
@@ -171,11 +176,13 @@ policies. It always offers a route to safety and to human support.
 ```
 components/rykko/RykkoWidget.tsx    panel, header, menu, history, launcher (Z icon)
 components/rykko/RykkoMessages.tsx  welcome screen, topic cards, bubbles, links, feedback
-components/rykko/RykkoComposer.tsx  text box, voice input, send
+components/rykko/RykkoComposer.tsx  text box, suggestions while typing, voice input, send
 components/rykko/useRykko.ts        chat state, AI call + fallback, storage, transcript
-lib/rykko/knowledge.ts              the 50 approved answers  ← business reviews this
+lib/rykko/knowledge.ts              the 60 approved answers  ← business reviews this
 lib/rykko/copy.ts                   every fixed sentence Rykko says  ← business reviews this
 lib/rykko/intents.ts                rule-based matching
+lib/rykko/suggest.ts                type-ahead suggestions
+lib/rykko/cities.ts                 active and coming-soon cities (shared with the Locations page)
 lib/rykko/conversation.ts           reply building, page-aware suggestions
 lib/rykko/safety.ts                 danger detection, secret redaction
 lib/rykko/ai-prompt.ts              AI instructions + knowledge base sent to Claude
@@ -186,7 +193,8 @@ lib/rykko/doc-kernels.ts            Doc 02 answer library (generated from the .d
 lib/rykko/live-sources.json         live data URL store  ← add approved external pages here
 lib/rykko/live.ts                   fetches, caches and refreshes the live URLs (server only)
 lib/rykko/html-text.ts              HTML → quotable passages (used by the live store)
-scripts/rykko-eval-cases.json       1,400 real-world questions with their expected answers
+scripts/rykko-eval-cases.json       1,966 real-world questions with their expected answers
+scripts/rykko-ai-cases.json         questions only the AI step can answer (live testing)
 lib/rykko/site-index.json           website text index (generated after each build)
 scripts/build-rykko-index.mjs       builds site-index.json from the prerendered pages
 lib/rykko/telemetry.ts              analytics events
