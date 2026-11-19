@@ -13,6 +13,17 @@ export type Verdict =
 
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.]+/g;
 
+/**
+ * Text for quote matching: the same words in the same order, ignoring commas and full stops.
+ * A model that ends a quote with "." where the source continues with "," quoted it correctly
+ * (live testing, 2026-11-19). Numbers are checked separately, so "3.5" losing its point here is fine.
+ */
+const wordsOnly = (s: string) =>
+  normalizeForMatch(s)
+    .replace(/[.,]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
 export function verifyAnswer(
   answer: string,
   evidence: Evidence[],
@@ -24,6 +35,11 @@ export function verifyAnswer(
    * keywords ("laptop" for the lost-item answer). Used only for the subject check.
    */
   subjectAliases: (id: string) => string = () => "",
+  /**
+   * Every source the model was given. A quote credited to the wrong one of these (found word for
+   * word in another) is credited to the source that really contains it, not rejected.
+   */
+  givenSourceIds: string[] = [],
 ): Verdict {
   if (!answer.trim()) return { ok: false, reason: "empty answer" };
   if (evidence.length === 0) return { ok: false, reason: "no evidence" };
@@ -32,10 +48,17 @@ export function verifyAnswer(
   for (const e of evidence) {
     const text = sourceText(e.source_id);
     if (!text) return { ok: false, reason: `unknown source ${e.source_id}` };
-    const quote = normalizeForMatch(e.quote);
+    const quote = wordsOnly(e.quote);
     if (quote.length < 15 || quote.split(" ").length < 3) return { ok: false, reason: "quote too short" };
-    if (!normalizeForMatch(text).includes(quote)) return { ok: false, reason: `quote not in ${e.source_id}` };
-    if (!cited.includes(e.source_id)) cited.push(e.source_id);
+    let sourceId = e.source_id;
+    if (!wordsOnly(text).includes(quote)) {
+      // Live testing (2026-11-19): the model quoted an approved sentence word for word but named the
+      // wrong source. The quote is real, so credit the source that actually contains it.
+      const real = givenSourceIds.find((id) => wordsOnly(sourceText(id) ?? "").includes(quote));
+      if (!real) return { ok: false, reason: `quote not in ${e.source_id}` };
+      sourceId = real;
+    }
+    if (!cited.includes(sourceId)) cited.push(sourceId);
   }
 
   // Specific values are the most harmful hallucinations: each must exist in the cited sources.

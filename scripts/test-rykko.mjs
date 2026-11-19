@@ -349,7 +349,9 @@ check("verifier rejects unsupported yes", !verifyAnswer("Yes, drivers keep 100% 
   const svcText = (id) => svc[id];
   check("verifier rejects answer whose sources never mention the specific subject (dog)", !verifyAnswer("You can add a service animal requirement before you confirm the ride.", [{ source_id: "s", quote: "service animal or other assistance requirements" }], svcText, ["dog"]).ok);
   check("verifier accepts when subject is in sources", verifyAnswer("You can add a service animal requirement before you confirm the ride.", [{ source_id: "s", quote: "service animal or other assistance requirements" }], svcText, ["wheelchair"]).ok);
-  check("specific terms found for dog/mumbai", ["dog", "mumbai"].every((w) => specificTerms(searcher, `can i bring my ${w}`).includes(w)));
+  check("specific terms found for dog/london", ["dog", "london"].every((w) => specificTerms(searcher, `can i bring my ${w}`).includes(w)));
+  // A city Zoiko lists only says where the visitor is ("my office in Pune"); it isn't the subject.
+  check("listed city is not a specific term", !specificTerms(searcher, "how do i book a ride from my office in pune").includes("pune"));
   {
     const lost = { l: "Report it on the Lost Item page: choose the ride if you can, briefly describe the item and submit." };
     const ans = "Report it on the Lost Item page, describe the item briefly and submit.";

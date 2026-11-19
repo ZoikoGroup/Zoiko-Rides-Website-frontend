@@ -3,6 +3,8 @@
  * extractive snippets. Pure functions: no browser or server APIs, so it is unit-testable.
  */
 
+import { ACTIVE_CITIES, COMING_SOON_CITIES } from "./cities";
+
 export type SourceKind = "kb" | "page" | "doc";
 
 export type Passage = {
@@ -133,8 +135,24 @@ const TIME_WORDS = new Set(
  */
 export function specificTerms(searcher: Searcher, query: string, maxDf = 5): string[] {
   // Numbers ("it's been 20 minutes") set details, not the subject; the verifier checks numbers separately.
-  return [...new Set(terms(query))].filter((t) => !TIME_WORDS.has(t) && !/^\d+$/.test(t) && searcher.docFreq(t) <= maxDf);
+  return [...new Set(terms(query))].filter(
+    (t) => !TIME_WORDS.has(t) && !DETAIL_WORDS.has(t) && !/^\d+$/.test(t) && searcher.docFreq(t) <= maxDf,
+  );
 }
+
+/**
+ * Words that describe the visitor's situation, not the subject: the cities Zoiko lists ("my office
+ * in Pune" asks how to book; the answer needn't say Pune), everyday places, and pronouns the website
+ * rarely uses ("a different timezone than mine"). Cities Zoiko doesn't list still count, so an
+ * answer about them must come from a source that mentions them.
+ */
+const DETAIL_WORDS = new Set(
+  terms(
+    [...ACTIVE_CITIES, ...COMING_SOON_CITIES].flatMap((c) => [c.name, ...(c.aliases ?? [])]).join(" ") +
+      " office home house college school mine yours ours theirs hers myself yourself ourselves themselves" +
+      " someone somebody anyone anybody",
+  ),
+);
 
 /** True when a hit is strong enough to show without the AI layer. */
 export function isConfident(hit: Hit | undefined, query: string): boolean {

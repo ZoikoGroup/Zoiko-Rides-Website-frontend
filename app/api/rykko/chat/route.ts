@@ -106,7 +106,9 @@ async function aiAnswer(provider: Provider, question: string, history: ChatTurn[
 
   // Approved answers' curated keywords count for the subject check ("laptop" → lost-item answer).
   const aliases = (id: string) => KNOWLEDGE.find((e) => e.id === id)?.keywords.join(" ") ?? "";
-  const verdict = verifyAnswer(out.answer, out.evidence, sourceText, specificTerms(searcher, question), aliases);
+  // Every source the model was given, so a real quote credited to the wrong one still verifies.
+  const given = [...allowed.keys()];
+  const verdict = verifyAnswer(out.answer, out.evidence, sourceText, specificTerms(searcher, question), aliases, given);
   if (!verdict.ok) {
     console.warn(`[rykko] ${provider} answer rejected by verifier: ${verdict.reason}`);
     return null;
