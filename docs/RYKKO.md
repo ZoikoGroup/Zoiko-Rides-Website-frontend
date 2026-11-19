@@ -153,16 +153,21 @@ policies. It always offers a route to safety and to human support.
 - **Accessibility:** keyboard and screen-reader support, and reduced-motion support.
 
 **4. Monitoring: quality checks.**
-- `npm run test:rykko` runs more than 3,600 checks:
+- `npm run test:rykko` runs more than 3,800 checks:
   - Knowledge integrity: every link points to a real page, all ids are valid, answers stay short,
     and no answer contains a URL or phone number.
-  - A golden set of 1,966 real questions (typos, Hinglish, long messages, trick questions) with the
+  - A golden set of 2,136 real questions (typos, Hinglish, long messages, trick questions) with the
     answer each should get, run without AI.
+  - Multi-part questions: every part is answered or named as unanswered, including parts that end
+    in "too" or "as well".
   - Type-ahead suggestions, including that emergencies and pet questions get none.
-- `scripts/rykko-ai-cases.json` holds the questions only the AI step can answer. Test them live
-  against a running server with AI on (they use Groq quota).
   - Safety detection, both phrases it must catch and phrases it must not.
   - Redaction of codes, card numbers and passwords.
+- `scripts/rykko-ai-cases.json` holds the questions only the AI step can answer. Test them live
+  against a running server with AI on (they use Groq quota).
+- Latest live run (2026-11-19, all 2,127 test questions sent to the running chatbot): 0 wrong
+  answers, 0 errors, 25 honest "no confirmed answer" replies (questions no source answers), about
+  30 ms per reply. On 40 new questions it had never seen: 37 exact, 3 acceptable, 0 wrong.
 - Usage events (ids only, never message text) are sent as `rykko:event` DOM events and to
   `window.dataLayer` (Google Tag Manager) when that is installed: `rykko_open`, `rykko_answer`,
   `rykko_fallback`, `rykko_safety`, `rykko_feedback` and others.
@@ -193,7 +198,7 @@ lib/rykko/doc-kernels.ts            Doc 02 answer library (generated from the .d
 lib/rykko/live-sources.json         live data URL store  ← add approved external pages here
 lib/rykko/live.ts                   fetches, caches and refreshes the live URLs (server only)
 lib/rykko/html-text.ts              HTML → quotable passages (used by the live store)
-scripts/rykko-eval-cases.json       1,966 real-world questions with their expected answers
+scripts/rykko-eval-cases.json       2,136 real-world questions with their expected answers
 scripts/rykko-ai-cases.json         questions only the AI step can answer (live testing)
 lib/rykko/site-index.json           website text index (generated after each build)
 scripts/build-rykko-index.mjs       builds site-index.json from the prerendered pages
