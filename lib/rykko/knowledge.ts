@@ -1449,6 +1449,10 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Your requirement also carries through scheduled rides, business bookings made for you, and guest travel.",
     ],
     keywords: [
+      "uses a walker",
+      "walking aid",
+      "walking stick",
+      "elderly",
       "wheelchair chahiye",
       "wheelchair cab chahiye",
       "wheelchair users",
@@ -1807,6 +1811,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Resubmitting won't create a duplicate case, and Received appears only once your report has actually been accepted.",
     ],
     keywords: [
+      "bad driving",
+      "rash driving",
       "driver dropped me at the wrong place",
       "driver dropped me",
       "wrong drop",
@@ -2250,6 +2256,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "For sign-in or account settings problems, use Account & App help in the Help Center.",
     ],
     keywords: [
+      "account more secure",
+      "make my account secure",
       "asked for my card cvv",
       "asked for my cvv",
       "fake zoiko",
@@ -3095,6 +3103,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "No onboarding step duration is guaranteed, since each step depends on market policy and contract readiness.",
     ],
     keywords: [
+      "taxi fleet",
+      "own a taxi fleet",
       "i have cars",
       "cars can i partner",
       "can i partner",
@@ -3351,6 +3361,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Safety help is always available from the \"I need safety help\" link.",
     ],
     keywords: [
+      "chat messages",
+      "my chat messages",
       "save my chats",
       "do you save my chats",
       "save my chat",
@@ -3397,6 +3409,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "You can add accessibility requirements so the available ride options better match the passenger's needs.",
     ],
     keywords: [
+      "grandpa",
       "for my friend",
       "friend who has no phone",
       "has no phone",

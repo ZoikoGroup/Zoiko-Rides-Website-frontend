@@ -124,6 +124,9 @@ check("account question keeps general answer", replyToText("i was charged twice"
   const laptop = "I left my laptop in the car yesterday and the driver is not answering, what should I do and will I be charged?";
   const ids = replyToText(laptop).map((m) => m.entryId).filter(Boolean);
   check("multi-part answers the follow-on fee part", ["lost-item", "lost-item-driver", "lost-item-fee"].every((id) => ids.includes(id)), ids.join(","));
+  // A trailing "too" / "as well" must not drop a part (live testing, 2026-11-19).
+  const too = multiPartAnswers("i left my bag in the cab and need a receipt too").map((e) => e.id);
+  check("multi-part keeps a part ending in 'too'", too.includes("lost-item") && too.includes("receipts"), too.join(","));
   const dog = replyToText("how do I book a ride and can I bring my dog?");
   check("multi-part names the unanswered part", dog.some((m) => m.tone === "fallback" && /bring my dog/.test(m.text)), dog.map((m) => m.entryId ?? m.tone).join(","));
   check("multi-part filler is not reported as missed", analyseParts("I left my phone in the cab, what should I do").missed.length === 0);

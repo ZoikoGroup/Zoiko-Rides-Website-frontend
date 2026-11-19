@@ -310,7 +310,8 @@ const REFERS_BACK = /^(and |so )?(how long|how much|how soon|when|what|is|does|d
 export function analyseParts(text: string): { answers: KnowledgeEntry[]; missed: string[] } {
   const parts = text
     .split(/\?|;|,|\band also\b|\balso\b|\band\b|\bplus\b|\bbut\b|\bso\b/i)
-    .map((p) => p.trim())
+    // "…and need a receipt too": a trailing "too" / "as well" adds nothing but stopped the part matching.
+    .map((p) => p.trim().replace(/[\s.!]+(too|as well|also|pls|please)[\s.!]*$/i, ""))
     .filter((p) => p.split(/\s+/).length >= 2);
   if (parts.length < 2) return { answers: [], missed: [] };
   const answers: KnowledgeEntry[] = [];

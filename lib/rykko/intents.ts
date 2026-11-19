@@ -101,7 +101,7 @@ function withinOneEdit(a: string, b: string): boolean {
 }
 
 const GREETING = /^(hi|hello|hey|hiya|good (morning|afternoon|evening)|namaste|yo)\b/;
-const THANKS = /^(thanks|thank you|thx|ty|cheers|shukriya|dhanyavaad|dhanyavad|dhanyawad|great thanks|ok thanks|okay thanks|i (love|like) (this|the|your) (app|service|chat))\b/;
+const THANKS = /^(thanks|thank you|thx|ty|cheers|shukriya|dhanyavaad|dhanyavad|dhanyawad|great thanks|ok thanks|okay thanks|i (love|like) (this|the|your) (app|service|chat))\b|^(you are|youre|u r|ur|that was|thats|this is|you were) (very |so |really |super )?(helpful|great|awesome|amazing|useful)( thanks| thank you)?( so much)?$/;
 
 /**
  * Polite openers that carry no question: "Hello Rykko, I was wondering whether...", "Hey, quick
