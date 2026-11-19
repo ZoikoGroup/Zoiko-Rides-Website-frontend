@@ -126,7 +126,7 @@ const ACCOUNT =
 
 /** Not a Zoiko Rides question: "write code for me", "translate hello", bike or rickshaw rides. */
 const OFF_TOPIC =
-  /\b(rent|hire|book) (a )?(car|cab|taxi|vehicle) with (a )?(driver|chauffeur)\b|\bchauffeur\b|\bfor (a |the )?(full|whole) day\b|^(please |can you |could you )?(write|compose|translate|generate)\b(?!.*\b(review|complaint|feedback)\b)|\b(bike|scooter|rickshaw) (rides?|taxis?)\b|\b(kids?|child|childrens?|baby|infant|booster) (car )?seats?\b|\bhow old are you\b|\b(work|job|jobs|careers?) at zoiko\b/;
+  /\b(rent|hire|book) (a )?(car|cab|taxi|vehicle) with (a )?(driver|chauffeur)\b|\bchauffeur\b|\bfor (a |the )?(full|whole) day\b|^(?!.*\b(drive for|driver|drivers)\b).*\b(rent|hire)\b.*\bfor (a|one|the|[0-9]+) (day|days|week|weeks|month|months|hour|hours)\b|\bself drive\b|^(please |can you |could you )?(write|compose|translate|generate)\b(?!.*\b(review|complaint|feedback)\b)|\b(bike|scooter|rickshaw) (rides?|taxis?)\b|\b(kids?|child|childrens?|baby|infant|booster) (car )?seats?\b|\bhow old are you\b|\b(work|job|jobs|careers?) at zoiko\b/;
 
 /** The thing being booked is not a ride: "book a flight", "order food", "reserve a hotel". */
 const OTHER_SERVICE =
@@ -161,7 +161,7 @@ export function asksAboutPets(text: string): boolean {
 }
 
 const LIVE_TRIP =
-  /\bwhere is (my|the) driver\b|\bwhere (my|the) driver is\b|(?<!you )\btrack my\b|(?<!you )\btrack the (car|cab|taxi|ride|driver)\b|\b(has|have) my (complaint|report|case|ticket) been\b|\bmy (complaint|case|ticket) status\b|\bmy (ride|driver|cab|taxi) is (late|delayed|not here)\b|\bhas my (driver|ride|cab|taxi) (arrived|come|reached)\b|\bstatus of my\b|\bmy (driver|cab|taxi|ride|car) on (the|its|his|her|their) way\b|\bhow far (away )?is my\b|\blook up my\b|\bhas (the )?driver found my\b|\b(did|has) my [a-z]+( [a-z]+)? (get|been) (reviewed|approved|resolved|answered)\b|\bhas support (replied|responded|answered)\b/;
+  /\bwhere is (my|the) driver\b|\bwhere (my|the) driver is\b|(?<!you )\btrack my\b|(?<!you )\btrack the (car|cab|taxi|ride|driver)\b|\b(has|have) my (complaint|report|case|ticket) been\b|\bmy (complaint|case|ticket) status\b|\bmy (ride|driver|cab|taxi) is (late|delayed|not here)\b|\bhas my (driver|ride|cab|taxi) (arrived|come|reached)\b|\bstatus of my\b|\bmy (driver|cab|taxi|ride|car) on (the|its|his|her|their) way\b|\bhow far (away )?is my\b|\blook up my\b|\bhas (the )?driver found my\b|\b(did|has) my [a-z]+( [a-z]+)? (get|been) (reviewed|approved|resolved|answered)\b|\bhas support (replied|responded|answered)\b|\bdriver (is )?not picking up\b|\bmy driver is lost\b|\bdriver (keeps|is) calling\b/;
 
 /**
  * Words that carry no subject on their own ("take", "get"...). They don't count when measuring
@@ -320,6 +320,13 @@ export function resolve(input: string): Resolution {
     if (entry) return { kind: "answer", entry };
   }
 
+  // "what can't you do?", "what are your limits": the assistant's limits. Every word in "what can't
+  // you do" is filler for the keyword matcher, so it needs its own rule.
+  if (/\bwhat (cant|cannot|can not) (you|rykko) (do|help|answer)\b|\bwhat (are|r) (your|rykkos) limit/.test(norm)) {
+    const entry = KNOWLEDGE.find((e) => e.id === "rykko-limits");
+    if (entry) return { kind: "answer", entry };
+  }
+
   if (asksHowItWorks(norm)) {
     // "How does Rykko work?" / "how do you work?" ask about the assistant itself.
     const aboutRykko = /\brykko\b/.test(norm) || (/\byou\b/.test(norm) && !/\bzoiko\b/.test(norm));
@@ -355,8 +362,13 @@ export function resolve(input: string): Resolution {
     }
     // "how much is a ride from koramangala to whitefield": a price for a route with place names the
     // library can't know. The fares answer explains how quotes work; it never names a price.
-    if (/\b(how much|price|fare|cost|rate|kitna|kitne)\b/.test(norm) && /\bfrom\b.+\bto\b/.test(norm)) {
+    if (/\b(how much|price|fare|cost|rate|kitna|kitne)\b/.test(norm) && /\bfrom (?![0-9])[a-z]+.*\bto (?![0-9])[a-z]+/.test(norm)) {
       const entry = KNOWLEDGE.find((e) => e.id === "fares-and-quotes");
+      if (entry) return { kind: "answer", entry };
+    }
+    // "how to get a ride from bandra to andheri": how to book, with place names the library can't know.
+    if (/\bhow (to|do i|can i|should i) (get|book|take)\b/.test(norm) && /\bfrom (?![0-9])[a-z]+.*\bto (?![0-9])[a-z]+/.test(norm)) {
+      const entry = KNOWLEDGE.find((e) => e.id === "how-to-book");
       if (entry) return { kind: "answer", entry };
     }
     if (GREETING.test(norm)) return { kind: "greeting" };
