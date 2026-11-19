@@ -328,7 +328,10 @@ export function resolve(input: string): Resolution {
   }
 
   // "Can my family track my ride?" asks about trip sharing, not for this visitor's live trip.
-  const sharing = /\b(family|friends?|someone|contacts?|parents?|others?) (can |to )?(track|follow|see)\b/.test(norm);
+  const sharing =
+    /\b(family|friends?|someone|contacts?|parents?|others?|brother|sister|mom|mum|mother|dad|father|husband|wife|partner|spouse) (can |to )?(track|follow|see)\b|\bif i share\b|\bshare (my )?(trip|ride|location)\b/.test(
+      norm,
+    );
   // "Is my driver on the way?", "how far is my cab?": only the app can see a live trip.
   if (LIVE_TRIP.test(norm) && !sharing) return { kind: "account" };
   if (ACCOUNT.test(norm) && !sharing) {
@@ -348,6 +351,12 @@ export function resolve(input: string): Resolution {
     }
     if (findCity(norm) && /\b(ride|rides|book|use|available|service|live|cover|operate|cab|taxi)\b/.test(norm)) {
       const entry = KNOWLEDGE.find((e) => e.id === "where-we-operate");
+      if (entry) return { kind: "answer", entry };
+    }
+    // "how much is a ride from koramangala to whitefield": a price for a route with place names the
+    // library can't know. The fares answer explains how quotes work; it never names a price.
+    if (/\b(how much|price|fare|cost|rate|kitna|kitne)\b/.test(norm) && /\bfrom\b.+\bto\b/.test(norm)) {
+      const entry = KNOWLEDGE.find((e) => e.id === "fares-and-quotes");
       if (entry) return { kind: "answer", entry };
     }
     if (GREETING.test(norm)) return { kind: "greeting" };

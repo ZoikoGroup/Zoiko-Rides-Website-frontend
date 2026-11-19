@@ -1964,5 +1964,11 @@
   ["can you check whether my fare review was approved","account","R05","fare-review"],
   ["can i just upload my licence photo here in the chat","source:F063","driver-apply","driver-documents"],
   ["why was my driving licence document rejected","source:F067","account","driver-support","driver-documents"],
-  ["i bought a new car, how do i switch vehicles in the driver app","source:F068","driver-documents"]
+  ["i bought a new car, how do i switch vehicles in the driver app","source:F068","driver-documents"],
+["can my brother track all my past rides if i share with him once", "trip-sharing"],
+["can my wife follow my ride if i share my trip", "trip-sharing"],
+["can my mom track my ride", "trip-sharing"],
+["my card was used for rides i did not take", "card-fraud"],
+["how much is a ride from airport to whitefield", "fares-and-quotes"],
+["how much is a ride from koramangala to whitefield", "fares-and-quotes"]
 ]
