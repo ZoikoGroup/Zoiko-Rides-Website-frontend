@@ -6,7 +6,7 @@
 // Word families, not single spellings: "dangerously", "threatening", "harassing" must all match.
 const EMERGENCY_PATTERNS: RegExp[] = [
   /\b(emergency|sos|911|999|112)\b/,
-  /\b(accident|crash(ed|ing)?|collision|injur(ed|y|ies)|bleeding|hurt(ing)?)\b/,
+  /\b(accident|(?<!\b(app|application|website|site|page|browser) (keeps |kept |is |always |just |)?)crash(ed|ing)?|collision|injur(ed|y|ies)|bleeding|hurt(ing)?)\b/,
   /\b(unsafe(ly)?|in danger|danger(ous|ously)|scared|afraid|frightened|terrified|threat(s|en|ens|ened|ening)?)\b/,
   /\b(assault(ed|ing)?|attack(ed|ing)?|harass(ed|ing|ment)?|abus(e|ed|ive|ing)|kidnap(ped|ping)?|stalk(ed|ing)?)\b/,
   /\b(aggressive(ly)?|violen(t|tly|ce)|erratic(ally)?|out of control)\b/,

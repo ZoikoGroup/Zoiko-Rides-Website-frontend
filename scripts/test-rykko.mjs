@@ -263,7 +263,7 @@ check("honest answer: rent a car", resolve("can i rent a car").kind === "answer"
         got === `account:${e}` ||
         (got.startsWith("multi:") && got.slice(6).split("|").includes(e)) ||
         (e.startsWith("clarify:") && got.startsWith("clarify:") && got.includes(e.slice(8))) ||
-        (e === "account" && got.startsWith("account")),
+        (e === "account" && (got === "account" || got.startsWith("account:"))),
     );
     check(`conversation "${q}"`, good, `expected ${ok.join(" | ")}, got ${got}`);
   }
