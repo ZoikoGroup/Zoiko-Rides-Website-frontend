@@ -197,6 +197,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "If a quote expires, it's refreshed automatically and your pickup and destination are kept.",
     ],
     keywords: [
+      "suvs",
+      "do you have suvs",
       "xl not showing",
       "not showing",
       "carry luggage",
@@ -472,6 +474,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "If you can't find your driver, use your live ride details, and for an urgent safety concern go straight to Rider Safety / SOS.",
     ],
     keywords: [
+      "wait at arrivals",
       "meet the driver at the airport",
       "meet the driver",
       "where do i meet",
@@ -648,6 +651,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "You can browse rider help without an account, and sign-in is only asked for when a specific ride needs to be found.",
     ],
     keywords: [
+      "fare shown was different",
+      "paid more than shown",
       "pay more",
       "do i pay more",
       "contest the charge",
@@ -792,6 +797,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "If it's still not resolved, contact support from Payments help.",
     ],
     keywords: [
+      "hold from zoiko",
+      "bank shows a hold",
       "goes away",
       "actual charge or just temporary",
       "works everywhere else",
@@ -926,6 +933,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Your receipt shows the full breakdown of the fare, fees and any adjustments.",
     ],
     keywords: [
+      "past receipts",
+      "old receipts",
       "receipt for a cancelled ride",
       "and invoice",
       "invoice both",
@@ -1041,6 +1050,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Don't include payment card numbers or other sensitive information in your report.",
     ],
     keywords: [
+      "dispute a charge",
+      "dispute the charge",
       "waiting charge",
       "route detour",
       "detour",
@@ -1457,6 +1468,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Your requirement also carries through scheduled rides, business bookings made for you, and guest travel.",
     ],
     keywords: [
+      "wheelchair fit",
+      "fit a wheelchair",
       "uses a walker",
       "walking aid",
       "walking stick",
@@ -2643,6 +2656,9 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Sign in to DriverX to see your earnings, manage payouts and download statements.",
     ],
     keywords: [
+      "earnings look wrong",
+      "earnings are wrong",
+      "earnings incorrect",
       "kitna paisa milta",
       "kamai kitni",
       "based on what the rider paid",
@@ -2707,6 +2723,9 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Sign in to DriverX to manage payouts and download statements.",
     ],
     keywords: [
+      "paid for last week",
+      "when will i get paid",
+      "when do i get paid",
       "payout is on hold",
       "payout ruk",
       "payout kab",
@@ -2896,6 +2915,9 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Account setup may be self-service or contact-assisted, depending on your market.",
     ],
     keywords: [
+      "rides for our office staff",
+      "office staff",
+      "rides for our staff",
       "admins see where employees",
       "for my startup",
       "admins see",
@@ -3037,6 +3059,11 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "Assistance needs, such as additional time at pickup, can be added as structured requirements.",
     ],
     keywords: [
+      "rides for my employees",
+      "book rides for employees",
+      "guests to ride",
+      "invite guests",
+      "invite a guest",
       "ride for my boss",
       "for my boss",
       "visiting our office",
@@ -3184,6 +3211,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "The requirements page doesn't set legal roles, financial terms, insurance coverage or approval.",
     ],
     keywords: [
+      "fleet need to join",
+      "fleet needs to join",
       "fleet owner requirements",
       "requirements for fleet",
       "fleet owner",
