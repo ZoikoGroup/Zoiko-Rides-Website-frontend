@@ -1,23 +1,11 @@
 import type { NextConfig } from "next";
 
+// The /help-centre -> /help-center redirect is now handled by the web server
+// (Caddy), because static export does not support Next.js redirects().
+
 const nextConfig: NextConfig = {
-  redirects() {
-    return [
-      // Forward the British spelling to the actual page route
-      {
-        source: "/help-centre",
-        destination: "/help-center",
-        permanent: true,
-      },
-    ];
-  },
+  output: "export",
+  images: { unoptimized: true },
 };
 
-export default nextConfig;
-// next.config.js (CommonJS)
-const nextConfig = { output: 'export', images: { unoptimized: true } };
-module.exports = nextConfig;
-
-// next.config.mjs
-const nextConfig = { output: 'export', images: { unoptimized: true } };
 export default nextConfig;
