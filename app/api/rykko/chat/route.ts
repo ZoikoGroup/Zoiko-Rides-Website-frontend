@@ -14,12 +14,12 @@
  */
 import { z } from "zod";
 import { KNOWN_IDS, RYKKO_COMPACT_PROMPT, RYKKO_SYSTEM_PROMPT, passagesBlock } from "@/lib/rykko/ai-prompt";
-import { multiPartAnswers } from "@/lib/rykko/conversation";
+import { analyseParts, multiPartAnswers } from "@/lib/rykko/conversation";
 import { MAX_MESSAGE_LENGTH } from "@/lib/rykko/copy";
 import { asksAboutPets, resolve } from "@/lib/rykko/intents";
 import { KNOWLEDGE } from "@/lib/rykko/knowledge";
 import { LlmError, aiModel, aiProvider, generateAnswer, type ChatTurn, type Provider } from "@/lib/rykko/llm";
-import { pickSourcedPassage, specificTerms, terms, type Passage } from "@/lib/rykko/retrieval";
+import { pickSourcedPassage, specificTerms, type Passage } from "@/lib/rykko/retrieval";
 import { isSafetyRisk, redactSensitive } from "@/lib/rykko/safety";
 import { liveStatus } from "@/lib/rykko/live";
 import { SOURCE_REGISTRY, getSearcher } from "@/lib/rykko/sources";
@@ -35,16 +35,28 @@ const RATE_LIMIT = { windowMs: 60_000, max: 20 };
 
 // Simple per-IP limiter. Per process only; use a shared store (e.g. Redis) if this runs on several servers.
 const hits = new Map<string, { count: number; reset: number }>();
-function rateLimited(ip: string): boolean {
+/**
+ * Who is asking, for the limiter: the visitor's IP from the proxy headers (nginx sets x-real-ip or
+ * x-forwarded-for). If the proxy passes neither, every visitor looks the same, so they share one
+ * bucket with a much higher limit instead of all being cut off after 20 messages.
+ */
+const SHARED = "shared";
+const SHARED_MAX = RATE_LIMIT.max * 25;
+function clientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || request.headers.get("x-real-ip")?.trim() || SHARED;
+}
+
+function rateLimited(key: string): boolean {
   const now = Date.now();
-  const entry = hits.get(ip);
+  const entry = hits.get(key);
   if (!entry || entry.reset < now) {
-    hits.set(ip, { count: 1, reset: now + RATE_LIMIT.windowMs });
+    hits.set(key, { count: 1, reset: now + RATE_LIMIT.windowMs });
     if (hits.size > 5000) for (const [k, v] of hits) if (v.reset < now) hits.delete(k);
     return false;
   }
   entry.count += 1;
-  return entry.count > RATE_LIMIT.max;
+  return entry.count > (key === SHARED ? SHARED_MAX : RATE_LIMIT.max);
 }
 
 const RequestSchema = z.object({
@@ -94,7 +106,9 @@ async function aiAnswer(provider: Provider, question: string, history: ChatTurn[
 
   // Approved answers' curated keywords count for the subject check ("laptop" → lost-item answer).
   const aliases = (id: string) => KNOWLEDGE.find((e) => e.id === id)?.keywords.join(" ") ?? "";
-  const verdict = verifyAnswer(out.answer, out.evidence, sourceText, specificTerms(searcher, question), aliases);
+  // Every source the model was given, so a real quote credited to the wrong one still verifies.
+  const given = [...allowed.keys()];
+  const verdict = verifyAnswer(out.answer, out.evidence, sourceText, specificTerms(searcher, question), aliases, given);
   if (!verdict.ok) {
     console.warn(`[rykko] ${provider} answer rejected by verifier: ${verdict.reason}`);
     return null;
@@ -118,17 +132,33 @@ async function aiAnswer(provider: Provider, question: string, history: ChatTurn[
 }
 
 /**
- * Short questions the approved library already answers exactly ("refund", "how do I book a cab")
- * get that approved text instantly and for free. The AI layer is used for longer, multi-part,
- * unclear or uncovered questions, where it adds real value (and saves the provider's quota).
+ * The AI layer is used only where the approved library can't answer: uncovered or unclear
+ * questions, multi-part questions with a part no approved answer covers, and personal-account
+ * questions with no general answer attached. A question the library answers gets that approved
+ * (tested) text instantly and for free, however long it is.
+ *
+ * Why: Groq's free tier allows 200,000 tokens a day for this model, and one AI answer costs about
+ * 3,000–5,000, so roughly 50 AI answers a day for the whole site (live testing, 2026-11-19). Spending
+ * them on questions the library already answers left none for the ones it can't.
  */
 function needsAi(question: string): boolean {
   // No published pet policy: the AI must not stretch the service-animal rule into a "yes".
   if (asksAboutPets(question)) return false;
   const r = resolve(question);
-  if (r.kind === "greeting" || r.kind === "thanks" || r.kind === "menu") return false;
-  if (r.kind === "answer" && terms(question).length <= 4 && !/\b(and|also|or)\b/i.test(question)) return false;
-  return true;
+  switch (r.kind) {
+    case "greeting":
+    case "thanks":
+    case "menu":
+      return false;
+    case "answer":
+      return analyseParts(question).missed.length > 0;
+    case "account":
+      return !r.entry;
+    default:
+      // fallback, clarify: unless the website or Doc 02 already has a verified passage to quote word
+      // for word, which is exact and checked, so the AI can't improve on it.
+      return !pickSourcedPassage(getSearcher().searcher, question);
+  }
 }
 
 /** Step 4: best verbatim passage from the website or Doc 02 guidance, or null. */
@@ -161,8 +191,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (rateLimited(ip)) return Response.json(RULES);
+  if (rateLimited(clientKey(request))) return Response.json(RULES);
 
   let body: z.infer<typeof RequestSchema>;
   try {

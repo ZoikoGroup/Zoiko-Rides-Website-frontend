@@ -1,11 +1,18 @@
 "use client";
 
-import { forwardRef, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowRight, Mic, Square, Trash2 } from "lucide-react";
+import { forwardRef, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { ArrowRight, Mic, Search, Square, Trash2 } from "lucide-react";
 import { COPY, MAX_MESSAGE_LENGTH } from "@/lib/rykko/copy";
+import { suggestQuestions } from "@/lib/rykko/suggest";
 import { track } from "@/lib/rykko/telemetry";
+import type { KnowledgeEntry } from "@/lib/rykko/types";
 
-type Props = { disabled: boolean; onSend: (text: string) => void };
+type Props = {
+  disabled: boolean;
+  onSend: (text: string) => void;
+  /** A type-ahead suggestion was picked: answer that approved question. */
+  onPick?: (entry: KnowledgeEntry) => void;
+};
 
 // Minimal typing for the Web Speech API (not in TypeScript's DOM lib).
 type SpeechResultEvent = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
@@ -28,7 +35,7 @@ function getRecognition(): RecognitionCtor | null {
 }
 
 export const RykkoComposer = forwardRef<HTMLTextAreaElement, Props>(function RykkoComposer(
-  { disabled, onSend },
+  { disabled, onSend, onPick },
   ref,
 ) {
   const [value, setValue] = useState("");
@@ -37,6 +44,27 @@ export const RykkoComposer = forwardRef<HTMLTextAreaElement, Props>(function Ryk
   const recognition = useRef<Recognition | null>(null);
   const remaining = MAX_MESSAGE_LENGTH - value.length;
   const canSend = value.trim().length > 0 && !disabled;
+  // Highlighted suggestion for keyboard use (-1 = none), and Escape hiding the list until the text changes.
+  const [active, setActive] = useState(-1);
+  const [hidden, setHidden] = useState(false);
+  // Hidden while listening to voice input: the transcript is still changing.
+  const suggestions = useMemo(
+    () => (onPick && !listening && !disabled && !hidden ? suggestQuestions(value) : []),
+    [value, listening, disabled, onPick, hidden],
+  );
+  const activeEntry = active >= 0 ? suggestions[active] : undefined;
+
+  const change = (next: string) => {
+    setValue(next);
+    setActive(-1);
+    setHidden(false);
+  };
+
+  const pick = (entry: KnowledgeEntry) => {
+    if (!onPick) return;
+    onPick(entry);
+    change("");
+  };
 
   useEffect(() => {
     // Feature detection needs the browser, so it runs after mount.
@@ -49,10 +77,32 @@ export const RykkoComposer = forwardRef<HTMLTextAreaElement, Props>(function Ryk
     if (!canSend) return;
     recognition.current?.stop();
     onSend(value);
-    setValue("");
+    change("");
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    // Suggestions (combobox pattern): arrows move the highlight, Enter picks it, Escape hides the list.
+    if (suggestions.length > 0) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        // Cycle through "no highlight" (-1), then each suggestion, then back to "no highlight".
+        const states = suggestions.length + 1;
+        const step = e.key === "ArrowDown" ? 1 : -1;
+        setActive((i) => ((i + 1 + step + states) % states) - 1);
+        return;
+      }
+      if (e.key === "Escape" && (active >= 0 || !hidden)) {
+        e.preventDefault(); // the panel sees this and doesn't also minimize
+        setActive(-1);
+        setHidden(true);
+        return;
+      }
+      if (e.key === "Enter" && !e.shiftKey && activeEntry) {
+        e.preventDefault();
+        pick(activeEntry);
+        return;
+      }
+    }
     // Enter sends; Shift+Enter adds a line. Ignore Enter while an IME is composing.
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
@@ -74,7 +124,7 @@ export const RykkoComposer = forwardRef<HTMLTextAreaElement, Props>(function Ryk
     rec.onresult = (e) => {
       // The visitor reviews the transcript before sending; nothing is sent automatically.
       const text = Array.from(e.results, (r) => r[0]?.transcript ?? "").join("");
-      setValue(text.slice(0, MAX_MESSAGE_LENGTH));
+      change(text.slice(0, MAX_MESSAGE_LENGTH));
     };
     rec.onend = () => setListening(false);
     rec.onerror = () => setListening(false);
@@ -90,6 +140,32 @@ export const RykkoComposer = forwardRef<HTMLTextAreaElement, Props>(function Ryk
   return (
     // Doc 01 WF-01: one rounded field, send arrow inside it.
     <form onSubmit={submit}>
+      {suggestions.length > 0 && (
+        <div className="mb-2 flex flex-col gap-1">
+          <p id="rykko-suggest-label" className="px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-(--rk-subtle)">
+            {COPY.suggestionsLabel}
+          </p>
+          {/* Focus stays in the text box; the highlighted option is announced via aria-activedescendant. */}
+          <ul id="rykko-suggestions" role="listbox" aria-labelledby="rykko-suggest-label" className="flex flex-col gap-1">
+            {suggestions.map((entry, i) => (
+              <li
+                key={entry.id}
+                id={`rykko-suggestion-${entry.id}`}
+                role="option"
+                aria-selected={i === active}
+                onMouseDown={(e) => e.preventDefault()} // keep focus in the text box
+                onClick={() => pick(entry)}
+                className={`flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors hover:bg-(--rk-chip) hover:text-(--rk-chip-text) ${
+                  i === active ? "bg-(--rk-chip) text-(--rk-chip-text)" : "text-(--rk-ink)"
+                }`}
+              >
+                <Search aria-hidden="true" className="size-3.5 shrink-0 text-(--rk-subtle)" />
+                <span className="truncate">{entry.question}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <label htmlFor="rykko-input" className="sr-only">
         {COPY.composerLabel}
       </label>
@@ -104,8 +180,13 @@ export const RykkoComposer = forwardRef<HTMLTextAreaElement, Props>(function Ryk
           rows={1}
           value={value}
           maxLength={MAX_MESSAGE_LENGTH}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(e) => change(e.target.value)}
           onKeyDown={onKeyDown}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={suggestions.length > 0}
+          aria-controls="rykko-suggestions"
+          aria-activedescendant={activeEntry ? `rykko-suggestion-${activeEntry.id}` : undefined}
           placeholder={listening ? "Listening…" : COPY.composerPlaceholder}
           autoComplete="off"
           aria-describedby={remaining <= 50 ? "rykko-count" : undefined}
@@ -129,7 +210,7 @@ export const RykkoComposer = forwardRef<HTMLTextAreaElement, Props>(function Ryk
             </button>
           )}
           {value.length > 0 && (
-            <button type="button" onClick={() => setValue("")} title={COPY.clearInput} className={inner}>
+            <button type="button" onClick={() => change("")} title={COPY.clearInput} className={inner}>
               <Trash2 aria-hidden="true" className="size-4" />
               <span className="sr-only">{COPY.clearInput}</span>
             </button>

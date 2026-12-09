@@ -107,19 +107,26 @@ function docPassages(): Passage[] {
   }));
 }
 
+/** Website sections that are only links to other pages, never an answer. */
+const NAV_ONLY_HEADING = /^choose your next step$/i;
+
 function sitePassages(): { passages: Passage[]; generatedAt: string } {
   try {
     const index = JSON.parse(fs.readFileSync(INDEX_FILE, "utf8")) as SiteIndex;
     return {
       generatedAt: index.generatedAt,
-      passages: index.chunks.map((c) => ({
-        id: c.id,
-        kind: "page" as const,
-        title: c.title.replace(/\s*\|\s*Zoiko Rides.*$/i, "").trim(),
-        heading: c.heading,
-        text: c.text,
-        href: c.route,
-      })),
+      // Navigation cards ("Choose your next step: Request a Ride, Become a Driver…") answer nothing,
+      // but their words matched questions like "can I choose my driver" (live testing, 2026-11-19).
+      passages: index.chunks
+        .filter((c) => !NAV_ONLY_HEADING.test(c.heading.trim()))
+        .map((c) => ({
+          id: c.id,
+          kind: "page" as const,
+          title: c.title.replace(/\s*\|\s*Zoiko Rides.*$/i, "").trim(),
+          heading: c.heading,
+          text: c.text,
+          href: c.route,
+        })),
     };
   } catch {
     return { passages: [], generatedAt: "missing" };

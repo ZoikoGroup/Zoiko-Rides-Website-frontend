@@ -124,6 +124,9 @@ check("account question keeps general answer", replyToText("i was charged twice"
   const laptop = "I left my laptop in the car yesterday and the driver is not answering, what should I do and will I be charged?";
   const ids = replyToText(laptop).map((m) => m.entryId).filter(Boolean);
   check("multi-part answers the follow-on fee part", ["lost-item", "lost-item-driver", "lost-item-fee"].every((id) => ids.includes(id)), ids.join(","));
+  // A trailing "too" / "as well" must not drop a part (live testing, 2026-11-19).
+  const too = multiPartAnswers("i left my bag in the cab and need a receipt too").map((e) => e.id);
+  check("multi-part keeps a part ending in 'too'", too.includes("lost-item") && too.includes("receipts"), too.join(","));
   const dog = replyToText("how do I book a ride and can I bring my dog?");
   check("multi-part names the unanswered part", dog.some((m) => m.tone === "fallback" && /bring my dog/.test(m.text)), dog.map((m) => m.entryId ?? m.tone).join(","));
   check("multi-part filler is not reported as missed", analyseParts("I left my phone in the cab, what should I do").missed.length === 0);
@@ -260,7 +263,7 @@ check("honest answer: rent a car", resolve("can i rent a car").kind === "answer"
         got === `account:${e}` ||
         (got.startsWith("multi:") && got.slice(6).split("|").includes(e)) ||
         (e.startsWith("clarify:") && got.startsWith("clarify:") && got.includes(e.slice(8))) ||
-        (e === "account" && got.startsWith("account")),
+        (e === "account" && (got === "account" || got.startsWith("account:"))),
     );
     check(`conversation "${q}"`, good, `expected ${ok.join(" | ")}, got ${got}`);
   }
@@ -275,6 +278,23 @@ for (const [q, want] of [
 ]) {
   const got = replyToText(q).map((m) => m.entryId).filter(Boolean);
   check(`multi-part "${q}"`, JSON.stringify(got) === JSON.stringify(want), `got ${got.join(",") || "fallback"}`);
+}
+
+// 5d2. Type-ahead suggestions (lib/rykko/suggest.ts) ---------------------------------
+{
+  const { suggestQuestions } = load("suggest");
+  const ids = (q) => suggestQuestions(q).map((e) => e.id);
+  check("suggest: refund first for 'refund'", ids("refund")[0] === "refunds", ids("refund").join(","));
+  check("suggest: airport answers first for 'airport'", ids("airport")[0] === "airport-rides", ids("airport").join(","));
+  check("suggest: half-typed word works ('how do i bo')", ids("how do i bo").includes("how-to-book"), ids("how do i bo").join(","));
+  check("suggest: at most 3", ["help", "driver", "pay", "ride"].every((q) => suggestQuestions(q).length <= 3));
+  check("suggest: nothing for very short input", ids("re").length === 0);
+  check("suggest: nothing for gibberish", ids("xyzqw").length === 0);
+  // Emergencies must be sent and get safety help, never be steered to a topic.
+  for (const q of ["the driver is drunk", "i feel unsafe", "help me please", "driver touching me"]) {
+    check(`suggest: nothing for emergency "${q}"`, ids(q).length === 0, ids(q).join(","));
+  }
+  check("suggest: nothing for pets (no pet policy)", ids("can i bring my dog").length === 0, ids("can i bring my dog").join(","));
 }
 
 // 5e. Live URL store ---------------------------------------------------------------
@@ -332,7 +352,9 @@ check("verifier rejects unsupported yes", !verifyAnswer("Yes, drivers keep 100% 
   const svcText = (id) => svc[id];
   check("verifier rejects answer whose sources never mention the specific subject (dog)", !verifyAnswer("You can add a service animal requirement before you confirm the ride.", [{ source_id: "s", quote: "service animal or other assistance requirements" }], svcText, ["dog"]).ok);
   check("verifier accepts when subject is in sources", verifyAnswer("You can add a service animal requirement before you confirm the ride.", [{ source_id: "s", quote: "service animal or other assistance requirements" }], svcText, ["wheelchair"]).ok);
-  check("specific terms found for dog/mumbai", ["dog", "mumbai"].every((w) => specificTerms(searcher, `can i bring my ${w}`).includes(w)));
+  check("specific terms found for dog/london", ["dog", "london"].every((w) => specificTerms(searcher, `can i bring my ${w}`).includes(w)));
+  // A city Zoiko lists only says where the visitor is ("my office in Pune"); it isn't the subject.
+  check("listed city is not a specific term", !specificTerms(searcher, "how do i book a ride from my office in pune").includes("pune"));
   {
     const lost = { l: "Report it on the Lost Item page: choose the ride if you can, briefly describe the item and submit." };
     const ans = "Report it on the Lost Item page, describe the item briefly and submit.";

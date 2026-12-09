@@ -18,13 +18,14 @@ import { isSafetyRisk, redactSensitive } from "@/lib/rykko/safety";
 import { track } from "@/lib/rykko/telemetry";
 import type { AiReply, ChatMessage, Chip, SavedChat } from "@/lib/rykko/types";
 
-// Conversations live only in this browser tab (sessionStorage).
+// The current chat and past chats are kept in this browser (localStorage), so they survive closing
+// the tab or browser until the visitor clears them. Nothing is stored on the server. Messages are
+// redacted before they are saved, so passwords, codes and card numbers never reach storage.
 const CHAT_KEY = "rykko:chat:v1";
 const HISTORY_KEY = "rykko:history:v1";
-// The light/dark choice is a per-device convenience, so it uses localStorage.
 const THEME_KEY = "rykko:theme";
 const MAX_STORED = 60;
-const MAX_HISTORY = 8;
+const MAX_HISTORY = 50;
 const AI_ENDPOINT = "/api/rykko/chat";
 const AI_TIMEOUT_MS = 25_000;
 
@@ -48,6 +49,33 @@ function write(storage: "session" | "local", key: string, value: unknown) {
   } catch {
     /* storage unavailable (private mode, quota): the chat still works */
   }
+}
+
+/** Saves the history list; if the browser's storage is full, keeps the newest chats that fit. */
+function writeHistory(history: SavedChat[]) {
+  let list = history;
+  for (;;) {
+    try {
+      if (list.length === 0) window.localStorage.removeItem(HISTORY_KEY);
+      else window.localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+      return;
+    } catch {
+      if (list.length <= 1) return;
+      list = list.slice(0, Math.floor(list.length / 2));
+    }
+  }
+}
+
+/** Reads from localStorage, moving over anything an older version kept in sessionStorage. */
+function readKept<T>(key: string): T | null {
+  const kept = read<T>("local", key);
+  if (kept !== null) return kept;
+  const old = read<T>("session", key);
+  if (old !== null) {
+    write("local", key, old);
+    write("session", key, null);
+  }
+  return old;
 }
 
 function minDelay(): number {
@@ -126,10 +154,10 @@ export function useRykko() {
   // Bumped on restart/resume so a late reply never lands in the wrong conversation.
   const turn = useRef(0);
 
-  // Restore this tab's conversation, history and theme once, after hydration.
+  // Restore the saved conversation, history and theme once, after hydration.
   useEffect(() => {
-    const saved = read<ChatMessage[]>("session", CHAT_KEY);
-    const past = read<SavedChat[]>("session", HISTORY_KEY);
+    const saved = readKept<ChatMessage[]>(CHAT_KEY);
+    const past = readKept<SavedChat[]>(HISTORY_KEY);
     const storedTheme = read<RykkoTheme>("local", THEME_KEY);
     /* eslint-disable react-hooks/set-state-in-effect -- one-time restore from browser storage */
     if (Array.isArray(saved) && saved.length > 0) setMessages(saved);
@@ -140,12 +168,27 @@ export function useRykko() {
   }, []);
 
   useEffect(() => {
-    if (hydrated.current && messages.length > 0) write("session", CHAT_KEY, messages.slice(-MAX_STORED));
+    if (hydrated.current && messages.length > 0) write("local", CHAT_KEY, messages.slice(-MAX_STORED));
   }, [messages]);
 
   useEffect(() => {
-    if (hydrated.current) write("session", HISTORY_KEY, history.length ? history : null);
+    if (hydrated.current) writeHistory(history);
   }, [history]);
+
+  // Another tab saved or cleared history: show the same list here.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== HISTORY_KEY) return;
+      try {
+        const next = e.newValue ? (JSON.parse(e.newValue) as SavedChat[]) : [];
+        if (Array.isArray(next)) setHistory(next);
+      } catch {
+        /* ignore malformed values */
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   /** Shows the typing indicator for at least a short beat, then appends the replies. */
   const respond = useCallback(async (produce: () => ChatMessage[] | Promise<ChatMessage[]>) => {
