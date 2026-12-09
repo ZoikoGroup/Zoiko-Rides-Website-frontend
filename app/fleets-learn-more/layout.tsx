@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 
-interface RootLayoutProps extends React.HTMLAttributes<HTMLDivElement> {
+interface RootLayoutProps {
   children: React.ReactNode;
 }
 

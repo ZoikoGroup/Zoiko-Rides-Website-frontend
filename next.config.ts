@@ -1,11 +1,19 @@
 import type { NextConfig } from "next";
 
-// The /help-centre -> /help-center redirect is now handled by the web server
-// (Caddy), because static export does not support Next.js redirects().
-
 const nextConfig: NextConfig = {
-  output: "export",
+  // Runs as a Node container on website-vm (the Rykko chat API runs in-process).
+  output: "standalone",
   images: { unoptimized: true },
+  redirects() {
+    return [
+      // Forward the British spelling to the actual page route
+      {
+        source: "/help-centre",
+        destination: "/help-center",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
